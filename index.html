@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackBD — Cybersecurity Awareness, Web Utilities &amp; Hardware Lab</title>
+    <meta name="description" content="BlackBD by Abdur Rahman — practical cybersecurity awareness, defensive risk notes, web utilities, and embedded hardware prototypes.">
+
+    <!-- Open Graph / Social Share Preview Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BlackBD — Cybersecurity Awareness, Web Utilities &amp; Hardware Lab">
+    <meta property="og:description" content="Defensive security notes, ESP32 Wi-Fi CSI sensing, WebRTC &amp; OCR utilities, and verified channels by BlackBD.">
+    <meta property="og:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
+    <meta property="og:url" content="https://github.com/OfficialBlackBD">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BlackBD — Cybersecurity Awareness, Web Utilities &amp; Hardware Lab">
+    <meta name="twitter:description" content="Defensive security notes, ESP32 Wi-Fi CSI sensing, WebRTC &amp; OCR utilities, and verified channels by BlackBD.">
+    <meta name="twitter:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #040507;
+            --bg-panel: #0b0d12;
+            --bg-panel-hover: #12161f;
+            --bg-header: rgba(4, 5, 7, 0.88);
+            --bg-topbar: rgba(11, 13, 18, 0.94);
+            --card-grad: linear-gradient(160deg, rgba(18, 22, 31, 0.94), rgba(8, 10, 14, 0.98));
+            --vault-grad: linear-gradient(135deg, rgba(255, 30, 56, 0.14), rgba(11, 13, 18, 0.96));
+            --glass-bg: rgba(16, 20, 29, 0.84);
+            --terminal-bg: #040507;
+            --stat-bg: rgba(4, 5, 7, 0.82);
+            --crimson: #ff1e38;
+            --crimson-dark: #990f20;
+            --ember: #ff6a00;
+            --text-main: #ffffff;
+            --silver: #e2e8f0;
+            --steel: #94a3b8;
+            --border-red: rgba(255, 30, 56, 0.28);
+            --border-silver: rgba(226, 232, 240, 0.14);
+            --card-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            --glare-color: rgba(255, 30, 56, 0.24);
+        }
+
+        body.light-mode {
+            --bg-void: #f4f6f9;
+            --bg-panel: #ffffff;
+            --bg-panel-hover: #f8fafc;
+            --bg-header: rgba(255, 255, 255, 0.9);
+            --bg-topbar: #ffffff;
+            --card-grad: linear-gradient(160deg, #ffffff, #f1f5f9);
+            --vault-grad: linear-gradient(135deg, rgba(225, 29, 72, 0.08), #ffffff);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --terminal-bg: #0f172a;
+            --stat-bg: #f8fafc;
+            --crimson: #e11d48;
+            --crimson-dark: #be123c;
+            --ember: #ea580c;
+            --text-main: #0f172a;
+            --silver: #1e293b;
+            --steel: #475569;
+            --border-red: rgba(225, 29, 72, 0.28);
+            --border-silver: rgba(15, 23, 42, 0.12);
+            --card-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+            --glare-color: rgba(225, 29, 72, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--silver);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        #spark-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 780px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(255, 30, 56, 0.16), rgba(255, 106, 0, 0.05) 45%, transparent 72%);
+            filter: blur(50px);
+            pointer-events: none;
+            z-index: 0;
+            animation: ambientPulse 5s ease-in-out infinite alternate;
+        }
+
+        body.light-mode .ambient-glow { opacity: 0.45; }
+
+        @keyframes ambientPulse {
+            0% { opacity: 0.65; transform: translateX(-50%) scale(0.96); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .top-bar {
+            position: relative;
+            z-index: 20;
+            background: var(--bg-topbar);
+            border-bottom: 1px solid var(--border-red);
+            padding: 7px 5%;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--steel);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--crimson);
+            border-radius: 50%;
+            margin-right: 7px;
+            box-shadow: 0 0 10px var(--crimson);
+            animation: blinkDot 1.3s infinite;
+        }
+
+        @keyframes blinkDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.5; }
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-header);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-silver);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-red);
+            box-shadow: 0 0 14px rgba(255, 30, 56, 0.28);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .brand-box:hover .nav-logo-img {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 0 22px rgba(255, 30, 56, 0.6);
+        }
+
+        .brand-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .brand-title span { color: var(--crimson); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            position: relative;
+            color: var(--steel);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 4px 0;
+            transition: color 0.25s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--crimson), var(--ember));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover { color: var(--text-main); }
+        nav a:hover::after { width: 100%; }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 600;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-silver);
+            padding: 8px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.2s ease, border-color 0.25s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--crimson);
+            transform: translateY(-2px);
+        }
+
+        .btn-crimson {
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+            color: #ffffff;
+            border: 1px solid rgba(255, 90, 110, 0.45);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 30, 56, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-crimson:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(255, 30, 56, 0.45);
+            filter: brightness(1.06);
+        }
+
+        .btn-steel {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-silver);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-steel:hover {
+            transform: translateY(-2px);
+            border-color: var(--crimson);
+            background: var(--bg-panel-hover);
+        }
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 36px 5% 64px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.95fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            letter-spacing: 1.6px;
+            color: var(--ember);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: 2.95rem;
+            line-height: 1.12;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .highlight-red {
+            background: linear-gradient(90deg, #ff2a44, var(--ember));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lead-copy {
+            color: var(--steel);
+            font-size: 0.98rem;
+            line-height: 1.7;
+            max-width: 575px;
+            margin-bottom: 14px;
+        }
+
+        .focus-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 20px 0 26px;
+        }
+
+        .focus-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            color: var(--text-main);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-silver);
+            padding: 5px 11px;
+            border-radius: 5px;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .focus-chip:hover {
+            border-color: var(--crimson);
+            transform: translateY(-2px);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .emblem-card {
+            background: var(--card-grad);
+            border: 1px solid var(--border-red);
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 4px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            animation: floatCardUp 4.2s ease-in-out infinite;
+        }
+
+        @keyframes floatCardUp {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .scan-beam {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--crimson), var(--ember), transparent);
+            box-shadow: 0 0 12px var(--crimson);
+            animation: scanMove 3.8s linear infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes scanMove {
+            0% { top: 0%; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .logo-stage {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-silver);
+            margin-bottom: 16px;
+        }
+
+        .hero-logo-img {
+            width: 84px;
+            height: 84px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1.5px solid var(--crimson);
+            box-shadow: 0 0 22px rgba(255, 30, 56, 0.4);
+            animation: logoAura 2.8s ease-in-out infinite alternate;
+            flex-shrink: 0;
+        }
+
+        @keyframes logoAura {
+            0% { box-shadow: 0 0 16px rgba(255, 30, 56, 0.3); transform: scale(1); }
+            100% { box-shadow: 0 0 28px rgba(255, 106, 0, 0.48); transform: scale(1.03); }
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-pill {
+            background: var(--stat-bg);
+            border: 1px solid var(--border-silver);
+            border-radius: 8px;
+            padding: 9px 6px;
+            text-align: center;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .stat-pill:hover {
+            border-color: var(--crimson);
+            transform: translateY(-2px);
+        }
+
+        .stat-pill strong {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.98rem;
+            color: var(--text-main);
+        }
+
+        .stat-pill span {
+            font-size: 0.7rem;
+            color: var(--steel);
+        }
+
+        .terminal-ticker {
+            background: var(--terminal-bg);
+            border: 1px solid var(--border-red);
+            border-radius: 8px;
+            padding: 11px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+
+        section {
+            position: relative;
+            z-index: 2;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 68px 5%;
+            border-top: 1px solid var(--border-silver);
+        }
+
+        .sec-head {
+            margin-bottom: 36px;
+        }
+
+        .sec-head h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .sec-head p {
+            color: var(--steel);
+            max-width: 600px;
+            font-size: 0.96rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            perspective: 1200px;
+        }
+
+        .anim-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-silver);
+            border-radius: 10px;
+            padding: 26px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease, background 0.35s ease;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .anim-card:hover {
+            border-color: var(--crimson);
+            box-shadow: 0 18px 40px rgba(255, 30, 56, 0.14);
+        }
+
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, var(--glare-color), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .anim-card:hover .card-glare { opacity: 1; }
+
+        .card-inner {
+            position: relative;
+            z-index: 2;
+            transform: translateZ(20px);
+        }
+
+        .badge-red {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--ember);
+            background: rgba(255, 106, 0, 0.12);
+            border: 1px solid rgba(255, 106, 0, 0.3);
+            padding: 3px 9px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 14px;
+        }
+
+        .anim-card h3 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .anim-card p {
+            color: var(--steel);
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+        }
+
+        .card-action {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--crimson);
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+        }
+
+        .card-action:hover { gap: 11px; color: var(--ember); }
+
+        .table-wrap {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-silver);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-silver);
+            font-size: 0.92rem;
+            vertical-align: middle;
+        }
+
+        th {
+            background: rgba(255, 30, 56, 0.08);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .surface-sub {
+            display: none;
+            margin-top: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--steel);
+        }
+
+        tbody tr:hover { background: rgba(255, 30, 56, 0.06); }
+
+        .crit {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            background: rgba(255, 30, 56, 0.15);
+            color: var(--crimson);
+            border: 1px solid rgba(255, 30, 56, 0.45);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .shatter-zone {
+            position: relative;
+            margin-top: 40px;
+            border-radius: 10px;
+            min-height: 160px;
+        }
+
+        .vault-unlocked {
+            background: var(--vault-grad);
+            border: 1px solid var(--crimson);
+            border-radius: 10px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .vault-glass {
+            position: absolute;
+            inset: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 30, 56, 0.5);
+            border-radius: 10px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-shard {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 30, 56, 0.25));
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        footer {
+            position: relative;
+            z-index: 2;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 5%;
+            border-top: 1px solid var(--border-silver);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--steel);
+            font-size: 0.88rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+        }
+
+        footer a, .legal-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            padding: 0;
+        }
+
+        footer a:hover, .legal-btn:hover { color: var(--crimson); }
+
+        /* Policy & Project Preview Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-red);
+            border-radius: 12px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 26px;
+            box-shadow: var(--card-shadow);
+            color: var(--silver);
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-silver);
+            margin-bottom: 18px;
+            gap: 12px;
+        }
+
+        .modal-top h3 {
+            font-size: 1.35rem;
+            color: var(--text-main);
+        }
+
+        .close-modal {
+            background: var(--bg-panel-hover);
+            color: var(--text-main);
+            border: 1px solid var(--border-silver);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .close-modal:hover {
+            border-color: var(--crimson);
+            color: var(--crimson);
+        }
+
+        .modal-content p {
+            color: var(--steel);
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .modal-content h4 {
+            color: var(--text-main);
+            font-size: 1rem;
+            margin: 14px 0 6px;
+        }
+
+        .modal-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0 20px;
+        }
+
+        .modal-spec-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-main);
+            background: var(--stat-bg);
+            border: 1px solid var(--border-silver);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .modal-footer-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-silver);
+        }
+
+        @media (max-width: 960px) {
+            .top-bar { font-size: 0.64rem; padding: 7px 4%; }
+            header { padding: 10px 4%; }
+            .nav-logo-img { width: 34px; height: 34px; }
+            .brand-title { font-size: 1.15rem; letter-spacing: 0.8px; }
+            .theme-toggle { padding: 7px 9px; font-size: 0.68rem; }
+            .btn-crimson, .btn-steel { padding: 8px 12px; font-size: 0.78rem; }
+            nav ul { display: none; }
+
+            .hero { grid-template-columns: 1fr; padding: 24px 4% 48px; gap: 28px; }
+            .hero h1 { font-size: 2rem; }
+            .lead-copy { font-size: 0.92rem; }
+            .emblem-card { padding: 18px; }
+            .hero-logo-img { width: 68px; height: 68px; }
+
+            section { padding: 48px 4%; }
+            .sec-head h2 { font-size: 1.65rem; }
+            .cards-grid { grid-template-columns: 1fr; gap: 16px; }
+
+            th, td { padding: 12px 10px; font-size: 0.82rem; }
+            .col-surface { display: none; }
+            .surface-sub { display: block; }
+            .crit, .badge-red { font-size: 0.65rem; padding: 2px 6px; }
+            .vault-glass h3, .vault-unlocked h3 { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <canvas id="spark-canvas"></canvas>
+
+    <!-- Top Operational Bar -->
+    <div class="top-bar">
+        <div><span class="live-dot"></span>BLACKBD // SECURITY AWARENESS &amp; HARDWARE LAB</div>
+        <div id="live-clock">00:00:00</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="brand-box">
+            <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Logo" class="nav-logo-img">
+            <div class="brand-title">BLACK<span>BD</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#systems">Systems &amp; Tools</a></li>
+                <li><a href="#advisories">Advisories</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark Theme">
+                <span id="themeIcon">☀</span> <span id="themeLabel">WHITE</span>
+            </button>
+            <a href="#channels" class="btn-crimson">CHANNELS ⚡</a>
+        </div>
+    </header>
+
+    <!-- Hero & Overview Section -->
+    <main class="hero" id="overview">
+        <div class="reveal active">
+            <span class="kicker">// DEFENSIVE RESEARCH • AWARENESS LAB • EMBEDDED SYSTEMS</span>
+            <h1>Practical Security &amp; <span class="highlight-red">BlackBD</span> Engineering</h1>
+            <p class="lead-copy">
+                Founded by <strong>Abdur Rahman</strong>, <strong>BlackBD</strong> focuses on defensive cybersecurity education, threat and social-engineering awareness, web utilities, and embedded hardware prototyping.
+            </p>
+            <p class="lead-copy">
+                Our resources explain how common online risks work and how to protect accounts and devices—covering ESP32 Wi-Fi Channel State Information (CSI) sensing, WebRTC utilities, and OCR workflows.
+            </p>
+
+            <div class="focus-tags">
+                <span class="focus-chip">7+ Yrs Security Research</span>
+                <span class="focus-chip">Threat &amp; Scam Awareness</span>
+                <span class="focus-chip">ESP32 &amp; Wi-Fi CSI</span>
+                <span class="focus-chip">Web &amp; Mobile Apps</span>
+            </div>
+
+            <div class="hero-btns">
+                <a href="#systems" class="btn-crimson">Explore Projects →</a>
+                <a href="#advisories" class="btn-steel">Safety Advisories</a>
+            </div>
+        </div>
+
+        <!-- Higher-Positioned Animated Logo & Operative Card -->
+        <div class="emblem-card reveal active">
+            <div class="scan-beam"></div>
+            <div class="logo-stage">
+                <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Emblem" class="hero-logo-img">
+                <div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--ember);">LAB PROFILE // BLACKBD</div>
+                    <h2 style="font-size: 1.32rem; color: var(--text-main);">Abdur Rahman</h2>
+                    <div style="font-size: 0.84rem; color: var(--steel);">Security Educator • Creator • Builder</div>
+                </div>
+            </div>
+
+            <div class="stats-strip">
+                <div class="stat-pill">
+                    <strong>1.01M+</strong>
+                    <span>Community</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>7+ Yrs</strong>
+                    <span>Research</span>
+                </div>
+                <div class="stat-pill">
+                    <strong>ESP32-S3</strong>
+                    <span>CSI &amp; IoT</span>
+                </div>
+            </div>
+
+            <div class="terminal-ticker">
+                <span style="color: var(--crimson);">blackbd@lab:~$</span> <span id="hero-typed"></span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Systems & Prototypes -->
+    <section id="systems">
+        <div class="sec-head reveal">
+            <span class="kicker">// DEPLOYED SYSTEMS</span>
+            <h2>Projects, Tools &amp; Hardware Labs</h2>
+            <p>Click any project card to open a preview modal with details and repository access.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="anim-card reveal" onclick="openProjectModal('csi')">
+                <div class="card-glare"></div>
+                <div class="card-inner">
+                    <span class="badge-red">ESP32-S3 // WI-FI CSI</span>
+                    <h3>Wi-Fi CSI Presence Radar</h3>
+                    <p>Analyzes Wi-Fi Channel State Information fluctuations to detect motion and room presence locally without cameras.</p>
+                    <button type="button" class="card-action" onclick="event.stopPropagation(); openProjectModal('csi')">Preview Project →</button>
+                </div>
+            </div>
+
+            <div class="anim-card reveal" onclick="openProjectModal('connect')">
+                <div class="card-glare"></div>
+                <div class="card-inner">
+                    <span class="badge-red">WEBRTC // P2P</span>
+                    <h3>BlackBD Connect</h3>
+                    <p>Peer-to-peer audio, video calling, and real-time messaging web application built for direct communication.</p>
+                    <button type="button" class="card-action" onclick="event.stopPropagation(); openProjectModal('connect')">Preview Project →</button>
+                </div>
+            </div>
+
+            <div class="anim-card reveal" onclick="openProjectModal('ocr')">
+                <div class="card-glare"></div>
+                <div class="card-inner">
+                    <span class="badge-red">OCR // TRANSLATOR</span>
+                    <h3>Smart OCR &amp; Translator</h3>
+                    <p>Browser-based document scanning and multi-language translation utility for fast text extraction and workflows.</p>
+                    <button type="button" class="card-action" onclick="event.stopPropagation(); openProjectModal('ocr')">Preview Project →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Threat Advisories & Glass Shatter -->
+    <section id="advisories">
+        <div class="sec-head reveal">
+            <span class="kicker">// SECURITY AWARENESS</span>
+            <h2>Cyber Risk Advisories &amp; Defense Notes</h2>
+            <p>Educational notes on common online threats, account safety, and network protection.</p>
+        </div>
+
+        <div class="table-wrap reveal">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Awareness Topic</th>
+                        <th>Priority</th>
+                        <th class="col-surface">Area</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-family: 'JetBrains Mono', monospace; white-space: nowrap;">BBD-09</td>
+                        <td>
+                            Unverified Software &amp; Fake Downloads — risks of untrusted installers and credential theft
+                            <span class="surface-sub">Area: Desktop / Windows</span>
+                        </td>
+                        <td><span class="crit">HIGH RISK</span></td>
+                        <td class="col-surface">Desktop / Windows</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'JetBrains Mono', monospace; white-space: nowrap;">BBD-08</td>
+                        <td>
+                            Account &amp; Page Takeover Prevention — securing 2FA, permissions, and login links
+                            <span class="surface-sub">Area: Social &amp; Accounts</span>
+                        </td>
+                        <td><span class="crit">HIGH RISK</span></td>
+                        <td class="col-surface">Social &amp; Accounts</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'JetBrains Mono', monospace; white-space: nowrap;">BBD-07</td>
+                        <td>
+                            Public Wireless Hygiene — protecting data on open or shared Wi-Fi networks
+                            <span class="surface-sub">Area: Mobile &amp; Wi-Fi</span>
+                        </td>
+                        <td><span class="badge-red" style="margin:0;">ADVISORY</span></td>
+                        <td class="col-surface">Mobile &amp; Wi-Fi</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Interactive Glass-Shatter Channel Unlock -->
+        <div class="shatter-zone reveal" id="channels">
+            <div class="vault-unlocked">
+                <div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ember);">
+                        ● VERIFIED BLACKBD CHANNELS UNLOCKED
+                    </div>
+                    <h3 style="font-size: 1.2rem; color: var(--text-main); margin-top: 4px;">OfficialBlackBD &amp; blackbd2.0</h3>
+                    <p style="color: var(--steel); font-size: 0.9rem;">
+                        Direct contact: <strong style="color: var(--text-main);">blackbd2.0@proton.me</strong>
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="https://facebook.com/OfficialBlackBD" target="_blank" class="btn-crimson">Facebook</a>
+                    <a href="https://youtube.com/@blackbd2.0" target="_blank" class="btn-steel">YouTube</a>
+                    <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-steel">GitHub</a>
+                    <a href="mailto:blackbd2.0@proton.me" class="btn-steel">Email</a>
+                </div>
+            </div>
+
+            <div class="vault-glass" id="glassBarrier" onclick="shatterBarrier(event)">
+                <div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--crimson);">
+                        ■ GLASS SHIELD LOCKED // CLICK TO SHATTER
+                    </div>
+                    <h3 style="font-size: 1.2rem; color: var(--text-main); margin-top: 4px;">Shatter Glass to Unlock Verified BlackBD Channels</h3>
+                    <p style="color: var(--steel); font-size: 0.9rem;">Click this glass panel to trigger the shatter animation and reveal official links.</p>
+                </div>
+                <span class="btn-crimson">💥 SHATTER GLASS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Privacy Policy & Terms -->
+    <footer>
+        <div>
+            <strong style="color: var(--text-main);">BLACK<span style="color:var(--crimson);">BD</span></strong> • blackbd2.0@proton.me • &copy; 2026
+        </div>
+        <div class="footer-links">
+            <button type="button" class="legal-btn" onclick="openLegalModal('privacy')">PRIVACY POLICY</button>
+            <button type="button" class="legal-btn" onclick="openLegalModal('terms')">TERMS &amp; CONDITIONS</button>
+            <a href="https://github.com/OfficialBlackBD" target="_blank">GITHUB</a>
+            <a href="mailto:blackbd2.0@proton.me">EMAIL</a>
+        </div>
+    </footer>
+
+    <!-- Project Preview & Legal Modal -->
+    <div class="modal-backdrop" id="legalModal" onclick="closeLegalOnBackdrop(event)">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 id="modalTitle">Preview</h3>
+                <button type="button" class="close-modal" onclick="closeLegalModal()">CLOSE [X]</button>
+            </div>
+            <div class="modal-content" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const projectDetails = {
+            csi: {
+                title: "Wi-Fi CSI Presence Radar — Lab Preview",
+                html: `
+                    <p><strong>Category:</strong> Wireless Sensing &amp; Embedded Hardware Prototype</p>
+                    <p>Captures and analyzes Channel State Information (CSI) variations from wireless signals to observe movement and room presence locally without optical cameras.</p>
+                    <div class="modal-specs">
+                        <span class="modal-spec-tag">ESP32-S3</span>
+                        <span class="modal-spec-tag">Wi-Fi CSI</span>
+                        <span class="modal-spec-tag">Python Telemetry</span>
+                        <span class="modal-spec-tag">Local Lab</span>
+                    </div>
+                    <p>Designed for local experimentation, signal behavior study, and non-intrusive presence sensing research.</p>
+                    <div class="modal-footer-actions">
+                        <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-crimson">Open GitHub Profile ↗</a>
+                        <button type="button" class="btn-steel" onclick="closeLegalModal()">Close Preview</button>
+                    </div>
+                `
+            },
+            connect: {
+                title: "BlackBD Connect — WebRTC Preview",
+                html: `
+                    <p><strong>Category:</strong> Peer-to-Peer Web Communication</p>
+                    <p>Browser-based audio, video calling, and real-time chat interface leveraging WebRTC for direct peer connections and low-latency interaction.</p>
+                    <div class="modal-specs">
+                        <span class="modal-spec-tag">WebRTC</span>
+                        <span class="modal-spec-tag">Audio &amp; Video</span>
+                        <span class="modal-spec-tag">Real-Time Chat</span>
+                        <span class="modal-spec-tag">Web App</span>
+                    </div>
+                    <p>Built to explore direct browser media streaming, signaling flow, and responsive call controls.</p>
+                    <div class="modal-footer-actions">
+                        <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-crimson">Open GitHub Profile ↗</a>
+                        <button type="button" class="btn-steel" onclick="closeLegalModal()">Close Preview</button>
+                    </div>
+                `
+            },
+            ocr: {
+                title: "Smart OCR & Translator — Utility Preview",
+                html: `
+                    <p><strong>Category:</strong> Text Extraction &amp; Translation Tool</p>
+                    <p>Helps extract text from images and documents and translate content across languages for faster everyday reading and study workflows.</p>
+                    <div class="modal-specs">
+                        <span class="modal-spec-tag">OCR Extraction</span>
+                        <span class="modal-spec-tag">Multi-Language</span>
+                        <span class="modal-spec-tag">Web Utility</span>
+                    </div>
+                    <p>Focused on fast browser usability, clean layout, and practical text conversion workflows.</p>
+                    <div class="modal-footer-actions">
+                        <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-crimson">Open GitHub Profile ↗</a>
+                        <button type="button" class="btn-steel" onclick="closeLegalModal()">Close Preview</button>
+                    </div>
+                `
+            }
+        };
+
+        const legalDocs = {
+            privacy: `
+                <p><strong>Effective Date:</strong> December 2026 • <strong>Contact:</strong> blackbd2.0@proton.me</p>
+                <h4>1. Information We Collect</h4>
+                <p>BlackBD does not require account registration or store sensitive personal profiles directly on this static showcase page. Your selected theme (Dark or White) is saved locally in your browser via <code>localStorage</code>.</p>
+                <h4>2. Direct Communication</h4>
+                <p>If you reach out via email (<code>blackbd2.0@proton.me</code>) or connected social/GitHub platforms, your message details are used solely to reply to your inquiry or support request.</p>
+                <h4>3. Third-Party Services &amp; Advertising</h4>
+                <p>This site loads external assets such as fonts, images, and outbound links (GitHub, YouTube, Facebook). Third-party services and advertising partners (such as ad networks) may use cookies or standard web telemetry according to their own privacy policies.</p>
+            `,
+            terms: `
+                <p><strong>Effective Date:</strong> December 2026 • <strong>Operator:</strong> BlackBD (Abdur Rahman)</p>
+                <h4>1. Educational &amp; Defensive Purpose</h4>
+                <p>All cybersecurity notes, hardware experiments, and software demonstrations shared by BlackBD are provided strictly for educational, defensive, and awareness purposes. You agree not to use any shared concepts or code for unauthorized access, disruption, or unlawful activity.</p>
+                <h4>2. No Warranty</h4>
+                <p>Projects, prototypes, and informational advisories are provided "as is" without warranties of any kind. Always test software and hardware configurations safely in authorized environments.</p>
+                <h4>3. External Links &amp; Updates</h4>
+                <p>External links lead to third-party platforms outside BlackBD's direct control. Terms and policies may be updated periodically on this page.</p>
+            `
+        };
+
+        function openProjectModal(key) {
+            const item = projectDetails[key];
+            if (!item) return;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalBody').innerHTML = item.html;
+            document.getElementById('legalModal').classList.add('open');
+        }
+
+        function openLegalModal(type) {
+            document.getElementById('modalTitle').textContent = type === 'privacy' ? 'Privacy Policy — BlackBD' : 'Terms & Conditions — BlackBD';
+            document.getElementById('modalBody').innerHTML = legalDocs[type] || '';
+            document.getElementById('legalModal').classList.add('open');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legalModal').classList.remove('open');
+        }
+
+        function closeLegalOnBackdrop(e) {
+            if (e.target.id === 'legalModal') closeLegalModal();
+        }
+
+        function applyTheme(isLight) {
+            document.body.classList.toggle('light-mode', isLight);
+            document.getElementById('themeIcon').textContent = isLight ? '☾' : '☀';
+            document.getElementById('themeLabel').textContent = isLight ? 'DARK' : 'WHITE';
+        }
+
+        function toggleTheme() {
+            const isLight = !document.body.classList.contains('light-mode');
+            applyTheme(isLight);
+            localStorage.setItem('blackbd-theme', isLight ? 'light' : 'dark');
+        }
+
+        if (localStorage.getItem('blackbd-theme') === 'light') {
+            applyTheme(true);
+        }
+
+        setInterval(() => {
+            document.getElementById('live-clock').textContent = new Date().toLocaleTimeString();
+        }, 1000);
+
+        const lines = [
+            "loading blackbd_lab --mode=defensive-research",
+            "csi telemetry & awareness modules [ONLINE]",
+            "contact: blackbd2.0@proton.me"
+        ];
+        let lIdx = 0, cIdx = 0;
+        (function typeLine() {
+            const el = document.getElementById('hero-typed');
+            const current = lines[lIdx];
+            el.textContent = current.slice(0, ++cIdx);
+            if (cIdx === current.length) {
+                lIdx = (lIdx + 1) % lines.length;
+                cIdx = 0;
+                setTimeout(typeLine, 1700);
+            } else {
+                setTimeout(typeLine, 45);
+            }
+        })();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('.anim-card').forEach(card => {
+            const glare = card.querySelector('.card-glare');
+            const move = (cx, cy) => {
+                const r = card.getBoundingClientRect();
+                const x = cx - r.left;
+                const y = cy - r.top;
+                const rx = ((y - r.height / 2) / (r.height / 2)) * -10;
+                const ry = ((x - r.width / 2) / (r.width / 2)) * 10;
+                card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02, 1.02, 1.02)`;
+                if (glare) glare.style.background = `radial-gradient(circle at ${x}px ${y}px, var(--glare-color), transparent 65%)`;
+            };
+            card.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+            card.addEventListener('touchmove', e => { if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+            card.addEventListener('mouseleave', () => card.style.transform = 'rotateX(0) rotateY(0) scale3d(1,1,1)');
+        });
+
+        function shatterBarrier(e) {
+            const glass = document.getElementById('glassBarrier');
+            const zone = document.getElementById('channels');
+            if (!glass || glass.dataset.done) return;
+            glass.dataset.done = 'true';
+
+            const rect = glass.getBoundingClientRect();
+            const ox = e.clientX ? e.clientX - rect.left : rect.width / 2;
+            const oy = e.clientY ? e.clientY - rect.top : rect.height / 2;
+            glass.style.display = 'none';
+
+            for (let i = 0; i < 28; i++) {
+                const shard = document.createElement('div');
+                shard.className = 'glass-shard';
+                const size = Math.random() * 56 + 28;
+                const x = Math.random() * (rect.width - size);
+                const y = Math.random() * (rect.height - size);
+                shard.style.width = size + 'px';
+                shard.style.height = size + 'px';
+                shard.style.left = x + 'px';
+                shard.style.top = y + 'px';
+                shard.style.clipPath = `polygon(${Math.random()*30}% 0%, 100% ${Math.random()*30}%, ${65+Math.random()*35}% 100%, 0% ${65+Math.random()*35}%)`;
+                zone.appendChild(shard);
+
+                const dx = (x + size / 2 - ox) * (Math.random() * 1.4 + 0.5);
+                const dy = (y + size / 2 - oy) * 0.7 + 230;
+                shard.animate([
+                    { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate3d(${dx}px, ${dy}px, 50px) rotate(${(Math.random()-0.5)*640}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 500 + 650,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    fill: 'forwards'
+                });
+                setTimeout(() => shard.remove(), 1200);
+            }
+        }
+
+        const canvas = document.getElementById('spark-canvas');
+        const ctx = canvas.getContext('2d');
+        let sparks = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 34; i++) {
+            sparks.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.2 + 0.7,
+                vy: Math.random() * 0.8 + 0.35,
+                vx: (Math.random() - 0.5) * 0.5,
+                alpha: Math.random() * 0.65 + 0.2,
+                color: Math.random() > 0.45 ? '255, 30, 56' : '255, 106, 0'
+            });
+        }
+
+        (function animateSparks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sparks.forEach(s => {
+                s.y -= s.vy;
+                s.x += s.vx;
+                if (s.y < -10) {
+                    s.y = canvas.height + 10;
+                    s.x = Math.random() * canvas.width;
+                }
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateSparks);
+        })();
+    </script>
+</body>
+</html>
