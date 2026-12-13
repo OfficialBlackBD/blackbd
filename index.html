@@ -25,15 +25,29 @@
     <meta name="twitter:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
 
     <!-- Structured Data (Person & WebSite) -->
+    <!-- Structured Data (ProfilePage, Person, WebSite & BreadcrumbList) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "ProfilePage",
+          "@id": "https://officialblackbd.github.io/blackbd/#profilepage",
+          "url": "https://officialblackbd.github.io/blackbd/",
+          "name": "BlackBD — Abdur Rahman",
+          "dateCreated": "2024-01-01T00:00:00+06:00",
+          "dateModified": "2026-04-01T00:00:00+06:00",
+          "mainEntity": {
+            "@id": "https://officialblackbd.github.io/blackbd/#person"
+          }
+        },
+        {
           "@type": "Person",
           "@id": "https://officialblackbd.github.io/blackbd/#person",
           "name": "Abdur Rahman",
           "alternateName": ["BlackBD", "OfficialBlackBD"],
+          "description": "Founder of BlackBD — cybersecurity awareness educator, web utility builder, and embedded hardware prototyper.",
+          "image": "https://i.ibb.co/hFhcNqH9/logo.jpg",
           "url": "https://officialblackbd.github.io/blackbd/",
           "sameAs": [
             "https://www.facebook.com/OfficialBlackBD",
@@ -53,11 +67,23 @@
           "@id": "https://officialblackbd.github.io/blackbd/#website",
           "url": "https://officialblackbd.github.io/blackbd/",
           "name": "BlackBD",
-          "description": "BlackBD by Abdur Rahman — practical cybersecurity awareness, defensive risk notes, web utilities, and embedded hardware prototypes.",
+          "description": "BlackBD by Abdur Rahman — practical cybersecurity awareness, defensive risk notes, free browser web utilities, and embedded hardware prototypes.",
           "author": {
             "@id": "https://officialblackbd.github.io/blackbd/#person"
           },
           "inLanguage": ["en", "bn"]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://officialblackbd.github.io/blackbd/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "BlackBD",
+              "item": "https://officialblackbd.github.io/blackbd/"
+            }
+          ]
         }
       ]
     }
