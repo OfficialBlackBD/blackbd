@@ -3,23 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#040507">
     <title>BlackBD — Cybersecurity Awareness, Web Utilities &amp; Hardware Lab</title>
-    <meta name="description" content="BlackBD by Abdur Rahman — practical cybersecurity awareness, defensive risk notes, web utilities, and embedded hardware prototypes.">
+    <meta name="description" content="BlackBD by Abdur Rahman — practical cybersecurity awareness, defensive risk notes, free browser web utilities, and embedded hardware prototypes.">
+    <link rel="canonical" href="https://officialblackbd.github.io/blackbd/">
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hFhcNqH9/logo.jpg">
 
     <!-- Open Graph / Social Share Preview Tags -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlackBD">
     <meta property="og:title" content="BlackBD — Cybersecurity Awareness, Web Utilities &amp; Hardware Lab">
-    <meta property="og:description" content="Defensive security notes, ESP32 Wi-Fi CSI sensing, WebRTC &amp; OCR utilities, and verified channels by BlackBD.">
+    <meta property="og:description" content="Defensive security notes, free browser security tools, ESP32 Wi-Fi CSI sensing, and verified channels by BlackBD.">
     <meta property="og:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
-    <meta property="og:url" content="https://github.com/OfficialBlackBD">
+    <meta property="og:url" content="https://officialblackbd.github.io/blackbd/">
 
     <!-- Twitter Card Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="BlackBD — Cybersecurity Awareness, Web Utilities &amp; Hardware Lab">
-    <meta name="twitter:description" content="Defensive security notes, ESP32 Wi-Fi CSI sensing, WebRTC &amp; OCR utilities, and verified channels by BlackBD.">
+    <meta name="twitter:description" content="Defensive security notes, free browser security tools, ESP32 Wi-Fi CSI sensing, and verified channels by BlackBD.">
     <meta name="twitter:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
 
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <!-- Structured Data (Person & WebSite) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://officialblackbd.github.io/blackbd/#person",
+          "name": "Abdur Rahman",
+          "alternateName": ["BlackBD", "OfficialBlackBD"],
+          "url": "https://officialblackbd.github.io/blackbd/",
+          "sameAs": [
+            "https://www.facebook.com/OfficialBlackBD",
+            "https://github.com/OfficialBlackBD",
+            "https://youtube.com/@blackbd2.0"
+          ],
+          "knowsAbout": [
+            "Defensive Cybersecurity",
+            "Cybersecurity Awareness",
+            "Embedded Hardware Prototyping",
+            "ESP32 Wi-Fi CSI Sensing",
+            "Web Utilities"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://officialblackbd.github.io/blackbd/#website",
+          "url": "https://officialblackbd.github.io/blackbd/",
+          "name": "BlackBD",
+          "description": "BlackBD by Abdur Rahman — practical cybersecurity awareness, defensive risk notes, web utilities, and embedded hardware prototypes.",
+          "author": {
+            "@id": "https://officialblackbd.github.io/blackbd/#person"
+          },
+          "inLanguage": ["en", "bn"]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-void: #040507;
@@ -29,12 +75,14 @@
             --bg-topbar: rgba(11, 13, 18, 0.94);
             --card-grad: linear-gradient(160deg, rgba(18, 22, 31, 0.94), rgba(8, 10, 14, 0.98));
             --vault-grad: linear-gradient(135deg, rgba(255, 30, 56, 0.14), rgba(11, 13, 18, 0.96));
-            --glass-bg: rgba(16, 20, 29, 0.84);
+            --glass-bg: rgba(16, 20, 29, 0.86);
             --terminal-bg: #040507;
             --stat-bg: rgba(4, 5, 7, 0.82);
             --crimson: #ff1e38;
             --crimson-dark: #990f20;
             --ember: #ff6a00;
+            --safe: #10b981;
+            --warn: #f59e0b;
             --text-main: #ffffff;
             --silver: #e2e8f0;
             --steel: #94a3b8;
@@ -48,16 +96,18 @@
             --bg-void: #f4f6f9;
             --bg-panel: #ffffff;
             --bg-panel-hover: #f8fafc;
-            --bg-header: rgba(255, 255, 255, 0.9);
+            --bg-header: rgba(255, 255, 255, 0.92);
             --bg-topbar: #ffffff;
             --card-grad: linear-gradient(160deg, #ffffff, #f1f5f9);
             --vault-grad: linear-gradient(135deg, rgba(225, 29, 72, 0.08), #ffffff);
-            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-bg: rgba(255, 255, 255, 0.88);
             --terminal-bg: #0f172a;
             --stat-bg: #f8fafc;
             --crimson: #e11d48;
             --crimson-dark: #be123c;
             --ember: #ea580c;
+            --safe: #059669;
+            --warn: #d97706;
             --text-main: #0f172a;
             --silver: #1e293b;
             --steel: #475569;
@@ -77,15 +127,20 @@
         body {
             background-color: var(--bg-void);
             color: var(--silver);
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
             line-height: 1.65;
             overflow-x: hidden;
             transition: background-color 0.35s ease, color 0.35s ease;
         }
 
         h1, h2, h3 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
             letter-spacing: -0.02em;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--crimson);
+            outline-offset: 3px;
         }
 
         #spark-canvas {
@@ -211,7 +266,7 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 28px;
+            gap: 24px;
         }
 
         nav a {
@@ -245,7 +300,7 @@
             flex-shrink: 0;
         }
 
-        .theme-toggle {
+        .icon-btn {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.74rem;
             font-weight: 600;
@@ -261,10 +316,37 @@
             transition: transform 0.2s ease, border-color 0.25s ease;
         }
 
-        .theme-toggle:hover {
+        .icon-btn:hover {
             border-color: var(--crimson);
             transform: translateY(-2px);
         }
+
+        .menu-btn { display: none; }
+
+        .mobile-nav {
+            display: none;
+            position: sticky;
+            top: 61px;
+            z-index: 999;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border-red);
+            padding: 12px 5%;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mobile-nav.open { display: flex; }
+
+        .mobile-nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-silver);
+        }
+
+        .mobile-nav a:last-child { border-bottom: none; }
 
         .btn-crimson {
             background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
@@ -299,6 +381,7 @@
             font-weight: 600;
             font-size: 0.86rem;
             text-decoration: none;
+            cursor: pointer;
             transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
             display: inline-flex;
             align-items: center;
@@ -336,7 +419,7 @@
 
         .hero h1 {
             font-size: 2.95rem;
-            line-height: 1.12;
+            line-height: 1.15;
             font-weight: 800;
             color: var(--text-main);
             margin-bottom: 16px;
@@ -488,6 +571,7 @@
             font-size: 0.74rem;
             color: #e2e8f0;
             word-break: break-word;
+            min-height: 44px;
         }
 
         section {
@@ -499,9 +583,7 @@
             border-top: 1px solid var(--border-silver);
         }
 
-        .sec-head {
-            margin-bottom: 36px;
-        }
+        .sec-head { margin-bottom: 36px; }
 
         .sec-head h2 {
             font-size: 2rem;
@@ -512,7 +594,7 @@
 
         .sec-head p {
             color: var(--steel);
-            max-width: 600px;
+            max-width: 660px;
             font-size: 0.96rem;
         }
 
@@ -599,6 +681,150 @@
 
         .card-action:hover { gap: 11px; color: var(--ember); }
 
+        /* Everyday Toolkit Styles */
+        .toolkit-shell {
+            background: var(--card-grad);
+            border: 1px solid var(--border-silver);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .tool-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-silver);
+            margin-bottom: 20px;
+        }
+
+        .tool-tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            background: var(--stat-bg);
+            color: var(--steel);
+            border: 1px solid var(--border-silver);
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tool-tab:hover {
+            border-color: var(--crimson);
+            color: var(--text-main);
+        }
+
+        .tool-tab.active {
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .tool-panel { display: none; }
+        .tool-panel.active { display: block; }
+
+        .tool-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .tool-input, .tool-textarea {
+            width: 100%;
+            background: var(--terminal-bg);
+            color: #ffffff;
+            border: 1px solid var(--border-silver);
+            border-radius: 6px;
+            padding: 12px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .tool-row .tool-input {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .tool-textarea {
+            min-height: 96px;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        body.light-mode .tool-input,
+        body.light-mode .tool-textarea {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .tool-result {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: var(--stat-bg);
+            border: 1px solid var(--border-silver);
+            font-size: 0.88rem;
+            word-break: break-word;
+            display: none;
+        }
+
+        .tool-result.show { display: block; }
+        .tool-result ul { margin: 8px 0 0 18px; color: var(--steel); }
+
+        .pw-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin: 14px 0;
+            font-size: 0.86rem;
+            color: var(--silver);
+        }
+
+        .pw-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .pw-display {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .strength-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border-silver);
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        .file-drop {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+            padding: 12px;
+            border: 1px dashed var(--border-red);
+            border-radius: 8px;
+            background: var(--stat-bg);
+        }
+
         .table-wrap {
             background: var(--bg-panel);
             border: 1px solid var(--border-silver);
@@ -628,6 +854,21 @@
             white-space: nowrap;
         }
 
+        .advisory-row {
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .advisory-row:hover { background: rgba(255, 30, 56, 0.08); }
+
+        .row-hint {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--ember);
+            display: inline-block;
+            margin-left: 6px;
+        }
+
         .surface-sub {
             display: none;
             margin-top: 6px;
@@ -635,8 +876,6 @@
             font-size: 0.7rem;
             color: var(--steel);
         }
-
-        tbody tr:hover { background: rgba(255, 30, 56, 0.06); }
 
         .crit {
             font-family: 'JetBrains Mono', monospace;
@@ -654,7 +893,7 @@
             position: relative;
             margin-top: 40px;
             border-radius: 10px;
-            min-height: 160px;
+            min-height: 170px;
         }
 
         .vault-unlocked {
@@ -696,6 +935,12 @@
             z-index: 25;
         }
 
+        .scam-note {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--steel);
+        }
+
         footer {
             position: relative;
             z-index: 2;
@@ -732,7 +977,6 @@
 
         footer a:hover, .legal-btn:hover { color: var(--crimson); }
 
-        /* Policy & Project Preview Modals */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -745,9 +989,7 @@
             padding: 16px;
         }
 
-        .modal-backdrop.open {
-            display: flex;
-        }
+        .modal-backdrop.open { display: flex; }
 
         .modal-box {
             background: var(--bg-panel);
@@ -806,6 +1048,14 @@
             margin: 14px 0 6px;
         }
 
+        .modal-content ul {
+            margin: 8px 0 14px 18px;
+            color: var(--steel);
+            font-size: 0.92rem;
+        }
+
+        .modal-content li { margin-bottom: 6px; }
+
         .modal-specs {
             display: flex;
             flex-wrap: wrap;
@@ -832,14 +1082,47 @@
             border-top: 1px solid var(--border-silver);
         }
 
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 3000;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--crimson);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            #spark-canvas, .scan-beam { display: none !important; }
+        }
+
         @media (max-width: 960px) {
             .top-bar { font-size: 0.64rem; padding: 7px 4%; }
             header { padding: 10px 4%; }
             .nav-logo-img { width: 34px; height: 34px; }
             .brand-title { font-size: 1.15rem; letter-spacing: 0.8px; }
-            .theme-toggle { padding: 7px 9px; font-size: 0.68rem; }
+            .icon-btn { padding: 7px 9px; font-size: 0.68rem; }
             .btn-crimson, .btn-steel { padding: 8px 12px; font-size: 0.78rem; }
             nav ul { display: none; }
+            .menu-btn { display: inline-flex; }
+            .hide-sm { display: none; }
 
             .hero { grid-template-columns: 1fr; padding: 24px 4% 48px; gap: 28px; }
             .hero h1 { font-size: 2rem; }
@@ -862,7 +1145,7 @@
 <body>
 
     <div class="ambient-glow"></div>
-    <canvas id="spark-canvas"></canvas>
+    <canvas id="spark-canvas" aria-hidden="true"></canvas>
 
     <!-- Top Operational Bar -->
     <div class="top-bar">
@@ -873,33 +1156,47 @@
     <!-- Header -->
     <header>
         <a href="#" class="brand-box">
-            <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Logo" class="nav-logo-img">
+            <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Logo" width="40" height="40" class="nav-logo-img">
             <div class="brand-title">BLACK<span>BD</span></div>
         </a>
-        <nav>
+        <nav aria-label="Primary Navigation">
             <ul>
-                <li><a href="#overview">Overview</a></li>
-                <li><a href="#systems">Systems &amp; Tools</a></li>
-                <li><a href="#advisories">Advisories</a></li>
+                <li><a href="#overview" data-i18n="navOverview">Overview</a></li>
+                <li><a href="#systems" data-i18n="navSystems">Systems &amp; Tools</a></li>
+                <li><a href="#toolkit" data-i18n="navToolkit">Web Toolkit</a></li>
+                <li><a href="#advisories" data-i18n="navAdvisories">Advisories</a></li>
             </ul>
         </nav>
         <div class="header-actions">
-            <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark Theme">
-                <span id="themeIcon">☀</span> <span id="themeLabel">WHITE</span>
+            <button type="button" class="icon-btn" id="langBtn" onclick="toggleLang()" aria-label="Switch Language">
+                <span id="langLabel">বাং</span>
             </button>
-            <a href="#channels" class="btn-crimson">CHANNELS ⚡</a>
+            <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Switch Light or Dark Theme">
+                <span id="themeIcon">☀</span> <span class="hide-sm" id="themeLabel">WHITE</span>
+            </button>
+            <a href="#channels" class="btn-crimson hide-sm" data-i18n="navChannels">CHANNELS ⚡</a>
+            <button type="button" class="icon-btn menu-btn" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Toggle Menu">☰</button>
         </div>
     </header>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+        <a href="#overview" onclick="closeMobileMenu()" data-i18n="navOverview">Overview</a>
+        <a href="#systems" onclick="closeMobileMenu()" data-i18n="navSystems">Systems &amp; Tools</a>
+        <a href="#toolkit" onclick="closeMobileMenu()" data-i18n="navToolkit">Web Toolkit</a>
+        <a href="#advisories" onclick="closeMobileMenu()" data-i18n="navAdvisories">Advisories</a>
+        <a href="#channels" onclick="closeMobileMenu()" data-i18n="navChannels">CHANNELS ⚡</a>
+    </div>
 
     <!-- Hero & Overview Section -->
     <main class="hero" id="overview">
         <div class="reveal active">
-            <span class="kicker">// DEFENSIVE RESEARCH • AWARENESS LAB • EMBEDDED SYSTEMS</span>
-            <h1>Practical Security &amp; <span class="highlight-red">BlackBD</span> Engineering</h1>
-            <p class="lead-copy">
+            <span class="kicker" data-i18n="heroKicker">// DEFENSIVE RESEARCH • AWARENESS LAB • EMBEDDED SYSTEMS</span>
+            <h1 id="heroTitle">Practical Security &amp; <span class="highlight-red">BlackBD</span> Engineering</h1>
+            <p class="lead-copy" data-i18n="heroLead1">
                 Founded by <strong>Abdur Rahman</strong>, <strong>BlackBD</strong> focuses on defensive cybersecurity education, threat and social-engineering awareness, web utilities, and embedded hardware prototyping.
             </p>
-            <p class="lead-copy">
+            <p class="lead-copy" data-i18n="heroLead2">
                 Our resources explain how common online risks work and how to protect accounts and devices—covering ESP32 Wi-Fi Channel State Information (CSI) sensing, WebRTC utilities, and OCR workflows.
             </p>
 
@@ -907,20 +1204,20 @@
                 <span class="focus-chip">7+ Yrs Security Research</span>
                 <span class="focus-chip">Threat &amp; Scam Awareness</span>
                 <span class="focus-chip">ESP32 &amp; Wi-Fi CSI</span>
-                <span class="focus-chip">Web &amp; Mobile Apps</span>
+                <span class="focus-chip">Free Browser Utilities</span>
             </div>
 
             <div class="hero-btns">
-                <a href="#systems" class="btn-crimson">Explore Projects →</a>
-                <a href="#advisories" class="btn-steel">Safety Advisories</a>
+                <a href="#toolkit" class="btn-crimson" data-i18n="btnToolkit">Open Free Tools →</a>
+                <a href="#advisories" class="btn-steel" data-i18n="btnAdvisories">Safety Advisories</a>
             </div>
         </div>
 
-        <!-- Higher-Positioned Animated Logo & Operative Card -->
+        <!-- Animated Logo & Operative Card -->
         <div class="emblem-card reveal active">
             <div class="scan-beam"></div>
             <div class="logo-stage">
-                <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Emblem" class="hero-logo-img">
+                <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Emblem" width="84" height="84" class="hero-logo-img">
                 <div>
                     <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--ember);">LAB PROFILE // BLACKBD</div>
                     <h2 style="font-size: 1.32rem; color: var(--text-main);">Abdur Rahman</h2>
@@ -931,11 +1228,11 @@
             <div class="stats-strip">
                 <div class="stat-pill">
                     <strong>1.01M+</strong>
-                    <span>Community</span>
+                    <span data-i18n="statComm">Community</span>
                 </div>
                 <div class="stat-pill">
                     <strong>7+ Yrs</strong>
-                    <span>Research</span>
+                    <span data-i18n="statRes">Research</span>
                 </div>
                 <div class="stat-pill">
                     <strong>ESP32-S3</strong>
@@ -953,39 +1250,120 @@
     <section id="systems">
         <div class="sec-head reveal">
             <span class="kicker">// DEPLOYED SYSTEMS</span>
-            <h2>Projects, Tools &amp; Hardware Labs</h2>
-            <p>Click any project card to open a preview modal with details and repository access.</p>
+            <h2 data-i18n="sysTitle">Projects, Tools &amp; Hardware Labs</h2>
+            <p data-i18n="sysSub">Click any project card to open a preview modal with details and repository access.</p>
         </div>
 
         <div class="cards-grid">
-            <div class="anim-card reveal" onclick="openProjectModal('csi')">
+            <div class="anim-card reveal" role="button" tabindex="0" onclick="openProjectModal('csi')" onkeydown="handleCardKey(event, () => openProjectModal('csi'))">
                 <div class="card-glare"></div>
                 <div class="card-inner">
                     <span class="badge-red">ESP32-S3 // WI-FI CSI</span>
                     <h3>Wi-Fi CSI Presence Radar</h3>
-                    <p>Analyzes Wi-Fi Channel State Information fluctuations to detect motion and room presence locally without cameras.</p>
-                    <button type="button" class="card-action" onclick="event.stopPropagation(); openProjectModal('csi')">Preview Project →</button>
+                    <p data-i18n="proj1Desc">Analyzes Wi-Fi Channel State Information fluctuations to detect motion and room presence locally without cameras.</p>
+                    <span class="card-action" data-i18n="previewBtn">Preview Project →</span>
                 </div>
             </div>
 
-            <div class="anim-card reveal" onclick="openProjectModal('connect')">
+            <div class="anim-card reveal" role="button" tabindex="0" onclick="openProjectModal('connect')" onkeydown="handleCardKey(event, () => openProjectModal('connect'))">
                 <div class="card-glare"></div>
                 <div class="card-inner">
                     <span class="badge-red">WEBRTC // P2P</span>
                     <h3>BlackBD Connect</h3>
-                    <p>Peer-to-peer audio, video calling, and real-time messaging web application built for direct communication.</p>
-                    <button type="button" class="card-action" onclick="event.stopPropagation(); openProjectModal('connect')">Preview Project →</button>
+                    <p data-i18n="proj2Desc">Peer-to-peer audio, video calling, and real-time messaging web application built for direct communication.</p>
+                    <span class="card-action" data-i18n="previewBtn">Preview Project →</span>
                 </div>
             </div>
 
-            <div class="anim-card reveal" onclick="openProjectModal('ocr')">
+            <div class="anim-card reveal" role="button" tabindex="0" onclick="openProjectModal('ocr')" onkeydown="handleCardKey(event, () => openProjectModal('ocr'))">
                 <div class="card-glare"></div>
                 <div class="card-inner">
                     <span class="badge-red">OCR // TRANSLATOR</span>
                     <h3>Smart OCR &amp; Translator</h3>
-                    <p>Browser-based document scanning and multi-language translation utility for fast text extraction and workflows.</p>
-                    <button type="button" class="card-action" onclick="event.stopPropagation(); openProjectModal('ocr')">Preview Project →</button>
+                    <p data-i18n="proj3Desc">Browser-based document scanning and multi-language translation utility for fast text extraction and workflows.</p>
+                    <span class="card-action" data-i18n="previewBtn">Preview Project →</span>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Everyday Client-Side Web Toolkit -->
+    <section id="toolkit">
+        <div class="sec-head reveal">
+            <span class="kicker">// 100% LOCAL BROWSER UTILITIES</span>
+            <h2 data-i18n="tkTitle">Everyday Cyber &amp; Web Toolkit</h2>
+            <p data-i18n="tkSub">Every tool runs strictly inside your browser—nothing is sent to any server.</p>
+        </div>
+
+        <div class="toolkit-shell reveal">
+            <div class="tool-tabs" role="tablist" aria-label="Web Utilities">
+                <button type="button" class="tool-tab active" role="tab" aria-selected="true" onclick="switchTool('link', this)" data-i18n="tabLink">Link Inspector &amp; Cleaner</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('pw', this)" data-i18n="tabPw">Password Generator</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('hash', this)" data-i18n="tabHash">SHA-256 Verifier</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('codec', this)" data-i18n="tabCodec">Base64 / URL Tool</button>
+            </div>
+
+            <!-- Panel 1: Link Inspector & Tracker Cleaner -->
+            <div class="tool-panel active" id="panel-link">
+                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:14px;" data-i18n="linkHelp">
+                    Paste any URL to detect phishing indicators and strip tracking parameters (fbclid, utm_*, gclid, si).
+                </p>
+                <form class="tool-row" onsubmit="event.preventDefault(); inspectUrl();">
+                    <input type="text" id="urlInput" class="tool-input" aria-label="URL to inspect" placeholder="https://example.com/?fbclid=IwAR... or suspicious link">
+                    <button type="submit" class="btn-crimson" data-i18n="inspBtn">Inspect &amp; Clean</button>
+                    <button type="button" class="btn-steel" onclick="clearInspector()" data-i18n="clearBtn">Clear</button>
+                </form>
+                <div class="tool-result" id="inspectorResult" aria-live="polite"></div>
+            </div>
+
+            <!-- Panel 2: Password Generator -->
+            <div class="tool-panel" id="panel-pw">
+                <div class="pw-display">
+                    <input type="text" id="pwOutput" class="tool-input" readonly aria-label="Generated password">
+                    <button type="button" class="btn-crimson" onclick="generatePassword()" data-i18n="pwGenBtn">Generate</button>
+                    <button type="button" class="btn-steel" onclick="copyTextValue('pwOutput', 'Password copied!')" data-i18n="copyBtn">Copy</button>
+                </div>
+                <div class="pw-options">
+                    <label>Length: <strong id="pwLenVal" style="color:var(--text-main);">16</strong>
+                        <input type="range" id="pwLen" min="8" max="32" value="16" oninput="document.getElementById('pwLenVal').textContent=this.value; generatePassword();">
+                    </label>
+                    <label><input type="checkbox" id="pwUpper" checked onchange="generatePassword()"> A-Z</label>
+                    <label><input type="checkbox" id="pwLower" checked onchange="generatePassword()"> a-z</label>
+                    <label><input type="checkbox" id="pwNum" checked onchange="generatePassword()"> 0-9</label>
+                    <label><input type="checkbox" id="pwSym" checked onchange="generatePassword()"> !@#$</label>
+                </div>
+                <div class="strength-bar"><div class="strength-fill" id="pwStrengthFill"></div></div>
+                <div id="pwStrengthText" style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--steel);"></div>
+            </div>
+
+            <!-- Panel 3: SHA-256 File & Text Verifier -->
+            <div class="tool-panel" id="panel-hash">
+                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:14px;" data-i18n="hashHelp">
+                    Verify downloaded file integrity or compute a SHA-256 checksum locally without uploading the file.
+                </p>
+                <div class="file-drop">
+                    <input type="file" id="hashFileInput" aria-label="Select file for SHA-256" onchange="hashSelectedFile()">
+                    <span style="font-size:0.8rem;color:var(--steel);" data-i18n="orText">Or enter text below:</span>
+                </div>
+                <textarea id="hashTextInput" class="tool-textarea" aria-label="Text to hash" placeholder="Type or paste text to generate SHA-256 hash..."></textarea>
+                <div class="tool-row">
+                    <button type="button" class="btn-crimson" onclick="hashInputText()" data-i18n="hashTextBtn">Hash Text</button>
+                    <input type="text" id="hashCompareInput" class="tool-input" aria-label="Expected SHA-256 to compare" placeholder="Optional: paste official SHA-256 to compare...">
+                </div>
+                <div class="tool-result" id="hashResult" aria-live="polite"></div>
+            </div>
+
+            <!-- Panel 4: Base64 / URL Encoder-Decoder -->
+            <div class="tool-panel" id="panel-codec">
+                <textarea id="codecInput" class="tool-textarea" aria-label="Text for Base64 or URL encoding" placeholder="Enter text, Base64 string, or encoded URL..."></textarea>
+                <div class="tool-row">
+                    <button type="button" class="btn-crimson" onclick="runCodec('b64enc')">Base64 Encode</button>
+                    <button type="button" class="btn-steel" onclick="runCodec('b64dec')">Base64 Decode</button>
+                    <button type="button" class="btn-steel" onclick="runCodec('urlenc')">URL Encode</button>
+                    <button type="button" class="btn-steel" onclick="runCodec('urldec')">URL Decode</button>
+                    <button type="button" class="btn-steel" onclick="copyTextValue('codecOutput', 'Output copied!')">Copy Output</button>
+                </div>
+                <textarea id="codecOutput" class="tool-textarea" style="margin-top:12px;margin-bottom:0;" readonly aria-label="Converted output" placeholder="Result appears here..."></textarea>
             </div>
         </div>
     </section>
@@ -994,8 +1372,8 @@
     <section id="advisories">
         <div class="sec-head reveal">
             <span class="kicker">// SECURITY AWARENESS</span>
-            <h2>Cyber Risk Advisories &amp; Defense Notes</h2>
-            <p>Educational notes on common online threats, account safety, and network protection.</p>
+            <h2 data-i18n="advTitle">Cyber Risk Advisories &amp; Defense Notes</h2>
+            <p data-i18n="advSub">Click any row below to open practical protection checklists for common online threats.</p>
         </div>
 
         <div class="table-wrap reveal">
@@ -1003,34 +1381,37 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Awareness Topic</th>
-                        <th>Priority</th>
-                        <th class="col-surface">Area</th>
+                        <th data-i18n="thTopic">Awareness Topic</th>
+                        <th data-i18n="thPriority">Priority</th>
+                        <th class="col-surface" data-i18n="thArea">Area</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr class="advisory-row" tabindex="0" onclick="openAdvisoryModal('bbd09')" onkeydown="handleCardKey(event, () => openAdvisoryModal('bbd09'))">
                         <td style="font-family: 'JetBrains Mono', monospace; white-space: nowrap;">BBD-09</td>
                         <td>
                             Unverified Software &amp; Fake Downloads — risks of untrusted installers and credential theft
+                            <span class="row-hint">[Checklist →]</span>
                             <span class="surface-sub">Area: Desktop / Windows</span>
                         </td>
                         <td><span class="crit">HIGH RISK</span></td>
                         <td class="col-surface">Desktop / Windows</td>
                     </tr>
-                    <tr>
+                    <tr class="advisory-row" tabindex="0" onclick="openAdvisoryModal('bbd08')" onkeydown="handleCardKey(event, () => openAdvisoryModal('bbd08'))">
                         <td style="font-family: 'JetBrains Mono', monospace; white-space: nowrap;">BBD-08</td>
                         <td>
                             Account &amp; Page Takeover Prevention — securing 2FA, permissions, and login links
+                            <span class="row-hint">[Checklist →]</span>
                             <span class="surface-sub">Area: Social &amp; Accounts</span>
                         </td>
                         <td><span class="crit">HIGH RISK</span></td>
                         <td class="col-surface">Social &amp; Accounts</td>
                     </tr>
-                    <tr>
+                    <tr class="advisory-row" tabindex="0" onclick="openAdvisoryModal('bbd07')" onkeydown="handleCardKey(event, () => openAdvisoryModal('bbd07'))">
                         <td style="font-family: 'JetBrains Mono', monospace; white-space: nowrap;">BBD-07</td>
                         <td>
                             Public Wireless Hygiene — protecting data on open or shared Wi-Fi networks
+                            <span class="row-hint">[Checklist →]</span>
                             <span class="surface-sub">Area: Mobile &amp; Wi-Fi</span>
                         </td>
                         <td><span class="badge-red" style="margin:0;">ADVISORY</span></td>
@@ -1051,22 +1432,25 @@
                     <p style="color: var(--steel); font-size: 0.9rem;">
                         Direct contact: <strong style="color: var(--text-main);">blackbd2.0@proton.me</strong>
                     </p>
+                    <p class="scam-note" data-i18n="scamWarn">
+                        ⚠ Verification Note: Only trust links listed here. Beware of fake pages or impersonators asking for money/OTPs.
+                    </p>
                 </div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="https://facebook.com/OfficialBlackBD" target="_blank" class="btn-crimson">Facebook</a>
-                    <a href="https://youtube.com/@blackbd2.0" target="_blank" class="btn-steel">YouTube</a>
-                    <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-steel">GitHub</a>
-                    <a href="mailto:blackbd2.0@proton.me" class="btn-steel">Email</a>
+                    <a href="https://facebook.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer" class="btn-crimson">Facebook</a>
+                    <a href="https://youtube.com/@blackbd2.0" target="_blank" rel="noopener noreferrer" class="btn-steel">YouTube</a>
+                    <a href="https://github.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer" class="btn-steel">GitHub</a>
+                    <button type="button" class="btn-steel" onclick="copyEmail()">Copy Email</button>
                 </div>
             </div>
 
-            <div class="vault-glass" id="glassBarrier" onclick="shatterBarrier(event)">
+            <div class="vault-glass" id="glassBarrier" role="button" tabindex="0" onclick="shatterBarrier(event)" onkeydown="handleCardKey(event, () => shatterBarrier(event))">
                 <div>
                     <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--crimson);">
                         ■ GLASS SHIELD LOCKED // CLICK TO SHATTER
                     </div>
-                    <h3 style="font-size: 1.2rem; color: var(--text-main); margin-top: 4px;">Shatter Glass to Unlock Verified BlackBD Channels</h3>
-                    <p style="color: var(--steel); font-size: 0.9rem;">Click this glass panel to trigger the shatter animation and reveal official links.</p>
+                    <h3 style="font-size: 1.2rem; color: var(--text-main); margin-top: 4px;" data-i18n="glassTitle">Shatter Glass to Unlock Verified BlackBD Channels</h3>
+                    <p style="color: var(--steel); font-size: 0.9rem;" data-i18n="glassSub">Click this glass panel to trigger the shatter animation and reveal official links.</p>
                 </div>
                 <span class="btn-crimson">💥 SHATTER GLASS</span>
             </div>
@@ -1076,28 +1460,390 @@
     <!-- Footer with Privacy Policy & Terms -->
     <footer>
         <div>
-            <strong style="color: var(--text-main);">BLACK<span style="color:var(--crimson);">BD</span></strong> • blackbd2.0@proton.me • &copy; 2026
+            <strong style="color: var(--text-main);">BLACK<span style="color:var(--crimson);">BD</span></strong> • blackbd2.0@proton.me • &copy; <span id="yearNow">2026</span>
         </div>
         <div class="footer-links">
             <button type="button" class="legal-btn" onclick="openLegalModal('privacy')">PRIVACY POLICY</button>
             <button type="button" class="legal-btn" onclick="openLegalModal('terms')">TERMS &amp; CONDITIONS</button>
-            <a href="https://github.com/OfficialBlackBD" target="_blank">GITHUB</a>
+            <a href="https://github.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer">GITHUB</a>
             <a href="mailto:blackbd2.0@proton.me">EMAIL</a>
         </div>
     </footer>
 
-    <!-- Project Preview & Legal Modal -->
-    <div class="modal-backdrop" id="legalModal" onclick="closeLegalOnBackdrop(event)">
+    <!-- Project Preview, Advisory & Legal Modal -->
+    <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeLegalOnBackdrop(event)">
         <div class="modal-box">
             <div class="modal-top">
                 <h3 id="modalTitle">Preview</h3>
-                <button type="button" class="close-modal" onclick="closeLegalModal()">CLOSE [X]</button>
+                <button type="button" class="close-modal" id="closeModalBtn" onclick="closeLegalModal()">CLOSE [ESC]</button>
             </div>
             <div class="modal-content" id="modalBody"></div>
         </div>
     </div>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
     <script>
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        const translations = {
+            en: {
+                navOverview: "Overview",
+                navSystems: "Systems & Tools",
+                navToolkit: "Web Toolkit",
+                navAdvisories: "Advisories",
+                navChannels: "CHANNELS ⚡",
+                heroKicker: "// DEFENSIVE RESEARCH • AWARENESS LAB • EMBEDDED SYSTEMS",
+                heroTitle: 'Practical Security &amp; <span class="highlight-red">BlackBD</span> Engineering',
+                heroLead1: 'Founded by <strong>Abdur Rahman</strong>, <strong>BlackBD</strong> focuses on defensive cybersecurity education, threat and social-engineering awareness, web utilities, and embedded hardware prototyping.',
+                heroLead2: 'Our resources explain how common online risks work and how to protect accounts and devices—covering ESP32 Wi-Fi Channel State Information (CSI) sensing, WebRTC utilities, and OCR workflows.',
+                btnToolkit: "Open Free Tools →",
+                btnAdvisories: "Safety Advisories",
+                statComm: "Community",
+                statRes: "Research",
+                sysTitle: "Projects, Tools & Hardware Labs",
+                sysSub: "Click any project card to open a preview modal with details and repository access.",
+                proj1Desc: "Analyzes Wi-Fi Channel State Information fluctuations to detect motion and room presence locally without cameras.",
+                proj2Desc: "Peer-to-peer audio, video calling, and real-time messaging web application built for direct communication.",
+                proj3Desc: "Browser-based document scanning and multi-language translation utility for fast text extraction and workflows.",
+                previewBtn: "Preview Project →",
+                tkTitle: "Everyday Cyber & Web Toolkit",
+                tkSub: "Every tool runs strictly inside your browser—nothing is sent to any server.",
+                tabLink: "Link Inspector & Cleaner",
+                tabPw: "Password Generator",
+                tabHash: "SHA-256 Verifier",
+                tabCodec: "Base64 / URL Tool",
+                linkHelp: "Paste any URL to detect phishing indicators and strip tracking parameters (fbclid, utm_*, gclid, si).",
+                inspBtn: "Inspect & Clean",
+                clearBtn: "Clear",
+                pwGenBtn: "Generate",
+                copyBtn: "Copy",
+                hashHelp: "Verify downloaded file integrity or compute a SHA-256 checksum locally without uploading the file.",
+                orText: "Or enter text below:",
+                hashTextBtn: "Hash Text",
+                advTitle: "Cyber Risk Advisories & Defense Notes",
+                advSub: "Click any row below to open practical protection checklists for common online threats.",
+                thTopic: "Awareness Topic",
+                thPriority: "Priority",
+                thArea: "Area",
+                scamWarn: "⚠ Verification Note: Only trust links listed here. Beware of fake pages or impersonators asking for money/OTPs.",
+                glassTitle: "Shatter Glass to Unlock Verified BlackBD Channels",
+                glassSub: "Click this glass panel to trigger the shatter animation and reveal official links."
+            },
+            bn: {
+                navOverview: "পরিচিতি",
+                navSystems: "প্রজেক্ট ও ল্যাব",
+                navToolkit: "ফ্রি টুলস",
+                navAdvisories: "সতর্কবার্তা",
+                navChannels: "চ্যানেল ⚡",
+                heroKicker: "// ডিফেন্সিভ রিসার্চ • সচেতনতা ল্যাব • এমবেডেড সিস্টেমস",
+                heroTitle: 'প্র্যাকটিক্যাল সিকিউরিটি ও <span class="highlight-red">BlackBD</span> ইঞ্জিনিয়ারিং',
+                heroLead1: '<strong>আব্দুর রহমান</strong> প্রতিষ্ঠিত <strong>BlackBD</strong> কাজ করে ডিফেন্সিভ সাইবার সিকিউরিটি শিক্ষা, সোশ্যাল ইঞ্জিনিয়ারিং ও প্রতারণা সচেতনতা, ওয়েব ইউটিলিটি এবং হার্ডওয়্যার প্রোটোটাইপিং নিয়ে।',
+                heroLead2: 'আমাদের রিসোর্সগুলো সাধারণ অনলাইন ঝুঁকি কীভাবে কাজ করে এবং কীভাবে অ্যাকাউন্ট ও ডিভাইস সুরক্ষিত রাখতে হয় তা সহজভাবে ব্যাখ্যা করে—যার মধ্যে ESP32 Wi-Fi CSI, WebRTC এবং OCR টুল অন্তর্ভুক্ত।',
+                btnToolkit: "ফ্রি টুলস ব্যবহার করুন →",
+                btnAdvisories: "নিরাপত্তা নির্দেশিকা",
+                statComm: "কমিউনিটি",
+                statRes: "রিসার্চ",
+                sysTitle: "প্রজেক্ট, টুলস ও হার্ডওয়্যার ল্যাব",
+                sysSub: "বিস্তারিত বিবরণ ও GitHub লিংক দেখতে যেকোনো কার্ডে ক্লিক করুন।",
+                proj1Desc: "ক্যামেরা ছাড়াই ওয়াই-ফাই সিগন্যালের CSI পরিবর্তন বিশ্লেষণ করে লোকালভাবে মুভমেন্ট বা উপস্থিতি শনাক্ত করে।",
+                proj2Desc: "সরাসরি পিয়ার-টু-পিয়ার অডিও, ভিডিও কল এবং রিয়েল-টাইম মেসেজিং ওয়েব অ্যাপ্লিকেশন।",
+                proj3Desc: "ছবি বা ডকুমেন্ট থেকে দ্রুত লেখা স্ক্যান ও বহুভাষিক অনুবাদের ব্রাউজার-ভিত্তিক ইউটিলিটি।",
+                previewBtn: "প্রিভিউ দেখুন →",
+                tkTitle: "প্রয়োজনীয় সাইবার ও ওয়েব টুলস",
+                tkSub: "প্রতিটি টুল ১০০% আপনার ব্রাউজারেই চলে—কোনো ডেটা বা ফাইল সার্ভারে পাঠানো হয় না।",
+                tabLink: "লিংক চেকার ও ক্লিনার",
+                tabPw: "পাসওয়ার্ড জেনারেটর",
+                tabHash: "SHA-256 ফাইল যাচাই",
+                tabCodec: "Base64 / URL টুল",
+                linkHelp: "সন্দেহজনক লিংকের ঝুঁকি যাচাই করুন এবং fbclid, utm_* বা gclid ট্র্যাকার মুছে ক্লিন লিংক তৈরি করুন।",
+                inspBtn: "যাচাই ও ক্লিন করুন",
+                clearBtn: "মুছুন",
+                pwGenBtn: "নতুন পাসওয়ার্ড",
+                copyBtn: "কপি",
+                hashHelp: "ডাউনলোড করা ফাইল আসল কি না যাচাই করতে লোকালভাবে SHA-256 হ্যাশ বের করুন (ফাইল আপলোড হয় না)।",
+                orText: "অথবা নিচে টেক্সট লিখুন:",
+                hashTextBtn: "টেক্সট হ্যাশ করুন",
+                advTitle: "সাইবার ঝুঁকি ও সুরক্ষা নির্দেশিকা",
+                advSub: "যেকোনো সারিতে ক্লিক করে সংশ্লিষ্ট ঝুঁকি থেকে বাঁচার করণীয় তালিকা দেখুন।",
+                thTopic: "সচেতনতা বিষয়",
+                thPriority: "গুরুত্ব",
+                thArea: "ক্ষেত্র",
+                scamWarn: "⚠ সতর্কতা: শুধুমাত্র এখানে থাকা অফিসিয়াল লিংকগুলোই বিশ্বাস করুন। BlackBD নাম ব্যবহারকারী ভুয়া পেজ বা OTP/টাকা চাওয়া প্রতারক থেকে সাবধান।",
+                glassTitle: "ভেরিফায়েড BlackBD চ্যানেল আনলক করতে গ্লাস ভাঙুন",
+                glassSub: "অফিসিয়াল লিংকগুলো দেখতে এই গ্লাস প্যানেলে ক্লিক করুন।"
+            }
+        };
+
+        let currentLang = localStorage.getItem('blackbd-lang') || 'en';
+
+        function applyLang(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    if (key === 'heroLead1') el.innerHTML = dict[key];
+                    else el.textContent = dict[key];
+                }
+            });
+            document.getElementById('heroTitle').innerHTML = dict.heroTitle;
+            document.getElementById('langLabel').textContent = lang === 'en' ? 'বাং' : 'EN';
+            document.documentElement.lang = lang;
+        }
+
+        function toggleLang() {
+            const next = currentLang === 'en' ? 'bn' : 'en';
+            applyLang(next);
+            localStorage.setItem('blackbd-lang', next);
+        }
+
+        if (currentLang === 'bn') applyLang('bn');
+
+        /* Toolkit Tab Switcher */
+        function switchTool(name, btn) {
+            document.querySelectorAll('.tool-tab').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            document.getElementById('panel-' + name).classList.add('active');
+        }
+
+        /* Tool 1: Link Inspector & Tracker Cleaner */
+        function inspectUrl() {
+            const raw = document.getElementById('urlInput').value.trim();
+            const box = document.getElementById('inspectorResult');
+            if (!raw) {
+                box.className = 'tool-result show';
+                box.innerHTML = '<strong>Please paste a URL to inspect.</strong>';
+                return;
+            }
+
+            let parsed;
+            try {
+                parsed = new URL(/^[a-zA-Z]+:\/\//.test(raw) ? raw : 'https://' + raw);
+            } catch {
+                box.className = 'tool-result show';
+                box.style.borderColor = 'var(--crimson)';
+                box.innerHTML = '<strong style="color:var(--crimson);">Invalid URL format.</strong> Double-check the pasted text.';
+                return;
+            }
+
+            const flags = [];
+            const host = parsed.hostname.toLowerCase();
+
+            if (raw.toLowerCase().startsWith('http://')) {
+                flags.push('Uses unencrypted HTTP instead of HTTPS.');
+            }
+            if (parsed.username || parsed.password) {
+                flags.push('Contains "@" credentials before host—a classic trick to disguise the real domain.');
+            }
+            if (host.includes('xn--')) {
+                flags.push('Contains Punycode ("xn--") which can mimic trusted domains using lookalike characters.');
+            }
+            if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+                flags.push('Points directly to a raw IP address instead of a domain name.');
+            }
+            if (host.split('.').length >= 4) {
+                flags.push('Deep subdomain chain (' + escapeHtml(host) + ') — verify the rightmost root domain.');
+            }
+            if (/(login|verify|secure|update|gift|claim|free|support)/i.test(host) && host.split('.').length >= 3) {
+                flags.push('Contains account/urgency keywords in subdomain—common in phishing links.');
+            }
+
+            /* Strip tracking parameters */
+            const cleaned = new URL(parsed.toString());
+            const trackingKeys = ['fbclid', 'gclid', 'dclid', 'msclkid', 'mc_cid', 'mc_eid', 'igshid', 'si', 'ref_src'];
+            let removedCount = 0;
+            for (const key of Array.from(cleaned.searchParams.keys())) {
+                if (key.toLowerCase().startsWith('utm_') || trackingKeys.includes(key.toLowerCase())) {
+                    cleaned.searchParams.delete(key);
+                    removedCount++;
+                }
+            }
+            const cleanStr = cleaned.toString();
+
+            box.className = 'tool-result show';
+            box.style.borderColor = flags.length ? 'var(--warn)' : 'var(--safe)';
+
+            let html = flags.length === 0
+                ? `<strong style="color:var(--safe);">✓ No obvious structural red flags found for host: <code>${escapeHtml(host)}</code></strong>`
+                : `<strong style="color:var(--warn);">⚠ ${flags.length} Warning(s) detected for host: <code>${escapeHtml(host)}</code></strong><ul>${flags.map(f => `<li>${f}</li>`).join('')}</ul>`;
+
+            html += `
+                <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-silver);">
+                    <div style="font-size:0.8rem;color:var(--steel);margin-bottom:6px;">
+                        Clean URL (${removedCount} tracker parameter${removedCount === 1 ? '' : 's'} removed):
+                    </div>
+                    <div class="tool-row">
+                        <input type="text" id="cleanedUrlOut" class="tool-input" readonly value="${escapeHtml(cleanStr)}">
+                        <button type="button" class="btn-steel" onclick="copyTextValue('cleanedUrlOut', 'Clean URL copied!')">Copy Clean URL</button>
+                    </div>
+                </div>
+            `;
+            box.innerHTML = html;
+        }
+
+        function clearInspector() {
+            document.getElementById('urlInput').value = '';
+            const box = document.getElementById('inspectorResult');
+            box.className = 'tool-result';
+            box.innerHTML = '';
+        }
+
+        /* Tool 2: Cryptographically Secure Password Generator */
+        function generatePassword() {
+            const len = parseInt(document.getElementById('pwLen').value, 10) || 16;
+            const sets = [];
+            if (document.getElementById('pwUpper').checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+            if (document.getElementById('pwLower').checked) sets.push('abcdefghijklmnopqrstuvwxyz');
+            if (document.getElementById('pwNum').checked) sets.push('0123456789');
+            if (document.getElementById('pwSym').checked) sets.push('!@#$%^&*()-_=+[]{}');
+
+            const out = document.getElementById('pwOutput');
+            const fill = document.getElementById('pwStrengthFill');
+            const txt = document.getElementById('pwStrengthText');
+
+            if (sets.length === 0) {
+                out.value = '';
+                fill.style.width = '0%';
+                txt.textContent = 'Select at least one character set.';
+                return;
+            }
+
+            const all = sets.join('');
+            const arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+
+            const chars = [];
+            for (let i = 0; i < sets.length && i < len; i++) {
+                chars.push(sets[i][arr[i] % sets[i].length]);
+            }
+            for (let i = chars.length; i < len; i++) {
+                chars.push(all[arr[i] % all.length]);
+            }
+
+            // Shuffle Fisher-Yates using crypto randomness
+            const shuf = new Uint32Array(chars.length);
+            window.crypto.getRandomValues(shuf);
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = shuf[i] % (i + 1);
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+
+            out.value = chars.join('');
+            const entropy = Math.round(len * Math.log2(all.length));
+            let label = 'Moderate', color = 'var(--warn)', pct = 55;
+            if (entropy >= 85) { label = 'Very Strong'; color = 'var(--safe)'; pct = 100; }
+            else if (entropy >= 65) { label = 'Strong'; color = 'var(--safe)'; pct = 80; }
+            else if (entropy < 45) { label = 'Weak'; color = 'var(--crimson)'; pct = 30; }
+
+            fill.style.width = pct + '%';
+            fill.style.backgroundColor = color;
+            txt.textContent = `Strength: ${label} (~${entropy} bits of entropy)`;
+        }
+
+        /* Tool 3: SHA-256 File & Text Verifier */
+        function bufferToHex(buf) {
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function renderHashResult(label, hex) {
+            const box = document.getElementById('hashResult');
+            const expected = document.getElementById('hashCompareInput').value.trim().toLowerCase();
+            box.className = 'tool-result show';
+
+            let matchHtml = '';
+            if (expected) {
+                if (expected === hex) {
+                    box.style.borderColor = 'var(--safe)';
+                    matchHtml = '<div style="margin-top:8px;color:var(--safe);font-weight:700;">✓ MATCH: Checksum matches your expected SHA-256!</div>';
+                } else {
+                    box.style.borderColor = 'var(--crimson)';
+                    matchHtml = '<div style="margin-top:8px;color:var(--crimson);font-weight:700;">✕ MISMATCH: Checksum does NOT match expected SHA-256.</div>';
+                }
+            } else {
+                box.style.borderColor = 'var(--safe)';
+            }
+
+            box.innerHTML = `
+                <div style="font-size:0.8rem;color:var(--steel);margin-bottom:6px;">${escapeHtml(label)}</div>
+                <div class="tool-row">
+                    <input type="text" id="shaOutVal" class="tool-input" readonly value="${hex}">
+                    <button type="button" class="btn-steel" onclick="copyTextValue('shaOutVal', 'SHA-256 copied!')">Copy Hash</button>
+                </div>
+                ${matchHtml}
+            `;
+        }
+
+        async function hashSelectedFile() {
+            const file = document.getElementById('hashFileInput').files[0];
+            if (!file) return;
+            if (!window.crypto || !window.crypto.subtle) {
+                showToast('SHA-256 requires HTTPS or localhost.');
+                return;
+            }
+            const buf = await file.arrayBuffer();
+            const digest = await window.crypto.subtle.digest('SHA-256', buf);
+            renderHashResult(`File: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, bufferToHex(digest));
+        }
+
+        async function hashInputText() {
+            const text = document.getElementById('hashTextInput').value;
+            if (!text) { showToast('Enter text first.'); return; }
+            if (!window.crypto || !window.crypto.subtle) {
+                showToast('SHA-256 requires HTTPS or localhost.');
+                return;
+            }
+            const data = new TextEncoder().encode(text);
+            const digest = await window.crypto.subtle.digest('SHA-256', data);
+            renderHashResult('Text SHA-256 Digest:', bufferToHex(digest));
+        }
+
+        /* Tool 4: Base64 / URL Encoder-Decoder */
+        function runCodec(mode) {
+            const input = document.getElementById('codecInput').value;
+            const out = document.getElementById('codecOutput');
+            try {
+                if (mode === 'b64enc') {
+                    const bytes = new TextEncoder().encode(input);
+                    out.value = btoa(String.fromCharCode(...bytes));
+                } else if (mode === 'b64dec') {
+                    const bin = atob(input.trim());
+                    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+                    out.value = new TextDecoder().decode(bytes);
+                } else if (mode === 'urlenc') {
+                    out.value = encodeURIComponent(input);
+                } else if (mode === 'urldec') {
+                    out.value = decodeURIComponent(input);
+                }
+            } catch {
+                out.value = 'Error: Invalid input format for this operation.';
+            }
+        }
+
+        function copyTextValue(inputId, msg) {
+            const el = document.getElementById(inputId);
+            if (!el || !el.value) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(el.value).then(() => showToast(msg));
+            } else {
+                el.select();
+                document.execCommand('copy');
+                showToast(msg);
+            }
+        }
+
         const projectDetails = {
             csi: {
                 title: "Wi-Fi CSI Presence Radar — Lab Preview",
@@ -1112,7 +1858,7 @@
                     </div>
                     <p>Designed for local experimentation, signal behavior study, and non-intrusive presence sensing research.</p>
                     <div class="modal-footer-actions">
-                        <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-crimson">Open GitHub Profile ↗</a>
+                        <a href="https://github.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer" class="btn-crimson">Open GitHub Profile ↗</a>
                         <button type="button" class="btn-steel" onclick="closeLegalModal()">Close Preview</button>
                     </div>
                 `
@@ -1130,7 +1876,7 @@
                     </div>
                     <p>Built to explore direct browser media streaming, signaling flow, and responsive call controls.</p>
                     <div class="modal-footer-actions">
-                        <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-crimson">Open GitHub Profile ↗</a>
+                        <a href="https://github.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer" class="btn-crimson">Open GitHub Profile ↗</a>
                         <button type="button" class="btn-steel" onclick="closeLegalModal()">Close Preview</button>
                     </div>
                 `
@@ -1147,46 +1893,96 @@
                     </div>
                     <p>Focused on fast browser usability, clean layout, and practical text conversion workflows.</p>
                     <div class="modal-footer-actions">
-                        <a href="https://github.com/OfficialBlackBD" target="_blank" class="btn-crimson">Open GitHub Profile ↗</a>
+                        <a href="https://github.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer" class="btn-crimson">Open GitHub Profile ↗</a>
                         <button type="button" class="btn-steel" onclick="closeLegalModal()">Close Preview</button>
                     </div>
                 `
             }
         };
 
+        const advisoryDetails = {
+            bbd09: {
+                title: "BBD-09 // Unverified Software & Fake Downloads",
+                html: `
+                    <p><strong>Risk Overview:</strong> Pirated installers, fake cracks, and unverified executables frequently bundle info-stealers that quietly extract browser cookies, saved passwords, and session tokens.</p>
+                    <h4>Defensive Checklist:</h4>
+                    <ul>
+                        <li>Download tools only from official vendor sites or verified GitHub releases.</li>
+                        <li>Verify downloaded file checksums using the <strong>SHA-256 Verifier</strong> in our Web Toolkit above.</li>
+                        <li>Never disable Windows Defender / antivirus on instructions from an unknown video or README.</li>
+                        <li>Avoid running password-protected ZIP executables promoted via random links.</li>
+                    </ul>
+                `
+            },
+            bbd08: {
+                title: "BBD-08 // Account & Page Takeover Prevention",
+                html: `
+                    <p><strong>Risk Overview:</strong> Social accounts and creator pages are most commonly compromised via fake copyright/verification emails, stolen session cookies, or weak SMS-only 2FA.</p>
+                    <h4>Defensive Checklist:</h4>
+                    <ul>
+                        <li>Enable App-based 2FA (Authenticator) or Hardware Security Keys instead of SMS where possible.</li>
+                        <li>Audit Business Manager / Page Admins regularly and remove unknown roles.</li>
+                        <li>Inspect suspicious URLs with our <strong>Link Inspector</strong> before entering credentials.</li>
+                        <li>Revoke unused third-party app permissions and active unrecognized sessions.</li>
+                    </ul>
+                `
+            },
+            bbd07: {
+                title: "BBD-07 // Public Wireless Hygiene",
+                html: `
+                    <p><strong>Risk Overview:</strong> Open café, hotel, or airport Wi-Fi networks can expose unencrypted traffic or host lookalike Evil-Twin SSIDs.</p>
+                    <h4>Defensive Checklist:</h4>
+                    <ul>
+                        <li>Disable "Auto-Join" for open public Wi-Fi networks on mobile and laptop.</li>
+                        <li>Verify HTTPS padlock and avoid banking/admin logins on untrusted shared networks.</li>
+                        <li>Turn off file sharing / AirDrop when connected to public hotspots.</li>
+                        <li>Prefer mobile cellular data or a trusted encrypted VPN tunnel when working outside.</li>
+                    </ul>
+                `
+            }
+        };
+
         const legalDocs = {
             privacy: `
-                <p><strong>Effective Date:</strong> December 2026 • <strong>Contact:</strong> blackbd2.0@proton.me</p>
+                <p><strong>Effective Date:</strong> 2026 • <strong>Contact:</strong> blackbd2.0@proton.me</p>
                 <h4>1. Information We Collect</h4>
-                <p>BlackBD does not require account registration or store sensitive personal profiles directly on this static showcase page. Your selected theme (Dark or White) is saved locally in your browser via <code>localStorage</code>.</p>
+                <p>BlackBD does not require account registration or store personal profiles. All web utilities (Link Inspector, Password Generator, SHA-256 Verifier, Base64 Tool) execute locally in your browser without uploading your inputs. Theme and language preferences are saved in <code>localStorage</code>.</p>
                 <h4>2. Direct Communication</h4>
-                <p>If you reach out via email (<code>blackbd2.0@proton.me</code>) or connected social/GitHub platforms, your message details are used solely to reply to your inquiry or support request.</p>
-                <h4>3. Third-Party Services &amp; Advertising</h4>
-                <p>This site loads external assets such as fonts, images, and outbound links (GitHub, YouTube, Facebook). Third-party services and advertising partners (such as ad networks) may use cookies or standard web telemetry according to their own privacy policies.</p>
+                <p>If you reach out via email (<code>blackbd2.0@proton.me</code>) or connected social/GitHub platforms, your message details are used solely to reply to your inquiry.</p>
+                <h4>3. Third-Party Services</h4>
+                <p>This site loads external assets such as fonts, images, and outbound links (GitHub, YouTube, Facebook). External platforms are governed by their own privacy policies.</p>
             `,
             terms: `
-                <p><strong>Effective Date:</strong> December 2026 • <strong>Operator:</strong> BlackBD (Abdur Rahman)</p>
+                <p><strong>Effective Date:</strong> 2026 • <strong>Operator:</strong> BlackBD (Abdur Rahman)</p>
                 <h4>1. Educational &amp; Defensive Purpose</h4>
-                <p>All cybersecurity notes, hardware experiments, and software demonstrations shared by BlackBD are provided strictly for educational, defensive, and awareness purposes. You agree not to use any shared concepts or code for unauthorized access, disruption, or unlawful activity.</p>
+                <p>All cybersecurity notes, tools, hardware experiments, and demonstrations shared by BlackBD are provided strictly for educational, defensive, and awareness purposes. You agree not to use any shared concepts or code for unauthorized access or unlawful activity.</p>
                 <h4>2. No Warranty</h4>
-                <p>Projects, prototypes, and informational advisories are provided "as is" without warranties of any kind. Always test software and hardware configurations safely in authorized environments.</p>
+                <p>Projects, web tools, and advisories are provided "as is" without warranties of any kind. Always verify critical files and configurations independently.</p>
                 <h4>3. External Links &amp; Updates</h4>
                 <p>External links lead to third-party platforms outside BlackBD's direct control. Terms and policies may be updated periodically on this page.</p>
             `
         };
 
+        function showModal(title, html) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('legalModal').classList.add('open');
+            document.getElementById('closeModalBtn').focus();
+        }
+
         function openProjectModal(key) {
             const item = projectDetails[key];
-            if (!item) return;
-            document.getElementById('modalTitle').textContent = item.title;
-            document.getElementById('modalBody').innerHTML = item.html;
-            document.getElementById('legalModal').classList.add('open');
+            if (item) showModal(item.title, item.html);
+        }
+
+        function openAdvisoryModal(key) {
+            const item = advisoryDetails[key];
+            if (item) showModal(item.title, item.html);
         }
 
         function openLegalModal(type) {
-            document.getElementById('modalTitle').textContent = type === 'privacy' ? 'Privacy Policy — BlackBD' : 'Terms & Conditions — BlackBD';
-            document.getElementById('modalBody').innerHTML = legalDocs[type] || '';
-            document.getElementById('legalModal').classList.add('open');
+            const title = type === 'privacy' ? 'Privacy Policy — BlackBD' : 'Terms & Conditions — BlackBD';
+            showModal(title, legalDocs[type] || '');
         }
 
         function closeLegalModal() {
@@ -1195,6 +1991,45 @@
 
         function closeLegalOnBackdrop(e) {
             if (e.target.id === 'legalModal') closeLegalModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLegalModal();
+        });
+
+        function handleCardKey(e, fn) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fn();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mobileNav');
+            const btn = document.getElementById('menuToggleBtn');
+            const isOpen = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileNav').classList.remove('open');
+            document.getElementById('menuToggleBtn').setAttribute('aria-expanded', 'false');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toastBox');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        function copyEmail() {
+            const email = 'blackbd2.0@proton.me';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => showToast('Copied: ' + email));
+            } else {
+                showToast('Email: ' + email);
+            }
         }
 
         function applyTheme(isLight) {
@@ -1209,9 +2044,9 @@
             localStorage.setItem('blackbd-theme', isLight ? 'light' : 'dark');
         }
 
-        if (localStorage.getItem('blackbd-theme') === 'light') {
-            applyTheme(true);
-        }
+        if (localStorage.getItem('blackbd-theme') === 'light') applyTheme(true);
+
+        generatePassword();
 
         setInterval(() => {
             document.getElementById('live-clock').textContent = new Date().toLocaleTimeString();
@@ -1219,7 +2054,7 @@
 
         const lines = [
             "loading blackbd_lab --mode=defensive-research",
-            "csi telemetry & awareness modules [ONLINE]",
+            "web toolkit: link_cleaner | pw_gen | sha256 [READY]",
             "contact: blackbd2.0@proton.me"
         ];
         let lIdx = 0, cIdx = 0;
@@ -1238,9 +2073,7 @@
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('active');
             });
         }, { threshold: 0.12 });
 
@@ -1300,6 +2133,7 @@
             }
         }
 
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const canvas = document.getElementById('spark-canvas');
         const ctx = canvas.getContext('2d');
         let sparks = [];
@@ -1311,34 +2145,38 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        for (let i = 0; i < 34; i++) {
-            sparks.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2.2 + 0.7,
-                vy: Math.random() * 0.8 + 0.35,
-                vx: (Math.random() - 0.5) * 0.5,
-                alpha: Math.random() * 0.65 + 0.2,
-                color: Math.random() > 0.45 ? '255, 30, 56' : '255, 106, 0'
-            });
-        }
+        if (!prefersReducedMotion) {
+            for (let i = 0; i < 34; i++) {
+                sparks.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.2 + 0.7,
+                    vy: Math.random() * 0.8 + 0.35,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    alpha: Math.random() * 0.65 + 0.2,
+                    color: Math.random() > 0.45 ? '255, 30, 56' : '255, 106, 0'
+                });
+            }
 
-        (function animateSparks() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            sparks.forEach(s => {
-                s.y -= s.vy;
-                s.x += s.vx;
-                if (s.y < -10) {
-                    s.y = canvas.height + 10;
-                    s.x = Math.random() * canvas.width;
+            (function animateSparks() {
+                if (!document.hidden) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    sparks.forEach(s => {
+                        s.y -= s.vy;
+                        s.x += s.vx;
+                        if (s.y < -10) {
+                            s.y = canvas.height + 10;
+                            s.x = Math.random() * canvas.width;
+                        }
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+                        ctx.fill();
+                    });
                 }
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
-                ctx.fill();
-            });
-            requestAnimationFrame(animateSparks);
-        })();
+                requestAnimationFrame(animateSparks);
+            })();
+        }
     </script>
 </body>
 </html>
