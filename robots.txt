@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://officialblackbd.github.io/blackbd/sitemap.xml
