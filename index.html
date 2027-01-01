@@ -24,7 +24,6 @@
     <meta name="twitter:description" content="Defensive security notes, free browser security tools, ESP32 Wi-Fi CSI sensing, and verified channels by BlackBD.">
     <meta name="twitter:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
 
-    <!-- Structured Data (Person & WebSite) -->
     <!-- Structured Data (ProfilePage, Person, WebSite & BreadcrumbList) -->
     <script type="application/ld+json">
     {
@@ -143,12 +142,7 @@
             --glare-color: rgba(225, 29, 72, 0.12);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
 
         body {
             background-color: var(--bg-void);
@@ -159,15 +153,9 @@
             transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        h1, h2, h3 {
-            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
-            letter-spacing: -0.02em;
-        }
+        h1, h2, h3 { font-family: 'Outfit', 'Hind Siliguri', sans-serif; letter-spacing: -0.02em; }
 
-        :focus-visible {
-            outline: 2px solid var(--crimson);
-            outline-offset: 3px;
-        }
+        :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
 
         #spark-canvas {
             position: fixed;
@@ -205,10 +193,7 @@
             transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
         .top-bar {
             position: relative;
@@ -255,13 +240,7 @@
             gap: 12px;
         }
 
-        .brand-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
+        .brand-box { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
 
         .nav-logo-img {
             width: 40px;
@@ -289,11 +268,7 @@
 
         .brand-title span { color: var(--crimson); }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 24px;
-        }
+        nav ul { display: flex; list-style: none; gap: 24px; }
 
         nav a {
             position: relative;
@@ -319,12 +294,7 @@
         nav a:hover { color: var(--text-main); }
         nav a:hover::after { width: 100%; }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
         .icon-btn {
             font-family: 'JetBrains Mono', monospace;
@@ -342,10 +312,7 @@
             transition: transform 0.2s ease, border-color 0.25s ease;
         }
 
-        .icon-btn:hover {
-            border-color: var(--crimson);
-            transform: translateY(-2px);
-        }
+        .icon-btn:hover { border-color: var(--crimson); transform: translateY(-2px); }
 
         .menu-btn { display: none; }
 
@@ -415,11 +382,7 @@
             white-space: nowrap;
         }
 
-        .btn-steel:hover {
-            transform: translateY(-2px);
-            border-color: var(--crimson);
-            background: var(--bg-panel-hover);
-        }
+        .btn-steel:hover { transform: translateY(-2px); border-color: var(--crimson); background: var(--bg-panel-hover); }
 
         .hero {
             position: relative;
@@ -443,13 +406,7 @@
             display: inline-block;
         }
 
-        .hero h1 {
-            font-size: 2.95rem;
-            line-height: 1.15;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 16px;
-        }
+        .hero h1 { font-size: 2.95rem; line-height: 1.15; font-weight: 800; color: var(--text-main); margin-bottom: 16px; }
 
         .hero h1 .highlight-red {
             background: linear-gradient(90deg, #ff2a44, var(--ember));
@@ -457,20 +414,9 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .lead-copy {
-            color: var(--steel);
-            font-size: 0.98rem;
-            line-height: 1.7;
-            max-width: 575px;
-            margin-bottom: 14px;
-        }
+        .lead-copy { color: var(--steel); font-size: 0.98rem; line-height: 1.7; max-width: 575px; margin-bottom: 14px; }
 
-        .focus-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin: 20px 0 26px;
-        }
+        .focus-tags { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0 26px; }
 
         .focus-chip {
             font-family: 'JetBrains Mono', monospace;
@@ -483,16 +429,9 @@
             transition: border-color 0.25s, transform 0.25s;
         }
 
-        .focus-chip:hover {
-            border-color: var(--crimson);
-            transform: translateY(-2px);
-        }
+        .focus-chip:hover { border-color: var(--crimson); transform: translateY(-2px); }
 
-        .hero-btns {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
         .emblem-card {
             background: var(--card-grad);
@@ -555,12 +494,7 @@
             100% { box-shadow: 0 0 28px rgba(255, 106, 0, 0.48); transform: scale(1.03); }
         }
 
-        .stats-strip {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
-        }
+        .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
 
         .stat-pill {
             background: var(--stat-bg);
@@ -571,22 +505,9 @@
             transition: border-color 0.25s, transform 0.25s;
         }
 
-        .stat-pill:hover {
-            border-color: var(--crimson);
-            transform: translateY(-2px);
-        }
-
-        .stat-pill strong {
-            display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.98rem;
-            color: var(--text-main);
-        }
-
-        .stat-pill span {
-            font-size: 0.7rem;
-            color: var(--steel);
-        }
+        .stat-pill:hover { border-color: var(--crimson); transform: translateY(-2px); }
+        .stat-pill strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; color: var(--text-main); }
+        .stat-pill span { font-size: 0.7rem; color: var(--steel); }
 
         .terminal-ticker {
             background: var(--terminal-bg);
@@ -612,26 +533,10 @@
         }
 
         .sec-head { margin-bottom: 36px; }
+        .sec-head h2 { font-size: 2rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+        .sec-head p { color: var(--steel); max-width: 660px; font-size: 0.96rem; }
 
-        .sec-head h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
-
-        .sec-head p {
-            color: var(--steel);
-            max-width: 660px;
-            font-size: 0.96rem;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-            perspective: 1200px;
-        }
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1200px; }
 
         .anim-card {
             background: var(--bg-panel);
@@ -645,10 +550,7 @@
             cursor: pointer;
         }
 
-        .anim-card:hover {
-            border-color: var(--crimson);
-            box-shadow: 0 18px 40px rgba(255, 30, 56, 0.14);
-        }
+        .anim-card:hover { border-color: var(--crimson); box-shadow: 0 18px 40px rgba(255, 30, 56, 0.14); }
 
         .card-glare {
             position: absolute;
@@ -660,12 +562,7 @@
         }
 
         .anim-card:hover .card-glare { opacity: 1; }
-
-        .card-inner {
-            position: relative;
-            z-index: 2;
-            transform: translateZ(20px);
-        }
+        .card-inner { position: relative; z-index: 2; transform: translateZ(20px); }
 
         .badge-red {
             font-family: 'JetBrains Mono', monospace;
@@ -679,17 +576,8 @@
             margin-bottom: 14px;
         }
 
-        .anim-card h3 {
-            font-size: 1.25rem;
-            color: var(--text-main);
-            margin-bottom: 10px;
-        }
-
-        .anim-card p {
-            color: var(--steel);
-            font-size: 0.93rem;
-            margin-bottom: 20px;
-        }
+        .anim-card h3 { font-size: 1.25rem; color: var(--text-main); margin-bottom: 10px; }
+        .anim-card p { color: var(--steel); font-size: 0.93rem; margin-bottom: 20px; }
 
         .card-action {
             font-family: 'JetBrains Mono', monospace;
@@ -709,7 +597,6 @@
 
         .card-action:hover { gap: 11px; color: var(--ember); }
 
-        /* Everyday Toolkit Styles */
         .toolkit-shell {
             background: var(--card-grad);
             border: 1px solid var(--border-silver);
@@ -740,26 +627,12 @@
             transition: all 0.2s ease;
         }
 
-        .tool-tab:hover {
-            border-color: var(--crimson);
-            color: var(--text-main);
-        }
-
-        .tool-tab.active {
-            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-            color: #ffffff;
-            border-color: transparent;
-        }
+        .tool-tab:hover { border-color: var(--crimson); color: var(--text-main); }
+        .tool-tab.active { background: linear-gradient(135deg, var(--crimson), var(--crimson-dark)); color: #ffffff; border-color: transparent; }
 
         .tool-panel { display: none; }
         .tool-panel.active { display: block; }
-
-        .tool-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+        .tool-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
         .tool-input, .tool-textarea {
             width: 100%;
@@ -772,22 +645,14 @@
             font-size: 0.85rem;
         }
 
-        .tool-row .tool-input {
-            flex: 1;
-            min-width: 240px;
-        }
+        .tool-row .tool-input { flex: 1; min-width: 240px; }
+        .tool-textarea { min-height: 96px; resize: vertical; margin-bottom: 12px; }
+        body.light-mode .tool-input, body.light-mode .tool-textarea { background: #f8fafc; color: #0f172a; }
 
-        .tool-textarea {
-            min-height: 96px;
-            resize: vertical;
-            margin-bottom: 12px;
-        }
-
-        body.light-mode .tool-input,
-        body.light-mode .tool-textarea {
-            background: #f8fafc;
-            color: #0f172a;
-        }
+        .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
+        .field-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--steel); margin-bottom: 5px; }
+        .qr-preview-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        #qrCanvas { border-radius: 8px; border: 1px solid var(--border-silver); background: #ffffff; max-width: 220px; height: auto; }
 
         .tool-result {
             margin-top: 16px;
@@ -803,43 +668,11 @@
         .tool-result.show { display: block; }
         .tool-result ul { margin: 8px 0 0 18px; color: var(--steel); }
 
-        .pw-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            align-items: center;
-            margin: 14px 0;
-            font-size: 0.86rem;
-            color: var(--silver);
-        }
-
-        .pw-options label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .pw-display {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .strength-bar {
-            height: 6px;
-            border-radius: 999px;
-            background: var(--border-silver);
-            overflow: hidden;
-            margin-top: 12px;
-        }
-
-        .strength-fill {
-            height: 100%;
-            width: 0%;
-            transition: width 0.3s ease, background-color 0.3s ease;
-        }
+        .pw-options { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 14px 0; font-size: 0.86rem; color: var(--silver); }
+        .pw-options label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+        .pw-display { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .strength-bar { height: 6px; border-radius: 999px; background: var(--border-silver); overflow: hidden; margin-top: 12px; }
+        .strength-fill { height: 100%; width: 0%; transition: width 0.3s ease, background-color 0.3s ease; }
 
         .file-drop {
             display: flex;
@@ -853,57 +686,15 @@
             background: var(--stat-bg);
         }
 
-        .table-wrap {
-            background: var(--bg-panel);
-            border: 1px solid var(--border-silver);
-            border-radius: 10px;
-            overflow: hidden;
-        }
+        .table-wrap { background: var(--bg-panel); border: 1px solid var(--border-silver); border-radius: 10px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--border-silver); font-size: 0.92rem; vertical-align: middle; }
+        th { background: rgba(255, 30, 56, 0.08); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-main); text-transform: uppercase; white-space: nowrap; }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 15px 18px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-silver);
-            font-size: 0.92rem;
-            vertical-align: middle;
-        }
-
-        th {
-            background: rgba(255, 30, 56, 0.08);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            color: var(--text-main);
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .advisory-row {
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
+        .advisory-row { cursor: pointer; transition: background 0.2s ease; }
         .advisory-row:hover { background: rgba(255, 30, 56, 0.08); }
-
-        .row-hint {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--ember);
-            display: inline-block;
-            margin-left: 6px;
-        }
-
-        .surface-sub {
-            display: none;
-            margin-top: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--steel);
-        }
+        .row-hint { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ember); display: inline-block; margin-left: 6px; }
+        .surface-sub { display: none; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--steel); }
 
         .crit {
             font-family: 'JetBrains Mono', monospace;
@@ -917,12 +708,7 @@
             display: inline-block;
         }
 
-        .shatter-zone {
-            position: relative;
-            margin-top: 40px;
-            border-radius: 10px;
-            min-height: 170px;
-        }
+        .shatter-zone { position: relative; margin-top: 40px; border-radius: 10px; min-height: 170px; }
 
         .vault-unlocked {
             background: var(--vault-grad);
@@ -963,11 +749,7 @@
             z-index: 25;
         }
 
-        .scam-note {
-            margin-top: 10px;
-            font-size: 0.8rem;
-            color: var(--steel);
-        }
+        .scam-note { margin-top: 10px; font-size: 0.8rem; color: var(--steel); }
 
         footer {
             position: relative;
@@ -985,25 +767,9 @@
             font-size: 0.88rem;
         }
 
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-            align-items: center;
-        }
-
-        footer a, .legal-btn {
-            color: var(--text-main);
-            text-decoration: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            padding: 0;
-        }
-
-        footer a:hover, .legal-btn:hover { color: var(--crimson); }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+        footer a { color: var(--text-main); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+        footer a:hover { color: var(--crimson); }
 
         .modal-backdrop {
             position: fixed;
@@ -1042,10 +808,7 @@
             gap: 12px;
         }
 
-        .modal-top h3 {
-            font-size: 1.35rem;
-            color: var(--text-main);
-        }
+        .modal-top h3 { font-size: 1.35rem; color: var(--text-main); }
 
         .close-modal {
             background: var(--bg-panel-hover);
@@ -1059,37 +822,12 @@
             flex-shrink: 0;
         }
 
-        .close-modal:hover {
-            border-color: var(--crimson);
-            color: var(--crimson);
-        }
-
-        .modal-content p {
-            color: var(--steel);
-            font-size: 0.92rem;
-            margin-bottom: 14px;
-        }
-
-        .modal-content h4 {
-            color: var(--text-main);
-            font-size: 1rem;
-            margin: 14px 0 6px;
-        }
-
-        .modal-content ul {
-            margin: 8px 0 14px 18px;
-            color: var(--steel);
-            font-size: 0.92rem;
-        }
-
+        .close-modal:hover { border-color: var(--crimson); color: var(--crimson); }
+        .modal-content p { color: var(--steel); font-size: 0.92rem; margin-bottom: 14px; }
+        .modal-content h4 { color: var(--text-main); font-size: 1rem; margin: 14px 0 6px; }
+        .modal-content ul { margin: 8px 0 14px 18px; color: var(--steel); font-size: 0.92rem; }
         .modal-content li { margin-bottom: 6px; }
-
-        .modal-specs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 14px 0 20px;
-        }
+        .modal-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
 
         .modal-spec-tag {
             font-family: 'JetBrains Mono', monospace;
@@ -1101,14 +839,7 @@
             border-radius: 5px;
         }
 
-        .modal-footer-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 18px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border-silver);
-        }
+        .modal-footer-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-silver); }
 
         .toast {
             position: fixed;
@@ -1192,6 +923,7 @@
                 <li><a href="#overview" data-i18n="navOverview">Overview</a></li>
                 <li><a href="#systems" data-i18n="navSystems">Systems &amp; Tools</a></li>
                 <li><a href="#toolkit" data-i18n="navToolkit">Web Toolkit</a></li>
+                <li><a href="tools.html" data-i18n="navToolsPage">Tools Page</a></li>
                 <li><a href="#advisories" data-i18n="navAdvisories">Advisories</a></li>
             </ul>
         </nav>
@@ -1212,6 +944,7 @@
         <a href="#overview" onclick="closeMobileMenu()" data-i18n="navOverview">Overview</a>
         <a href="#systems" onclick="closeMobileMenu()" data-i18n="navSystems">Systems &amp; Tools</a>
         <a href="#toolkit" onclick="closeMobileMenu()" data-i18n="navToolkit">Web Toolkit</a>
+        <a href="tools.html" onclick="closeMobileMenu()" data-i18n="navToolsPage">Tools Page</a>
         <a href="#advisories" onclick="closeMobileMenu()" data-i18n="navAdvisories">Advisories</a>
         <a href="#channels" onclick="closeMobileMenu()" data-i18n="navChannels">CHANNELS ⚡</a>
     </div>
@@ -1236,7 +969,7 @@
             </div>
 
             <div class="hero-btns">
-                <a href="#toolkit" class="btn-crimson" data-i18n="btnToolkit">Open Free Tools →</a>
+                <a href="tools.html" class="btn-crimson" data-i18n="btnToolkit">Open Free Tools →</a>
                 <a href="#advisories" class="btn-steel" data-i18n="btnAdvisories">Safety Advisories</a>
             </div>
         </div>
@@ -1315,7 +1048,7 @@
         </div>
     </section>
 
-    <!-- Everyday Client-Side Web Toolkit -->
+    <!-- Everyday Client-Side Web Toolkit (All 7 Tools) -->
     <section id="toolkit">
         <div class="sec-head reveal">
             <span class="kicker">// 100% LOCAL BROWSER UTILITIES</span>
@@ -1329,6 +1062,9 @@
                 <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('pw', this)" data-i18n="tabPw">Password Generator</button>
                 <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('hash', this)" data-i18n="tabHash">SHA-256 Verifier</button>
                 <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('codec', this)" data-i18n="tabCodec">Base64 / URL Tool</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('exif', this)" data-i18n="tabExif">EXIF Cleaner</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('resize', this)" data-i18n="tabResize">Photo Resizer</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('qr', this)" data-i18n="tabQr">QR Generator</button>
             </div>
 
             <!-- Panel 1: Link Inspector & Tracker Cleaner -->
@@ -1392,6 +1128,98 @@
                     <button type="button" class="btn-steel" onclick="copyTextValue('codecOutput', 'Output copied!')">Copy Output</button>
                 </div>
                 <textarea id="codecOutput" class="tool-textarea" style="margin-top:12px;margin-bottom:0;" readonly aria-label="Converted output" placeholder="Result appears here..."></textarea>
+            </div>
+
+            <!-- Panel 5: Image Metadata (EXIF) Cleaner -->
+            <div class="tool-panel" id="panel-exif">
+                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:14px;" data-i18n="exifHelp">
+                    Remove hidden GPS location, camera model, and EXIF metadata from photos locally before sharing online.
+                </p>
+                <div class="file-drop">
+                    <input type="file" id="exifFileInput" accept="image/*" aria-label="Select photo to clean metadata" onchange="cleanExifImage()">
+                </div>
+                <div class="tool-result" id="exifResult" aria-live="polite"></div>
+            </div>
+
+            <!-- Panel 6: Job/Form Photo Resizer & Compressor -->
+            <div class="tool-panel" id="panel-resize">
+                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:12px;" data-i18n="resizeHelp">
+                    Resize &amp; compress photos for job/admission forms (e.g., 300×300px or under 100KB) 100% locally.
+                </p>
+                <div class="file-drop">
+                    <input type="file" id="resizeFileInput" accept="image/*" aria-label="Select photo to resize">
+                </div>
+                <div class="tool-row" style="margin-bottom:10px;">
+                    <button type="button" class="btn-steel" onclick="applyResizePreset(300, 300, 100)">300×300 (Job Photo)</button>
+                    <button type="button" class="btn-steel" onclick="applyResizePreset(300, 80, 60)">300×80 (Signature)</button>
+                </div>
+                <div class="mini-grid">
+                    <div>
+                        <label class="field-label" for="resizeW">Width (px)</label>
+                        <input type="number" id="resizeW" class="tool-input" value="300" min="20" max="4000">
+                    </div>
+                    <div>
+                        <label class="field-label" for="resizeH">Height (px)</label>
+                        <input type="number" id="resizeH" class="tool-input" value="300" min="20" max="4000">
+                    </div>
+                    <div>
+                        <label class="field-label" for="resizeMaxKb">Max Size (KB)</label>
+                        <input type="number" id="resizeMaxKb" class="tool-input" value="100" min="5" max="5000">
+                    </div>
+                </div>
+                <div class="pw-options">
+                    <label><input type="checkbox" id="resizeCrop" checked> Smart Center Crop (No Stretch)</label>
+                </div>
+                <button type="button" class="btn-crimson" onclick="processResizeImage()" data-i18n="resizeBtn">Resize &amp; Compress</button>
+                <div class="tool-result" id="resizeResult" aria-live="polite"></div>
+            </div>
+
+            <!-- Panel 7: Offline Wi-Fi & Link QR Generator -->
+            <div class="tool-panel" id="panel-qr">
+                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:12px;" data-i18n="qrHelp">
+                    Create scannable Wi-Fi or Link QR codes offline in your browser—your Wi-Fi password never leaves your device.
+                </p>
+                <div class="mini-grid">
+                    <div>
+                        <label class="field-label" for="qrMode">QR Type</label>
+                        <select id="qrMode" class="tool-input" onchange="toggleQrMode()">
+                            <option value="wifi">Wi-Fi Network</option>
+                            <option value="text">Link / Text</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mini-grid" id="qrWifiFields">
+                    <div>
+                        <label class="field-label" for="qrSsid">Wi-Fi Name (SSID)</label>
+                        <input type="text" id="qrSsid" class="tool-input" placeholder="MyHomeWiFi">
+                    </div>
+                    <div>
+                        <label class="field-label" for="qrPass">Wi-Fi Password</label>
+                        <input type="text" id="qrPass" class="tool-input" placeholder="Password">
+                    </div>
+                    <div>
+                        <label class="field-label" for="qrSec">Security</label>
+                        <select id="qrSec" class="tool-input">
+                            <option value="WPA">WPA / WPA2 / WPA3</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">Open (No Password)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="qrTextFields" style="display:none;margin:10px 0;">
+                    <label class="field-label" for="qrText">URL or Text</label>
+                    <input type="text" id="qrText" class="tool-input" placeholder="https://officialblackbd.github.io/blackbd/">
+                </div>
+                <button type="button" class="btn-crimson" onclick="generateQrCode()" style="margin-top:8px;" data-i18n="qrBtn">Generate QR Code</button>
+                <div class="tool-result" id="qrResult" aria-live="polite">
+                    <div class="qr-preview-wrap">
+                        <canvas id="qrCanvas"></canvas>
+                        <div>
+                            <strong style="color:var(--safe);display:block;margin-bottom:8px;">✓ QR Code Ready</strong>
+                            <button type="button" class="btn-steel" onclick="downloadQrPng()">Download PNG ↓</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1485,20 +1313,21 @@
         </div>
     </section>
 
-    <!-- Footer with Privacy Policy & Terms -->
+    <!-- Footer with Separate Privacy Policy & Terms Pages -->
     <footer>
         <div>
             <strong style="color: var(--text-main);">BLACK<span style="color:var(--crimson);">BD</span></strong> • blackbd2.0@proton.me • &copy; <span id="yearNow">2026</span>
         </div>
         <div class="footer-links">
-            <button type="button" class="legal-btn" onclick="openLegalModal('privacy')">PRIVACY POLICY</button>
-            <button type="button" class="legal-btn" onclick="openLegalModal('terms')">TERMS &amp; CONDITIONS</button>
+            <a href="tools.html">TOOLS</a>
+            <a href="privacy.html">PRIVACY POLICY</a>
+            <a href="terms.html">TERMS &amp; CONDITIONS</a>
             <a href="https://github.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer">GITHUB</a>
             <a href="mailto:blackbd2.0@proton.me">EMAIL</a>
         </div>
     </footer>
 
-    <!-- Project Preview, Advisory & Legal Modal -->
+    <!-- Project Preview & Advisory Modal -->
     <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeLegalOnBackdrop(event)">
         <div class="modal-box">
             <div class="modal-top">
@@ -1512,6 +1341,7 @@
     <!-- Toast Notification -->
     <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
     <script>
         document.getElementById('yearNow').textContent = new Date().getFullYear();
 
@@ -1526,6 +1356,7 @@
                 navOverview: "Overview",
                 navSystems: "Systems & Tools",
                 navToolkit: "Web Toolkit",
+                navToolsPage: "Tools Page",
                 navAdvisories: "Advisories",
                 navChannels: "CHANNELS ⚡",
                 heroKicker: "// DEFENSIVE RESEARCH • AWARENESS LAB • EMBEDDED SYSTEMS",
@@ -1548,6 +1379,9 @@
                 tabPw: "Password Generator",
                 tabHash: "SHA-256 Verifier",
                 tabCodec: "Base64 / URL Tool",
+                tabExif: "EXIF Cleaner",
+                tabResize: "Photo Resizer",
+                tabQr: "QR Generator",
                 linkHelp: "Paste any URL to detect phishing indicators and strip tracking parameters (fbclid, utm_*, gclid, si).",
                 inspBtn: "Inspect & Clean",
                 clearBtn: "Clear",
@@ -1556,6 +1390,11 @@
                 hashHelp: "Verify downloaded file integrity or compute a SHA-256 checksum locally without uploading the file.",
                 orText: "Or enter text below:",
                 hashTextBtn: "Hash Text",
+                exifHelp: "Remove hidden GPS location, camera model, and EXIF metadata from photos locally before sharing online.",
+                resizeHelp: "Resize & compress photos for job/admission forms (e.g., 300×300px or under 100KB) 100% locally.",
+                resizeBtn: "Resize & Compress",
+                qrHelp: "Create scannable Wi-Fi or Link QR codes offline in your browser—your Wi-Fi password never leaves your device.",
+                qrBtn: "Generate QR Code",
                 advTitle: "Cyber Risk Advisories & Defense Notes",
                 advSub: "Click any row below to open practical protection checklists for common online threats.",
                 thTopic: "Awareness Topic",
@@ -1569,6 +1408,7 @@
                 navOverview: "পরিচিতি",
                 navSystems: "প্রজেক্ট ও ল্যাব",
                 navToolkit: "ফ্রি টুলস",
+                navToolsPage: "টুলস পেজ",
                 navAdvisories: "সতর্কবার্তা",
                 navChannels: "চ্যানেল ⚡",
                 heroKicker: "// ডিফেন্সিভ রিসার্চ • সচেতনতা ল্যাব • এমবেডেড সিস্টেমস",
@@ -1591,6 +1431,9 @@
                 tabPw: "পাসওয়ার্ড জেনারেটর",
                 tabHash: "SHA-256 ফাইল যাচাই",
                 tabCodec: "Base64 / URL টুল",
+                tabExif: "EXIF ক্লিনার",
+                tabResize: "ছবি রিসাইজার (<100KB)",
+                tabQr: "QR জেনারেটর",
                 linkHelp: "সন্দেহজনক লিংকের ঝুঁকি যাচাই করুন এবং fbclid, utm_* বা gclid ট্র্যাকার মুছে ক্লিন লিংক তৈরি করুন।",
                 inspBtn: "যাচাই ও ক্লিন করুন",
                 clearBtn: "মুছুন",
@@ -1599,6 +1442,11 @@
                 hashHelp: "ডাউনলোড করা ফাইল আসল কি না যাচাই করতে লোকালভাবে SHA-256 হ্যাশ বের করুন (ফাইল আপলোড হয় না)।",
                 orText: "অথবা নিচে টেক্সট লিখুন:",
                 hashTextBtn: "টেক্সট হ্যাশ করুন",
+                exifHelp: "অনলাইনে ছবি শেয়ার করার আগে ছবির ভেতর লুকানো GPS লোকেশন, ফোনের মডেল ও তারিখ মুছে পরিষ্কার ছবি নিন।",
+                resizeHelp: "চাকরি, ভর্তি বা অনলাইন ফরমের জন্য ছবি নির্দিষ্ট সাইজ (300×300px) ও নির্দিষ্ট KB-এর নিচে আনুন।",
+                resizeBtn: "রিসাইজ ও কমপ্রেস করুন",
+                qrHelp: "বাসা বা অফিসের Wi-Fi অথবা লিংকের QR কোড তৈরি করুন সম্পূর্ণ অফলাইনে—পাসওয়ার্ড কোথাও যায় না।",
+                qrBtn: "QR কোড তৈরি করুন",
                 advTitle: "সাইবার ঝুঁকি ও সুরক্ষা নির্দেশিকা",
                 advSub: "যেকোনো সারিতে ক্লিক করে সংশ্লিষ্ট ঝুঁকি থেকে বাঁচার করণীয় তালিকা দেখুন।",
                 thTopic: "সচেতনতা বিষয়",
@@ -1670,26 +1518,15 @@
             const flags = [];
             const host = parsed.hostname.toLowerCase();
 
-            if (raw.toLowerCase().startsWith('http://')) {
-                flags.push('Uses unencrypted HTTP instead of HTTPS.');
-            }
-            if (parsed.username || parsed.password) {
-                flags.push('Contains "@" credentials before host—a classic trick to disguise the real domain.');
-            }
-            if (host.includes('xn--')) {
-                flags.push('Contains Punycode ("xn--") which can mimic trusted domains using lookalike characters.');
-            }
-            if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
-                flags.push('Points directly to a raw IP address instead of a domain name.');
-            }
-            if (host.split('.').length >= 4) {
-                flags.push('Deep subdomain chain (' + escapeHtml(host) + ') — verify the rightmost root domain.');
-            }
+            if (raw.toLowerCase().startsWith('http://')) flags.push('Uses unencrypted HTTP instead of HTTPS.');
+            if (parsed.username || parsed.password) flags.push('Contains "@" credentials before host—a classic trick to disguise the real domain.');
+            if (host.includes('xn--')) flags.push('Contains Punycode ("xn--") which can mimic trusted domains using lookalike characters.');
+            if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('Points directly to a raw IP address instead of a domain name.');
+            if (host.split('.').length >= 4) flags.push('Deep subdomain chain (' + escapeHtml(host) + ') — verify the rightmost root domain.');
             if (/(login|verify|secure|update|gift|claim|free|support)/i.test(host) && host.split('.').length >= 3) {
                 flags.push('Contains account/urgency keywords in subdomain—common in phishing links.');
             }
 
-            /* Strip tracking parameters */
             const cleaned = new URL(parsed.toString());
             const trackingKeys = ['fbclid', 'gclid', 'dclid', 'msclkid', 'mc_cid', 'mc_eid', 'igshid', 'si', 'ref_src'];
             let removedCount = 0;
@@ -1729,7 +1566,7 @@
             box.innerHTML = '';
         }
 
-        /* Tool 2: Cryptographically Secure Password Generator */
+        /* Tool 2: Secure Password Generator */
         function generatePassword() {
             const len = parseInt(document.getElementById('pwLen').value, 10) || 16;
             const sets = [];
@@ -1754,14 +1591,9 @@
             window.crypto.getRandomValues(arr);
 
             const chars = [];
-            for (let i = 0; i < sets.length && i < len; i++) {
-                chars.push(sets[i][arr[i] % sets[i].length]);
-            }
-            for (let i = chars.length; i < len; i++) {
-                chars.push(all[arr[i] % all.length]);
-            }
+            for (let i = 0; i < sets.length && i < len; i++) chars.push(sets[i][arr[i] % sets[i].length]);
+            for (let i = chars.length; i < len; i++) chars.push(all[arr[i] % all.length]);
 
-            // Shuffle Fisher-Yates using crypto randomness
             const shuf = new Uint32Array(chars.length);
             window.crypto.getRandomValues(shuf);
             for (let i = chars.length - 1; i > 0; i--) {
@@ -1817,10 +1649,7 @@
         async function hashSelectedFile() {
             const file = document.getElementById('hashFileInput').files[0];
             if (!file) return;
-            if (!window.crypto || !window.crypto.subtle) {
-                showToast('SHA-256 requires HTTPS or localhost.');
-                return;
-            }
+            if (!window.crypto || !window.crypto.subtle) { showToast('SHA-256 requires HTTPS or localhost.'); return; }
             const buf = await file.arrayBuffer();
             const digest = await window.crypto.subtle.digest('SHA-256', buf);
             renderHashResult(`File: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, bufferToHex(digest));
@@ -1829,10 +1658,7 @@
         async function hashInputText() {
             const text = document.getElementById('hashTextInput').value;
             if (!text) { showToast('Enter text first.'); return; }
-            if (!window.crypto || !window.crypto.subtle) {
-                showToast('SHA-256 requires HTTPS or localhost.');
-                return;
-            }
+            if (!window.crypto || !window.crypto.subtle) { showToast('SHA-256 requires HTTPS or localhost.'); return; }
             const data = new TextEncoder().encode(text);
             const digest = await window.crypto.subtle.digest('SHA-256', data);
             renderHashResult('Text SHA-256 Digest:', bufferToHex(digest));
@@ -1843,21 +1669,212 @@
             const input = document.getElementById('codecInput').value;
             const out = document.getElementById('codecOutput');
             try {
-                if (mode === 'b64enc') {
-                    const bytes = new TextEncoder().encode(input);
-                    out.value = btoa(String.fromCharCode(...bytes));
-                } else if (mode === 'b64dec') {
-                    const bin = atob(input.trim());
-                    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-                    out.value = new TextDecoder().decode(bytes);
-                } else if (mode === 'urlenc') {
-                    out.value = encodeURIComponent(input);
-                } else if (mode === 'urldec') {
-                    out.value = decodeURIComponent(input);
-                }
+                if (mode === 'b64enc') out.value = btoa(String.fromCharCode(...new TextEncoder().encode(input)));
+                else if (mode === 'b64dec') out.value = new TextDecoder().decode(Uint8Array.from(atob(input.trim()), c => c.charCodeAt(0)));
+                else if (mode === 'urlenc') out.value = encodeURIComponent(input);
+                else if (mode === 'urldec') out.value = decodeURIComponent(input);
             } catch {
                 out.value = 'Error: Invalid input format for this operation.';
             }
+        }
+
+        /* Tool 5: Image Metadata (EXIF) Cleaner */
+        let exifBlobUrl = null;
+        async function cleanExifImage() {
+            const input = document.getElementById('exifFileInput');
+            const box = document.getElementById('exifResult');
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            let hasExifHint = false;
+            try {
+                const sliceBuf = await file.slice(0, 65536).arrayBuffer();
+                const bytes = new Uint8Array(sliceBuf);
+                const ascii = Array.from(bytes).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ' ').join('');
+                if (ascii.includes('Exif') || ascii.includes('http://ns.adobe.com/xap')) hasExifHint = true;
+            } catch {}
+
+            const img = new Image();
+            const srcUrl = URL.createObjectURL(file);
+            img.onload = () => {
+                URL.revokeObjectURL(srcUrl);
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                canvas.getContext('2d').drawImage(img, 0, 0);
+
+                const isPng = file.type === 'image/png';
+                const outType = isPng ? 'image/png' : 'image/jpeg';
+                const outExt = isPng ? 'png' : 'jpg';
+                const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+                canvas.toBlob((blob) => {
+                    if (!blob) { showToast('Could not process image.'); return; }
+                    if (exifBlobUrl) URL.revokeObjectURL(exifBlobUrl);
+                    exifBlobUrl = URL.createObjectURL(blob);
+
+                    box.className = 'tool-result show';
+                    box.style.borderColor = 'var(--safe)';
+                    box.innerHTML = `
+                        <strong style="color:var(--safe);">✓ Metadata Stripped! Clean image is ready.</strong>
+                        <div style="margin-top:6px;color:var(--steel);font-size:0.84rem;">
+                            Dimensions: ${img.naturalWidth}×${img.naturalHeight}px • Original: ${(file.size/1024).toFixed(1)} KB → Clean: ${(blob.size/1024).toFixed(1)} KB<br>
+                            ${hasExifHint ? 'EXIF/XMP metadata headers were detected and removed.' : 'Image re-encoded cleanly with zero EXIF/GPS metadata.'}
+                        </div>
+                        <div style="margin-top:12px;">
+                            <a href="${exifBlobUrl}" download="clean_${escapeHtml(baseName)}.${outExt}" class="btn-crimson">Download Clean Image ↓</a>
+                        </div>
+                    `;
+                }, outType, 0.92);
+            };
+            img.onerror = () => { URL.revokeObjectURL(srcUrl); showToast('Invalid image file.'); };
+            img.src = srcUrl;
+        }
+
+        /* Tool 6: Photo Resizer & Compressor */
+        let resizeBlobUrl = null;
+        function applyResizePreset(w, h, kb) {
+            document.getElementById('resizeW').value = w;
+            document.getElementById('resizeH').value = h;
+            document.getElementById('resizeMaxKb').value = kb;
+            if (document.getElementById('resizeFileInput').files[0]) processResizeImage();
+        }
+
+        function canvasToBlobAsync(canvas, type, quality) {
+            return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+        }
+
+        async function processResizeImage() {
+            const file = document.getElementById('resizeFileInput').files[0];
+            const box = document.getElementById('resizeResult');
+            if (!file) { showToast('Select a photo first.'); return; }
+
+            const targetW = Math.max(20, Math.min(4000, parseInt(document.getElementById('resizeW').value, 10) || 300));
+            const targetH = Math.max(20, Math.min(4000, parseInt(document.getElementById('resizeH').value, 10) || 300));
+            const maxKb = Math.max(5, parseInt(document.getElementById('resizeMaxKb').value, 10) || 100);
+            const centerCrop = document.getElementById('resizeCrop').checked;
+
+            const img = new Image();
+            const srcUrl = URL.createObjectURL(file);
+            img.onload = async () => {
+                URL.revokeObjectURL(srcUrl);
+                const canvas = document.createElement('canvas');
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, targetW, targetH);
+
+                if (centerCrop) {
+                    const scale = Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
+                    const sw = targetW / scale;
+                    const sh = targetH / scale;
+                    ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, targetW, targetH);
+                } else {
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+                }
+
+                const targetBytes = maxKb * 1024;
+                let low = 0.1, high = 0.95, bestBlob = null;
+                for (let i = 0; i < 7; i++) {
+                    const mid = (low + high) / 2;
+                    const blob = await canvasToBlobAsync(canvas, 'image/jpeg', mid);
+                    if (!blob) break;
+                    if (blob.size <= targetBytes) { bestBlob = blob; low = mid; }
+                    else { high = mid; }
+                }
+                if (!bestBlob) bestBlob = await canvasToBlobAsync(canvas, 'image/jpeg', 0.1);
+
+                if (resizeBlobUrl) URL.revokeObjectURL(resizeBlobUrl);
+                resizeBlobUrl = URL.createObjectURL(bestBlob);
+                const baseName = file.name.replace(/\.[^/.]+$/, '');
+                const finalKb = (bestBlob.size / 1024).toFixed(1);
+                const withinLimit = bestBlob.size <= targetBytes;
+
+                box.className = 'tool-result show';
+                box.style.borderColor = withinLimit ? 'var(--safe)' : 'var(--warn)';
+                box.innerHTML = `
+                    <strong style="color:${withinLimit ? 'var(--safe)' : 'var(--warn)'};">
+                        ${withinLimit ? '✓ Ready!' : '⚠ Closest possible size:'} ${targetW}×${targetH}px • ${finalKb} KB
+                    </strong>
+                    <div style="margin-top:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+                        <img src="${resizeBlobUrl}" alt="Resized preview" style="max-width:140px;max-height:110px;border-radius:6px;border:1px solid var(--border-silver);">
+                        <a href="${resizeBlobUrl}" download="${escapeHtml(baseName)}_${targetW}x${targetH}.jpg" class="btn-crimson">Download JPG ↓</a>
+                    </div>
+                `;
+            };
+            img.onerror = () => { URL.revokeObjectURL(srcUrl); showToast('Invalid image file.'); };
+            img.src = srcUrl;
+        }
+
+        /* Tool 7: Offline Wi-Fi & Text QR Generator */
+        function toggleQrMode() {
+            const mode = document.getElementById('qrMode').value;
+            document.getElementById('qrWifiFields').style.display = mode === 'wifi' ? 'grid' : 'none';
+            document.getElementById('qrTextFields').style.display = mode === 'text' ? 'block' : 'none';
+        }
+
+        function escapeWifiField(val) {
+            return String(val).replace(/([\\;,:"])/g, '\\$1');
+        }
+
+        function generateQrCode() {
+            if (typeof qrcode !== 'function') { showToast('QR library loading, try again in a moment.'); return; }
+            const mode = document.getElementById('qrMode').value;
+            let payload = '';
+
+            if (mode === 'wifi') {
+                const ssid = document.getElementById('qrSsid').value.trim();
+                const pass = document.getElementById('qrPass').value;
+                const sec = document.getElementById('qrSec').value;
+                if (!ssid) { showToast('Enter Wi-Fi Name (SSID) first.'); return; }
+                payload = sec === 'nopass'
+                    ? `WIFI:T:nopass;S:${escapeWifiField(ssid)};;`
+                    : `WIFI:T:${sec};S:${escapeWifiField(ssid)};P:${escapeWifiField(pass)};;`;
+            } else {
+                payload = document.getElementById('qrText').value.trim();
+                if (!payload) { showToast('Enter a link or text first.'); return; }
+            }
+
+            try {
+                if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+                    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+                }
+                const qr = qrcode(0, 'M');
+                qr.addData(payload);
+                qr.make();
+
+                const count = qr.getModuleCount();
+                const scale = Math.max(4, Math.floor(220 / count));
+                const margin = 4 * scale;
+                const size = count * scale + margin * 2;
+
+                const canvas = document.getElementById('qrCanvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, size, size);
+                ctx.fillStyle = '#000000';
+
+                for (let r = 0; r < count; r++) {
+                    for (let c = 0; c < count; c++) {
+                        if (qr.isDark(r, c)) ctx.fillRect(margin + c * scale, margin + r * scale, scale, scale);
+                    }
+                }
+
+                document.getElementById('qrResult').className = 'tool-result show';
+                document.getElementById('qrResult').style.borderColor = 'var(--safe)';
+            } catch {
+                showToast('Input is too long for a QR code.');
+            }
+        }
+
+        function downloadQrPng() {
+            const link = document.createElement('a');
+            link.download = 'blackbd-qr.png';
+            link.href = document.getElementById('qrCanvas').toDataURL('image/png');
+            link.click();
         }
 
         function copyTextValue(inputId, msg) {
@@ -1970,27 +1987,6 @@
             }
         };
 
-        const legalDocs = {
-            privacy: `
-                <p><strong>Effective Date:</strong> 2026 • <strong>Contact:</strong> blackbd2.0@proton.me</p>
-                <h4>1. Information We Collect</h4>
-                <p>BlackBD does not require account registration or store personal profiles. All web utilities (Link Inspector, Password Generator, SHA-256 Verifier, Base64 Tool) execute locally in your browser without uploading your inputs. Theme and language preferences are saved in <code>localStorage</code>.</p>
-                <h4>2. Direct Communication</h4>
-                <p>If you reach out via email (<code>blackbd2.0@proton.me</code>) or connected social/GitHub platforms, your message details are used solely to reply to your inquiry.</p>
-                <h4>3. Third-Party Services</h4>
-                <p>This site loads external assets such as fonts, images, and outbound links (GitHub, YouTube, Facebook). External platforms are governed by their own privacy policies.</p>
-            `,
-            terms: `
-                <p><strong>Effective Date:</strong> 2026 • <strong>Operator:</strong> BlackBD (Abdur Rahman)</p>
-                <h4>1. Educational &amp; Defensive Purpose</h4>
-                <p>All cybersecurity notes, tools, hardware experiments, and demonstrations shared by BlackBD are provided strictly for educational, defensive, and awareness purposes. You agree not to use any shared concepts or code for unauthorized access or unlawful activity.</p>
-                <h4>2. No Warranty</h4>
-                <p>Projects, web tools, and advisories are provided "as is" without warranties of any kind. Always verify critical files and configurations independently.</p>
-                <h4>3. External Links &amp; Updates</h4>
-                <p>External links lead to third-party platforms outside BlackBD's direct control. Terms and policies may be updated periodically on this page.</p>
-            `
-        };
-
         function showModal(title, html) {
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalBody').innerHTML = html;
@@ -1998,39 +1994,13 @@
             document.getElementById('closeModalBtn').focus();
         }
 
-        function openProjectModal(key) {
-            const item = projectDetails[key];
-            if (item) showModal(item.title, item.html);
-        }
+        function openProjectModal(key) { const item = projectDetails[key]; if (item) showModal(item.title, item.html); }
+        function openAdvisoryModal(key) { const item = advisoryDetails[key]; if (item) showModal(item.title, item.html); }
+        function closeLegalModal() { document.getElementById('legalModal').classList.remove('open'); }
+        function closeLegalOnBackdrop(e) { if (e.target.id === 'legalModal') closeLegalModal(); }
 
-        function openAdvisoryModal(key) {
-            const item = advisoryDetails[key];
-            if (item) showModal(item.title, item.html);
-        }
-
-        function openLegalModal(type) {
-            const title = type === 'privacy' ? 'Privacy Policy — BlackBD' : 'Terms & Conditions — BlackBD';
-            showModal(title, legalDocs[type] || '');
-        }
-
-        function closeLegalModal() {
-            document.getElementById('legalModal').classList.remove('open');
-        }
-
-        function closeLegalOnBackdrop(e) {
-            if (e.target.id === 'legalModal') closeLegalModal();
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLegalModal();
-        });
-
-        function handleCardKey(e, fn) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                fn();
-            }
-        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLegalModal(); });
+        function handleCardKey(e, fn) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }
 
         function toggleMobileMenu() {
             const nav = document.getElementById('mobileNav');
@@ -2073,16 +2043,13 @@
         }
 
         if (localStorage.getItem('blackbd-theme') === 'light') applyTheme(true);
-
         generatePassword();
 
-        setInterval(() => {
-            document.getElementById('live-clock').textContent = new Date().toLocaleTimeString();
-        }, 1000);
+        setInterval(() => { document.getElementById('live-clock').textContent = new Date().toLocaleTimeString(); }, 1000);
 
         const lines = [
             "loading blackbd_lab --mode=defensive-research",
-            "web toolkit: link_cleaner | pw_gen | sha256 [READY]",
+            "web toolkit: 7 client-side utilities [READY]",
             "contact: blackbd2.0@proton.me"
         ];
         let lIdx = 0, cIdx = 0;
@@ -2100,11 +2067,8 @@
         })();
 
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('active');
-            });
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
         }, { threshold: 0.12 });
-
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
         document.querySelectorAll('.anim-card').forEach(card => {
@@ -2166,10 +2130,7 @@
         const ctx = canvas.getContext('2d');
         let sparks = [];
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
@@ -2192,10 +2153,7 @@
                     sparks.forEach(s => {
                         s.y -= s.vy;
                         s.x += s.vx;
-                        if (s.y < -10) {
-                            s.y = canvas.height + 10;
-                            s.x = Math.random() * canvas.width;
-                        }
+                        if (s.y < -10) { s.y = canvas.height + 10; s.x = Math.random() * canvas.width; }
                         ctx.beginPath();
                         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                         ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
