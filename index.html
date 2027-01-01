@@ -649,11 +649,6 @@
         .tool-textarea { min-height: 96px; resize: vertical; margin-bottom: 12px; }
         body.light-mode .tool-input, body.light-mode .tool-textarea { background: #f8fafc; color: #0f172a; }
 
-        .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
-        .field-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--steel); margin-bottom: 5px; }
-        .qr-preview-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-        #qrCanvas { border-radius: 8px; border: 1px solid var(--border-silver); background: #ffffff; max-width: 220px; height: auto; }
-
         .tool-result {
             margin-top: 16px;
             padding: 14px 16px;
@@ -684,6 +679,19 @@
             border: 1px dashed var(--border-red);
             border-radius: 8px;
             background: var(--stat-bg);
+        }
+
+        .cross-link-bar {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-silver);
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .table-wrap { background: var(--bg-panel); border: 1px solid var(--border-silver); border-radius: 10px; overflow: hidden; }
@@ -969,7 +977,7 @@
             </div>
 
             <div class="hero-btns">
-                <a href="tools.html" class="btn-crimson" data-i18n="btnToolkit">Open Free Tools →</a>
+                <a href="tools.html" class="btn-crimson" data-i18n="btnToolkit">Open Daily Tools →</a>
                 <a href="#advisories" class="btn-steel" data-i18n="btnAdvisories">Safety Advisories</a>
             </div>
         </div>
@@ -1048,23 +1056,20 @@
         </div>
     </section>
 
-    <!-- Everyday Client-Side Web Toolkit (All 7 Tools) -->
+    <!-- Core Cyber Security Toolkit (4 Security Tools) -->
     <section id="toolkit">
         <div class="sec-head reveal">
-            <span class="kicker">// 100% LOCAL BROWSER UTILITIES</span>
-            <h2 data-i18n="tkTitle">Everyday Cyber &amp; Web Toolkit</h2>
+            <span class="kicker">// 100% LOCAL SECURITY UTILITIES</span>
+            <h2 data-i18n="tkTitle">Cyber Security Web Toolkit</h2>
             <p data-i18n="tkSub">Every tool runs strictly inside your browser—nothing is sent to any server.</p>
         </div>
 
         <div class="toolkit-shell reveal">
-            <div class="tool-tabs" role="tablist" aria-label="Web Utilities">
+            <div class="tool-tabs" role="tablist" aria-label="Security Utilities">
                 <button type="button" class="tool-tab active" role="tab" aria-selected="true" onclick="switchTool('link', this)" data-i18n="tabLink">Link Inspector &amp; Cleaner</button>
                 <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('pw', this)" data-i18n="tabPw">Password Generator</button>
                 <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('hash', this)" data-i18n="tabHash">SHA-256 Verifier</button>
                 <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('codec', this)" data-i18n="tabCodec">Base64 / URL Tool</button>
-                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('exif', this)" data-i18n="tabExif">EXIF Cleaner</button>
-                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('resize', this)" data-i18n="tabResize">Photo Resizer</button>
-                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('qr', this)" data-i18n="tabQr">QR Generator</button>
             </div>
 
             <!-- Panel 1: Link Inspector & Tracker Cleaner -->
@@ -1129,98 +1134,14 @@
                 </div>
                 <textarea id="codecOutput" class="tool-textarea" style="margin-top:12px;margin-bottom:0;" readonly aria-label="Converted output" placeholder="Result appears here..."></textarea>
             </div>
+        </div>
 
-            <!-- Panel 5: Image Metadata (EXIF) Cleaner -->
-            <div class="tool-panel" id="panel-exif">
-                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:14px;" data-i18n="exifHelp">
-                    Remove hidden GPS location, camera model, and EXIF metadata from photos locally before sharing online.
-                </p>
-                <div class="file-drop">
-                    <input type="file" id="exifFileInput" accept="image/*" aria-label="Select photo to clean metadata" onchange="cleanExifImage()">
-                </div>
-                <div class="tool-result" id="exifResult" aria-live="polite"></div>
+        <div class="cross-link-bar reveal">
+            <div>
+                <strong style="color:var(--text-main);" data-i18n="moreToolsTitle">Need Daily &amp; Privacy Tools?</strong>
+                <span style="color:var(--steel);font-size:0.88rem;display:block;" data-i18n="moreToolsDesc">Photo Resizer (&lt;100KB), EXIF Cleaner, Offline QR, AES Secret Note, Word Counter &amp; Privacy Check.</span>
             </div>
-
-            <!-- Panel 6: Job/Form Photo Resizer & Compressor -->
-            <div class="tool-panel" id="panel-resize">
-                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:12px;" data-i18n="resizeHelp">
-                    Resize &amp; compress photos for job/admission forms (e.g., 300×300px or under 100KB) 100% locally.
-                </p>
-                <div class="file-drop">
-                    <input type="file" id="resizeFileInput" accept="image/*" aria-label="Select photo to resize">
-                </div>
-                <div class="tool-row" style="margin-bottom:10px;">
-                    <button type="button" class="btn-steel" onclick="applyResizePreset(300, 300, 100)">300×300 (Job Photo)</button>
-                    <button type="button" class="btn-steel" onclick="applyResizePreset(300, 80, 60)">300×80 (Signature)</button>
-                </div>
-                <div class="mini-grid">
-                    <div>
-                        <label class="field-label" for="resizeW">Width (px)</label>
-                        <input type="number" id="resizeW" class="tool-input" value="300" min="20" max="4000">
-                    </div>
-                    <div>
-                        <label class="field-label" for="resizeH">Height (px)</label>
-                        <input type="number" id="resizeH" class="tool-input" value="300" min="20" max="4000">
-                    </div>
-                    <div>
-                        <label class="field-label" for="resizeMaxKb">Max Size (KB)</label>
-                        <input type="number" id="resizeMaxKb" class="tool-input" value="100" min="5" max="5000">
-                    </div>
-                </div>
-                <div class="pw-options">
-                    <label><input type="checkbox" id="resizeCrop" checked> Smart Center Crop (No Stretch)</label>
-                </div>
-                <button type="button" class="btn-crimson" onclick="processResizeImage()" data-i18n="resizeBtn">Resize &amp; Compress</button>
-                <div class="tool-result" id="resizeResult" aria-live="polite"></div>
-            </div>
-
-            <!-- Panel 7: Offline Wi-Fi & Link QR Generator -->
-            <div class="tool-panel" id="panel-qr">
-                <p style="color:var(--steel);font-size:0.9rem;margin-bottom:12px;" data-i18n="qrHelp">
-                    Create scannable Wi-Fi or Link QR codes offline in your browser—your Wi-Fi password never leaves your device.
-                </p>
-                <div class="mini-grid">
-                    <div>
-                        <label class="field-label" for="qrMode">QR Type</label>
-                        <select id="qrMode" class="tool-input" onchange="toggleQrMode()">
-                            <option value="wifi">Wi-Fi Network</option>
-                            <option value="text">Link / Text</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="mini-grid" id="qrWifiFields">
-                    <div>
-                        <label class="field-label" for="qrSsid">Wi-Fi Name (SSID)</label>
-                        <input type="text" id="qrSsid" class="tool-input" placeholder="MyHomeWiFi">
-                    </div>
-                    <div>
-                        <label class="field-label" for="qrPass">Wi-Fi Password</label>
-                        <input type="text" id="qrPass" class="tool-input" placeholder="Password">
-                    </div>
-                    <div>
-                        <label class="field-label" for="qrSec">Security</label>
-                        <select id="qrSec" class="tool-input">
-                            <option value="WPA">WPA / WPA2 / WPA3</option>
-                            <option value="WEP">WEP</option>
-                            <option value="nopass">Open (No Password)</option>
-                        </select>
-                    </div>
-                </div>
-                <div id="qrTextFields" style="display:none;margin:10px 0;">
-                    <label class="field-label" for="qrText">URL or Text</label>
-                    <input type="text" id="qrText" class="tool-input" placeholder="https://officialblackbd.github.io/blackbd/">
-                </div>
-                <button type="button" class="btn-crimson" onclick="generateQrCode()" style="margin-top:8px;" data-i18n="qrBtn">Generate QR Code</button>
-                <div class="tool-result" id="qrResult" aria-live="polite">
-                    <div class="qr-preview-wrap">
-                        <canvas id="qrCanvas"></canvas>
-                        <div>
-                            <strong style="color:var(--safe);display:block;margin-bottom:8px;">✓ QR Code Ready</strong>
-                            <button type="button" class="btn-steel" onclick="downloadQrPng()">Download PNG ↓</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <a href="tools.html" class="btn-crimson" data-i18n="moreToolsBtn">Open Tools Page →</a>
         </div>
     </section>
 
@@ -1341,7 +1262,6 @@
     <!-- Toast Notification -->
     <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
     <script>
         document.getElementById('yearNow').textContent = new Date().getFullYear();
 
@@ -1363,7 +1283,7 @@
                 heroTitle: 'Practical Security &amp; <span class="highlight-red">BlackBD</span> Engineering',
                 heroLead1: 'Founded by <strong>Abdur Rahman</strong>, <strong>BlackBD</strong> focuses on defensive cybersecurity education, threat and social-engineering awareness, web utilities, and embedded hardware prototyping.',
                 heroLead2: 'Our resources explain how common online risks work and how to protect accounts and devices—covering ESP32 Wi-Fi Channel State Information (CSI) sensing, WebRTC utilities, and OCR workflows.',
-                btnToolkit: "Open Free Tools →",
+                btnToolkit: "Open Daily Tools →",
                 btnAdvisories: "Safety Advisories",
                 statComm: "Community",
                 statRes: "Research",
@@ -1373,15 +1293,12 @@
                 proj2Desc: "Peer-to-peer audio, video calling, and real-time messaging web application built for direct communication.",
                 proj3Desc: "Browser-based document scanning and multi-language translation utility for fast text extraction and workflows.",
                 previewBtn: "Preview Project →",
-                tkTitle: "Everyday Cyber & Web Toolkit",
+                tkTitle: "Cyber Security Web Toolkit",
                 tkSub: "Every tool runs strictly inside your browser—nothing is sent to any server.",
                 tabLink: "Link Inspector & Cleaner",
                 tabPw: "Password Generator",
                 tabHash: "SHA-256 Verifier",
                 tabCodec: "Base64 / URL Tool",
-                tabExif: "EXIF Cleaner",
-                tabResize: "Photo Resizer",
-                tabQr: "QR Generator",
                 linkHelp: "Paste any URL to detect phishing indicators and strip tracking parameters (fbclid, utm_*, gclid, si).",
                 inspBtn: "Inspect & Clean",
                 clearBtn: "Clear",
@@ -1390,11 +1307,9 @@
                 hashHelp: "Verify downloaded file integrity or compute a SHA-256 checksum locally without uploading the file.",
                 orText: "Or enter text below:",
                 hashTextBtn: "Hash Text",
-                exifHelp: "Remove hidden GPS location, camera model, and EXIF metadata from photos locally before sharing online.",
-                resizeHelp: "Resize & compress photos for job/admission forms (e.g., 300×300px or under 100KB) 100% locally.",
-                resizeBtn: "Resize & Compress",
-                qrHelp: "Create scannable Wi-Fi or Link QR codes offline in your browser—your Wi-Fi password never leaves your device.",
-                qrBtn: "Generate QR Code",
+                moreToolsTitle: "Need Daily & Privacy Tools?",
+                moreToolsDesc: "Photo Resizer (<100KB), EXIF Cleaner, Offline QR, AES Secret Note, Word Counter & Privacy Check.",
+                moreToolsBtn: "Open Tools Page →",
                 advTitle: "Cyber Risk Advisories & Defense Notes",
                 advSub: "Click any row below to open practical protection checklists for common online threats.",
                 thTopic: "Awareness Topic",
@@ -1407,7 +1322,7 @@
             bn: {
                 navOverview: "পরিচিতি",
                 navSystems: "প্রজেক্ট ও ল্যাব",
-                navToolkit: "ফ্রি টুলস",
+                navToolkit: "সিকিউরিটি টুলস",
                 navToolsPage: "টুলস পেজ",
                 navAdvisories: "সতর্কবার্তা",
                 navChannels: "চ্যানেল ⚡",
@@ -1415,7 +1330,7 @@
                 heroTitle: 'প্র্যাকটিক্যাল সিকিউরিটি ও <span class="highlight-red">BlackBD</span> ইঞ্জিনিয়ারিং',
                 heroLead1: '<strong>আব্দুর রহমান</strong> প্রতিষ্ঠিত <strong>BlackBD</strong> কাজ করে ডিফেন্সিভ সাইবার সিকিউরিটি শিক্ষা, সোশ্যাল ইঞ্জিনিয়ারিং ও প্রতারণা সচেতনতা, ওয়েব ইউটিলিটি এবং হার্ডওয়্যার প্রোটোটাইপিং নিয়ে।',
                 heroLead2: 'আমাদের রিসোর্সগুলো সাধারণ অনলাইন ঝুঁকি কীভাবে কাজ করে এবং কীভাবে অ্যাকাউন্ট ও ডিভাইস সুরক্ষিত রাখতে হয় তা সহজভাবে ব্যাখ্যা করে—যার মধ্যে ESP32 Wi-Fi CSI, WebRTC এবং OCR টুল অন্তর্ভুক্ত।',
-                btnToolkit: "ফ্রি টুলস ব্যবহার করুন →",
+                btnToolkit: "ডেইলি টুলস খুলুন →",
                 btnAdvisories: "নিরাপত্তা নির্দেশিকা",
                 statComm: "কমিউনিটি",
                 statRes: "রিসার্চ",
@@ -1425,15 +1340,12 @@
                 proj2Desc: "সরাসরি পিয়ার-টু-পিয়ার অডিও, ভিডিও কল এবং রিয়েল-টাইম মেসেজিং ওয়েব অ্যাপ্লিকেশন।",
                 proj3Desc: "ছবি বা ডকুমেন্ট থেকে দ্রুত লেখা স্ক্যান ও বহুভাষিক অনুবাদের ব্রাউজার-ভিত্তিক ইউটিলিটি।",
                 previewBtn: "প্রিভিউ দেখুন →",
-                tkTitle: "প্রয়োজনীয় সাইবার ও ওয়েব টুলস",
+                tkTitle: "সাইবার সিকিউরিটি ওয়েব টুলস",
                 tkSub: "প্রতিটি টুল ১০০% আপনার ব্রাউজারেই চলে—কোনো ডেটা বা ফাইল সার্ভারে পাঠানো হয় না।",
                 tabLink: "লিংক চেকার ও ক্লিনার",
                 tabPw: "পাসওয়ার্ড জেনারেটর",
                 tabHash: "SHA-256 ফাইল যাচাই",
                 tabCodec: "Base64 / URL টুল",
-                tabExif: "EXIF ক্লিনার",
-                tabResize: "ছবি রিসাইজার (<100KB)",
-                tabQr: "QR জেনারেটর",
                 linkHelp: "সন্দেহজনক লিংকের ঝুঁকি যাচাই করুন এবং fbclid, utm_* বা gclid ট্র্যাকার মুছে ক্লিন লিংক তৈরি করুন।",
                 inspBtn: "যাচাই ও ক্লিন করুন",
                 clearBtn: "মুছুন",
@@ -1442,11 +1354,9 @@
                 hashHelp: "ডাউনলোড করা ফাইল আসল কি না যাচাই করতে লোকালভাবে SHA-256 হ্যাশ বের করুন (ফাইল আপলোড হয় না)।",
                 orText: "অথবা নিচে টেক্সট লিখুন:",
                 hashTextBtn: "টেক্সট হ্যাশ করুন",
-                exifHelp: "অনলাইনে ছবি শেয়ার করার আগে ছবির ভেতর লুকানো GPS লোকেশন, ফোনের মডেল ও তারিখ মুছে পরিষ্কার ছবি নিন।",
-                resizeHelp: "চাকরি, ভর্তি বা অনলাইন ফরমের জন্য ছবি নির্দিষ্ট সাইজ (300×300px) ও নির্দিষ্ট KB-এর নিচে আনুন।",
-                resizeBtn: "রিসাইজ ও কমপ্রেস করুন",
-                qrHelp: "বাসা বা অফিসের Wi-Fi অথবা লিংকের QR কোড তৈরি করুন সম্পূর্ণ অফলাইনে—পাসওয়ার্ড কোথাও যায় না।",
-                qrBtn: "QR কোড তৈরি করুন",
+                moreToolsTitle: "ছবি রিসাইজ, QR বা ডেইলি টুলস দরকার?",
+                moreToolsDesc: "Photo Resizer (<100KB), EXIF Cleaner, Offline QR, AES Secret Note, Word Counter ও Privacy Check পাবেন এখানে।",
+                moreToolsBtn: "Tools Page খুলুন →",
                 advTitle: "সাইবার ঝুঁকি ও সুরক্ষা নির্দেশিকা",
                 advSub: "যেকোনো সারিতে ক্লিক করে সংশ্লিষ্ট ঝুঁকি থেকে বাঁচার করণীয় তালিকা দেখুন।",
                 thTopic: "সচেতনতা বিষয়",
@@ -1483,7 +1393,6 @@
 
         if (currentLang === 'bn') applyLang('bn');
 
-        /* Toolkit Tab Switcher */
         function switchTool(name, btn) {
             document.querySelectorAll('.tool-tab').forEach(t => {
                 t.classList.remove('active');
@@ -1495,7 +1404,6 @@
             document.getElementById('panel-' + name).classList.add('active');
         }
 
-        /* Tool 1: Link Inspector & Tracker Cleaner */
         function inspectUrl() {
             const raw = document.getElementById('urlInput').value.trim();
             const box = document.getElementById('inspectorResult');
@@ -1566,7 +1474,6 @@
             box.innerHTML = '';
         }
 
-        /* Tool 2: Secure Password Generator */
         function generatePassword() {
             const len = parseInt(document.getElementById('pwLen').value, 10) || 16;
             const sets = [];
@@ -1613,7 +1520,6 @@
             txt.textContent = `Strength: ${label} (~${entropy} bits of entropy)`;
         }
 
-        /* Tool 3: SHA-256 File & Text Verifier */
         function bufferToHex(buf) {
             return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
@@ -1664,7 +1570,6 @@
             renderHashResult('Text SHA-256 Digest:', bufferToHex(digest));
         }
 
-        /* Tool 4: Base64 / URL Encoder-Decoder */
         function runCodec(mode) {
             const input = document.getElementById('codecInput').value;
             const out = document.getElementById('codecOutput');
@@ -1676,205 +1581,6 @@
             } catch {
                 out.value = 'Error: Invalid input format for this operation.';
             }
-        }
-
-        /* Tool 5: Image Metadata (EXIF) Cleaner */
-        let exifBlobUrl = null;
-        async function cleanExifImage() {
-            const input = document.getElementById('exifFileInput');
-            const box = document.getElementById('exifResult');
-            const file = input.files && input.files[0];
-            if (!file) return;
-
-            let hasExifHint = false;
-            try {
-                const sliceBuf = await file.slice(0, 65536).arrayBuffer();
-                const bytes = new Uint8Array(sliceBuf);
-                const ascii = Array.from(bytes).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ' ').join('');
-                if (ascii.includes('Exif') || ascii.includes('http://ns.adobe.com/xap')) hasExifHint = true;
-            } catch {}
-
-            const img = new Image();
-            const srcUrl = URL.createObjectURL(file);
-            img.onload = () => {
-                URL.revokeObjectURL(srcUrl);
-                const canvas = document.createElement('canvas');
-                canvas.width = img.naturalWidth;
-                canvas.height = img.naturalHeight;
-                canvas.getContext('2d').drawImage(img, 0, 0);
-
-                const isPng = file.type === 'image/png';
-                const outType = isPng ? 'image/png' : 'image/jpeg';
-                const outExt = isPng ? 'png' : 'jpg';
-                const baseName = file.name.replace(/\.[^/.]+$/, '');
-
-                canvas.toBlob((blob) => {
-                    if (!blob) { showToast('Could not process image.'); return; }
-                    if (exifBlobUrl) URL.revokeObjectURL(exifBlobUrl);
-                    exifBlobUrl = URL.createObjectURL(blob);
-
-                    box.className = 'tool-result show';
-                    box.style.borderColor = 'var(--safe)';
-                    box.innerHTML = `
-                        <strong style="color:var(--safe);">✓ Metadata Stripped! Clean image is ready.</strong>
-                        <div style="margin-top:6px;color:var(--steel);font-size:0.84rem;">
-                            Dimensions: ${img.naturalWidth}×${img.naturalHeight}px • Original: ${(file.size/1024).toFixed(1)} KB → Clean: ${(blob.size/1024).toFixed(1)} KB<br>
-                            ${hasExifHint ? 'EXIF/XMP metadata headers were detected and removed.' : 'Image re-encoded cleanly with zero EXIF/GPS metadata.'}
-                        </div>
-                        <div style="margin-top:12px;">
-                            <a href="${exifBlobUrl}" download="clean_${escapeHtml(baseName)}.${outExt}" class="btn-crimson">Download Clean Image ↓</a>
-                        </div>
-                    `;
-                }, outType, 0.92);
-            };
-            img.onerror = () => { URL.revokeObjectURL(srcUrl); showToast('Invalid image file.'); };
-            img.src = srcUrl;
-        }
-
-        /* Tool 6: Photo Resizer & Compressor */
-        let resizeBlobUrl = null;
-        function applyResizePreset(w, h, kb) {
-            document.getElementById('resizeW').value = w;
-            document.getElementById('resizeH').value = h;
-            document.getElementById('resizeMaxKb').value = kb;
-            if (document.getElementById('resizeFileInput').files[0]) processResizeImage();
-        }
-
-        function canvasToBlobAsync(canvas, type, quality) {
-            return new Promise(resolve => canvas.toBlob(resolve, type, quality));
-        }
-
-        async function processResizeImage() {
-            const file = document.getElementById('resizeFileInput').files[0];
-            const box = document.getElementById('resizeResult');
-            if (!file) { showToast('Select a photo first.'); return; }
-
-            const targetW = Math.max(20, Math.min(4000, parseInt(document.getElementById('resizeW').value, 10) || 300));
-            const targetH = Math.max(20, Math.min(4000, parseInt(document.getElementById('resizeH').value, 10) || 300));
-            const maxKb = Math.max(5, parseInt(document.getElementById('resizeMaxKb').value, 10) || 100);
-            const centerCrop = document.getElementById('resizeCrop').checked;
-
-            const img = new Image();
-            const srcUrl = URL.createObjectURL(file);
-            img.onload = async () => {
-                URL.revokeObjectURL(srcUrl);
-                const canvas = document.createElement('canvas');
-                canvas.width = targetW;
-                canvas.height = targetH;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, targetW, targetH);
-
-                if (centerCrop) {
-                    const scale = Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
-                    const sw = targetW / scale;
-                    const sh = targetH / scale;
-                    ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, targetW, targetH);
-                } else {
-                    ctx.drawImage(img, 0, 0, targetW, targetH);
-                }
-
-                const targetBytes = maxKb * 1024;
-                let low = 0.1, high = 0.95, bestBlob = null;
-                for (let i = 0; i < 7; i++) {
-                    const mid = (low + high) / 2;
-                    const blob = await canvasToBlobAsync(canvas, 'image/jpeg', mid);
-                    if (!blob) break;
-                    if (blob.size <= targetBytes) { bestBlob = blob; low = mid; }
-                    else { high = mid; }
-                }
-                if (!bestBlob) bestBlob = await canvasToBlobAsync(canvas, 'image/jpeg', 0.1);
-
-                if (resizeBlobUrl) URL.revokeObjectURL(resizeBlobUrl);
-                resizeBlobUrl = URL.createObjectURL(bestBlob);
-                const baseName = file.name.replace(/\.[^/.]+$/, '');
-                const finalKb = (bestBlob.size / 1024).toFixed(1);
-                const withinLimit = bestBlob.size <= targetBytes;
-
-                box.className = 'tool-result show';
-                box.style.borderColor = withinLimit ? 'var(--safe)' : 'var(--warn)';
-                box.innerHTML = `
-                    <strong style="color:${withinLimit ? 'var(--safe)' : 'var(--warn)'};">
-                        ${withinLimit ? '✓ Ready!' : '⚠ Closest possible size:'} ${targetW}×${targetH}px • ${finalKb} KB
-                    </strong>
-                    <div style="margin-top:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
-                        <img src="${resizeBlobUrl}" alt="Resized preview" style="max-width:140px;max-height:110px;border-radius:6px;border:1px solid var(--border-silver);">
-                        <a href="${resizeBlobUrl}" download="${escapeHtml(baseName)}_${targetW}x${targetH}.jpg" class="btn-crimson">Download JPG ↓</a>
-                    </div>
-                `;
-            };
-            img.onerror = () => { URL.revokeObjectURL(srcUrl); showToast('Invalid image file.'); };
-            img.src = srcUrl;
-        }
-
-        /* Tool 7: Offline Wi-Fi & Text QR Generator */
-        function toggleQrMode() {
-            const mode = document.getElementById('qrMode').value;
-            document.getElementById('qrWifiFields').style.display = mode === 'wifi' ? 'grid' : 'none';
-            document.getElementById('qrTextFields').style.display = mode === 'text' ? 'block' : 'none';
-        }
-
-        function escapeWifiField(val) {
-            return String(val).replace(/([\\;,:"])/g, '\\$1');
-        }
-
-        function generateQrCode() {
-            if (typeof qrcode !== 'function') { showToast('QR library loading, try again in a moment.'); return; }
-            const mode = document.getElementById('qrMode').value;
-            let payload = '';
-
-            if (mode === 'wifi') {
-                const ssid = document.getElementById('qrSsid').value.trim();
-                const pass = document.getElementById('qrPass').value;
-                const sec = document.getElementById('qrSec').value;
-                if (!ssid) { showToast('Enter Wi-Fi Name (SSID) first.'); return; }
-                payload = sec === 'nopass'
-                    ? `WIFI:T:nopass;S:${escapeWifiField(ssid)};;`
-                    : `WIFI:T:${sec};S:${escapeWifiField(ssid)};P:${escapeWifiField(pass)};;`;
-            } else {
-                payload = document.getElementById('qrText').value.trim();
-                if (!payload) { showToast('Enter a link or text first.'); return; }
-            }
-
-            try {
-                if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
-                    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
-                }
-                const qr = qrcode(0, 'M');
-                qr.addData(payload);
-                qr.make();
-
-                const count = qr.getModuleCount();
-                const scale = Math.max(4, Math.floor(220 / count));
-                const margin = 4 * scale;
-                const size = count * scale + margin * 2;
-
-                const canvas = document.getElementById('qrCanvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, size, size);
-                ctx.fillStyle = '#000000';
-
-                for (let r = 0; r < count; r++) {
-                    for (let c = 0; c < count; c++) {
-                        if (qr.isDark(r, c)) ctx.fillRect(margin + c * scale, margin + r * scale, scale, scale);
-                    }
-                }
-
-                document.getElementById('qrResult').className = 'tool-result show';
-                document.getElementById('qrResult').style.borderColor = 'var(--safe)';
-            } catch {
-                showToast('Input is too long for a QR code.');
-            }
-        }
-
-        function downloadQrPng() {
-            const link = document.createElement('a');
-            link.download = 'blackbd-qr.png';
-            link.href = document.getElementById('qrCanvas').toDataURL('image/png');
-            link.click();
         }
 
         function copyTextValue(inputId, msg) {
@@ -2049,7 +1755,7 @@
 
         const lines = [
             "loading blackbd_lab --mode=defensive-research",
-            "web toolkit: 7 client-side utilities [READY]",
+            "security toolkit: link_cleaner | pw_gen | sha256 [READY]",
             "contact: blackbd2.0@proton.me"
         ];
         let lIdx = 0, cIdx = 0;
