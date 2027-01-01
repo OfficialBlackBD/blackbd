@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#040507">
+    <title>BlackBD Tools — Photo Resizer, EXIF Cleaner, QR &amp; Security Utilities</title>
+    <meta name="description" content="Free 100% browser-based tools by BlackBD: Job Photo Resizer (<100KB), Image EXIF Metadata Cleaner, Offline Wi-Fi QR Generator, Link Cleaner, Password Generator, and SHA-256 Verifier.">
+    <link rel="canonical" href="https://officialblackbd.github.io/blackbd/tools.html">
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hFhcNqH9/logo.jpg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BlackBD">
+    <meta property="og:title" content="BlackBD Free Web &amp; Security Tools">
+    <meta property="og:description" content="Photo Resizer (300x300 / <100KB), EXIF Cleaner, Offline QR Generator, Link Inspector, Password Generator &amp; SHA-256 Verifier.">
+    <meta property="og:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
+    <meta property="og:url" content="https://officialblackbd.github.io/blackbd/tools.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BlackBD",
+          "item": "https://officialblackbd.github.io/blackbd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Web Tools",
+          "item": "https://officialblackbd.github.io/blackbd/tools.html"
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #040507;
+            --bg-panel: #0b0d12;
+            --bg-panel-hover: #12161f;
+            --bg-header: rgba(4, 5, 7, 0.9);
+            --card-grad: linear-gradient(160deg, rgba(18, 22, 31, 0.94), rgba(8, 10, 14, 0.98));
+            --terminal-bg: #040507;
+            --stat-bg: rgba(4, 5, 7, 0.85);
+            --crimson: #ff1e38;
+            --crimson-dark: #990f20;
+            --ember: #ff6a00;
+            --safe: #10b981;
+            --warn: #f59e0b;
+            --text-main: #ffffff;
+            --silver: #e2e8f0;
+            --steel: #94a3b8;
+            --border-red: rgba(255, 30, 56, 0.28);
+            --border-silver: rgba(226, 232, 240, 0.14);
+            --card-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        body.light-mode {
+            --bg-void: #f4f6f9;
+            --bg-panel: #ffffff;
+            --bg-panel-hover: #f8fafc;
+            --bg-header: rgba(255, 255, 255, 0.92);
+            --card-grad: linear-gradient(160deg, #ffffff, #f1f5f9);
+            --terminal-bg: #0f172a;
+            --stat-bg: #f8fafc;
+            --crimson: #e11d48;
+            --crimson-dark: #be123c;
+            --ember: #ea580c;
+            --safe: #059669;
+            --warn: #d97706;
+            --text-main: #0f172a;
+            --silver: #1e293b;
+            --steel: #475569;
+            --border-red: rgba(225, 29, 72, 0.28);
+            --border-silver: rgba(15, 23, 42, 0.12);
+            --card-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-void);
+            color: var(--silver);
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3 { font-family: 'Outfit', 'Hind Siliguri', sans-serif; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-header);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-silver);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            width: 38px;
+            height: 38px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-red);
+        }
+
+        .brand-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .brand-title span { color: var(--crimson); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 600;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-silver);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .icon-btn:hover { border-color: var(--crimson); }
+
+        .btn-crimson {
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+            color: #ffffff;
+            border: 1px solid rgba(255, 90, 110, 0.45);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-steel {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-silver);
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-steel:hover { border-color: var(--crimson); }
+
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 36px 5% 60px;
+        }
+
+        .kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            letter-spacing: 1.5px;
+            color: var(--ember);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .sub-copy {
+            color: var(--steel);
+            font-size: 0.96rem;
+            margin-bottom: 28px;
+            max-width: 680px;
+        }
+
+        .toolkit-shell {
+            background: var(--card-grad);
+            border: 1px solid var(--border-silver);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .tool-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-silver);
+            margin-bottom: 22px;
+        }
+
+        .tool-tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            background: var(--stat-bg);
+            color: var(--steel);
+            border: 1px solid var(--border-silver);
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .tool-tab:hover { border-color: var(--crimson); color: var(--text-main); }
+
+        .tool-tab.active {
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .tool-panel { display: none; }
+        .tool-panel.active { display: block; }
+
+        .tool-title {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .tool-desc {
+            color: var(--steel);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .tool-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .tool-input, .tool-textarea {
+            width: 100%;
+            background: var(--terminal-bg);
+            color: #ffffff;
+            border: 1px solid var(--border-silver);
+            border-radius: 6px;
+            padding: 11px 13px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .tool-row .tool-input { flex: 1; min-width: 220px; }
+
+        .tool-textarea {
+            min-height: 96px;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        body.light-mode .tool-input,
+        body.light-mode .tool-textarea {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .field-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--steel);
+            margin-bottom: 5px;
+        }
+
+        .file-drop {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+            padding: 14px;
+            border: 1px dashed var(--border-red);
+            border-radius: 8px;
+            background: var(--stat-bg);
+        }
+
+        .pw-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin: 14px 0;
+            font-size: 0.86rem;
+        }
+
+        .pw-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .strength-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border-silver);
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .tool-result {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: var(--stat-bg);
+            border: 1px solid var(--border-silver);
+            font-size: 0.88rem;
+            word-break: break-word;
+            display: none;
+        }
+
+        .tool-result.show { display: block; }
+        .tool-result ul { margin: 8px 0 0 18px; color: var(--steel); }
+
+        .qr-preview-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        #qrCanvas {
+            border-radius: 8px;
+            border: 1px solid var(--border-silver);
+            background: #ffffff;
+            max-width: 220px;
+            height: auto;
+        }
+
+        footer {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 5%;
+            border-top: 1px solid var(--border-silver);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--steel);
+            font-size: 0.86rem;
+        }
+
+        footer a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+        }
+
+        footer a:hover { color: var(--crimson); }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 300;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--crimson);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 1.65rem; }
+            .toolkit-shell { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="./" class="brand-box">
+            <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Logo" width="38" height="38" class="nav-logo-img">
+            <div class="brand-title">BLACK<span>BD</span> TOOLS</div>
+        </a>
+        <div class="header-actions">
+            <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="Switch Theme">
+                <span id="themeIcon">☀</span> <span id="themeLabel">WHITE</span>
+            </button>
+            <a href="./" class="btn-steel">← Home</a>
+        </div>
+    </header>
+
+    <main>
+        <span class="kicker">// 100% BROWSER-SIDE • ZERO SERVER UPLOAD</span>
+        <h1>BlackBD Everyday &amp; Security Tools</h1>
+        <p class="sub-copy">
+            প্রতিটি টুল ১০০% আপনার ডিভাইসের ব্রাউজারেই চলে—কোনো ছবি, পাসওয়ার্ড বা ফাইল কোনো সার্ভারে পাঠানো হয় না।
+        </p>
+
+        <div class="toolkit-shell">
+            <div class="tool-tabs" role="tablist">
+                <button type="button" class="tool-tab active" onclick="switchTool('resize', this)">Photo Resizer</button>
+                <button type="button" class="tool-tab" onclick="switchTool('exif', this)">EXIF Cleaner</button>
+                <button type="button" class="tool-tab" onclick="switchTool('qr', this)">QR Generator</button>
+                <button type="button" class="tool-tab" onclick="switchTool('link', this)">Link Cleaner</button>
+                <button type="button" class="tool-tab" onclick="switchTool('pw', this)">Password Gen</button>
+                <button type="button" class="tool-tab" onclick="switchTool('hash', this)">SHA-256</button>
+                <button type="button" class="tool-tab" onclick="switchTool('codec', this)">Base64 / URL</button>
+            </div>
+
+            <!-- 1. Photo Resizer (<100KB / Job & Form) -->
+            <div class="tool-panel active" id="panel-resize">
+                <h2 class="tool-title">Job &amp; Form Photo Resizer (&lt;100KB)</h2>
+                <p class="tool-desc">চাকরি, ভর্তি বা অনলাইন ফরমের জন্য ছবি নির্দিষ্ট সাইজ (যেমন 300×300px, সিগনেচার 300×80px) এবং নির্দিষ্ট KB-এর নিচে আনুন।</p>
+                <div class="file-drop">
+                    <input type="file" id="resizeFileInput" accept="image/*" aria-label="Select photo to resize">
+                </div>
+                <div class="tool-row" style="margin-bottom:10px;">
+                    <button type="button" class="btn-steel" onclick="applyResizePreset(300, 300, 100)">300×300 (Job Photo)</button>
+                    <button type="button" class="btn-steel" onclick="applyResizePreset(300, 80, 60)">300×80 (Signature)</button>
+                </div>
+                <div class="mini-grid">
+                    <div>
+                        <label class="field-label" for="resizeW">Width (px)</label>
+                        <input type="number" id="resizeW" class="tool-input" value="300" min="20" max="4000">
+                    </div>
+                    <div>
+                        <label class="field-label" for="resizeH">Height (px)</label>
+                        <input type="number" id="resizeH" class="tool-input" value="300" min="20" max="4000">
+                    </div>
+                    <div>
+                        <label class="field-label" for="resizeMaxKb">Max Size (KB)</label>
+                        <input type="number" id="resizeMaxKb" class="tool-input" value="100" min="5" max="5000">
+                    </div>
+                </div>
+                <div class="pw-options">
+                    <label><input type="checkbox" id="resizeCrop" checked> Smart Center Crop (ছবি চ্যাপ্টা হবে না)</label>
+                </div>
+                <button type="button" class="btn-crimson" onclick="processResizeImage()">Resize &amp; Compress</button>
+                <div class="tool-result" id="resizeResult" aria-live="polite"></div>
+            </div>
+
+            <!-- 2. EXIF Metadata Cleaner -->
+            <div class="tool-panel" id="panel-exif">
+                <h2 class="tool-title">Image Metadata (EXIF / GPS) Cleaner</h2>
+                <p class="tool-desc">অনলাইনে ছবি শেয়ার করার আগে ছবির ভেতর লুকানো GPS লোকেশন, ফোনের মডেল ও তারিখ মুছে পরিষ্কার ছবি ডাউনলোড করুন।</p>
+                <div class="file-drop">
+                    <input type="file" id="exifFileInput" accept="image/*" aria-label="Select photo to clean metadata" onchange="cleanExifImage()">
+                </div>
+                <div class="tool-result" id="exifResult" aria-live="polite"></div>
+            </div>
+
+            <!-- 3. Offline QR Generator -->
+            <div class="tool-panel" id="panel-qr">
+                <h2 class="tool-title">Offline Wi-Fi &amp; Link QR Generator</h2>
+                <p class="tool-desc">বাসা বা অফিসের Wi-Fi অথবা যেকোনো লিংকের QR কোড তৈরি করুন সম্পূর্ণ অফলাইনে—আপনার Wi-Fi পাসওয়ার্ড কোথাও যায় না।</p>
+                <div class="mini-grid">
+                    <div>
+                        <label class="field-label" for="qrMode">QR Type</label>
+                        <select id="qrMode" class="tool-input" onchange="toggleQrMode()">
+                            <option value="wifi">Wi-Fi Network</option>
+                            <option value="text">Link / Text</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mini-grid" id="qrWifiFields">
+                    <div>
+                        <label class="field-label" for="qrSsid">Wi-Fi Name (SSID)</label>
+                        <input type="text" id="qrSsid" class="tool-input" placeholder="MyHomeWiFi">
+                    </div>
+                    <div>
+                        <label class="field-label" for="qrPass">Wi-Fi Password</label>
+                        <input type="text" id="qrPass" class="tool-input" placeholder="Password">
+                    </div>
+                    <div>
+                        <label class="field-label" for="qrSec">Security</label>
+                        <select id="qrSec" class="tool-input">
+                            <option value="WPA">WPA / WPA2 / WPA3</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">Open (No Password)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="qrTextFields" style="display:none;margin:10px 0;">
+                    <label class="field-label" for="qrText">URL or Text</label>
+                    <input type="text" id="qrText" class="tool-input" placeholder="https://officialblackbd.github.io/blackbd/">
+                </div>
+                <button type="button" class="btn-crimson" onclick="generateQrCode()" style="margin-top:8px;">Generate QR Code</button>
+                <div class="tool-result" id="qrResult" aria-live="polite">
+                    <div class="qr-preview-wrap">
+                        <canvas id="qrCanvas"></canvas>
+                        <div>
+                            <strong style="color:var(--safe);display:block;margin-bottom:8px;">✓ QR Code Ready</strong>
+                            <button type="button" class="btn-steel" onclick="downloadQrPng()">Download PNG ↓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Link Inspector & Cleaner -->
+            <div class="tool-panel" id="panel-link">
+                <h2 class="tool-title">Suspicious Link Inspector &amp; Tracker Cleaner</h2>
+                <p class="tool-desc">সন্দেহজনক লিংকের ফিশিং লক্ষণ যাচাই করুন এবং fbclid, utm_*, gclid, si ট্র্যাকার মুছে ক্লিন লিংক পান।</p>
+                <form class="tool-row" onsubmit="event.preventDefault(); inspectUrl();">
+                    <input type="text" id="urlInput" class="tool-input" placeholder="Paste URL here...">
+                    <button type="submit" class="btn-crimson">Inspect &amp; Clean</button>
+                    <button type="button" class="btn-steel" onclick="clearInspector()">Clear</button>
+                </form>
+                <div class="tool-result" id="inspectorResult" aria-live="polite"></div>
+            </div>
+
+            <!-- 5. Password Generator -->
+            <div class="tool-panel" id="panel-pw">
+                <h2 class="tool-title">Secure Password Generator</h2>
+                <p class="tool-desc">ব্রাউজারের Crypto API ব্যবহার করে শক্তিশালী পাসওয়ার্ড তৈরি করুন।</p>
+                <div class="tool-row">
+                    <input type="text" id="pwOutput" class="tool-input" readonly>
+                    <button type="button" class="btn-crimson" onclick="generatePassword()">Generate</button>
+                    <button type="button" class="btn-steel" onclick="copyTextValue('pwOutput', 'Password copied!')">Copy</button>
+                </div>
+                <div class="pw-options">
+                    <label>Length: <strong id="pwLenVal" style="color:var(--text-main);">16</strong>
+                        <input type="range" id="pwLen" min="8" max="32" value="16" oninput="document.getElementById('pwLenVal').textContent=this.value; generatePassword();">
+                    </label>
+                    <label><input type="checkbox" id="pwUpper" checked onchange="generatePassword()"> A-Z</label>
+                    <label><input type="checkbox" id="pwLower" checked onchange="generatePassword()"> a-z</label>
+                    <label><input type="checkbox" id="pwNum" checked onchange="generatePassword()"> 0-9</label>
+                    <label><input type="checkbox" id="pwSym" checked onchange="generatePassword()"> !@#$</label>
+                </div>
+                <div class="strength-bar"><div class="strength-fill" id="pwStrengthFill"></div></div>
+                <div id="pwStrengthText" style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--steel);"></div>
+            </div>
+
+            <!-- 6. SHA-256 Verifier -->
+            <div class="tool-panel" id="panel-hash">
+                <h2 class="tool-title">SHA-256 File &amp; Text Verifier</h2>
+                <p class="tool-desc">ডাউনলোড করা ফাইলের আসল চেকসাম যাচাই করতে লোকালভাবে SHA-256 হ্যাশ তৈরি ও তুলনা করুন।</p>
+                <div class="file-drop">
+                    <input type="file" id="hashFileInput" onchange="hashSelectedFile()">
+                    <span style="font-size:0.8rem;color:var(--steel);">Or enter text below:</span>
+                </div>
+                <textarea id="hashTextInput" class="tool-textarea" placeholder="Type or paste text..."></textarea>
+                <div class="tool-row">
+                    <button type="button" class="btn-crimson" onclick="hashInputText()">Hash Text</button>
+                    <input type="text" id="hashCompareInput" class="tool-input" placeholder="Optional: paste expected SHA-256 to compare...">
+                </div>
+                <div class="tool-result" id="hashResult" aria-live="polite"></div>
+            </div>
+
+            <!-- 7. Base64 / URL Tool -->
+            <div class="tool-panel" id="panel-codec">
+                <h2 class="tool-title">Base64 &amp; URL Encoder / Decoder</h2>
+                <p class="tool-desc">দ্রুত টেক্সট বা URL এনকোড এবং ডিকোড করার ইউটিলিটি।</p>
+                <textarea id="codecInput" class="tool-textarea" placeholder="Enter text, Base64, or URL..."></textarea>
+                <div class="tool-row">
+                    <button type="button" class="btn-crimson" onclick="runCodec('b64enc')">Base64 Encode</button>
+                    <button type="button" class="btn-steel" onclick="runCodec('b64dec')">Base64 Decode</button>
+                    <button type="button" class="btn-steel" onclick="runCodec('urlenc')">URL Encode</button>
+                    <button type="button" class="btn-steel" onclick="runCodec('urldec')">URL Decode</button>
+                    <button type="button" class="btn-steel" onclick="copyTextValue('codecOutput', 'Copied!')">Copy</button>
+                </div>
+                <textarea id="codecOutput" class="tool-textarea" style="margin-top:12px;margin-bottom:0;" readonly placeholder="Result..."></textarea>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div><strong>BLACK<span style="color:var(--crimson);">BD</span></strong> • Free Client-Side Tools</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <a href="./">HOME</a>
+            <a href="privacy.html">PRIVACY</a>
+            <a href="terms.html">TERMS</a>
+            <a href="https://github.com/OfficialBlackBD" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        </div>
+    </footer>
+
+    <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+    <script>
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toastBox');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2400);
+        }
+
+        function copyTextValue(id, msg) {
+            const el = document.getElementById(id);
+            if (!el || !el.value) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(el.value).then(() => showToast(msg));
+            } else {
+                el.select();
+                document.execCommand('copy');
+                showToast(msg);
+            }
+        }
+
+        function applyTheme(isLight) {
+            document.body.classList.toggle('light-mode', isLight);
+            document.getElementById('themeIcon').textContent = isLight ? '☾' : '☀';
+            document.getElementById('themeLabel').textContent = isLight ? 'DARK' : 'WHITE';
+        }
+
+        function toggleTheme() {
+            const isLight = !document.body.classList.contains('light-mode');
+            applyTheme(isLight);
+            localStorage.setItem('blackbd-theme', isLight ? 'light' : 'dark');
+        }
+
+        if (localStorage.getItem('blackbd-theme') === 'light') applyTheme(true);
+
+        function switchTool(name, btn) {
+            document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('panel-' + name).classList.add('active');
+        }
+
+        /* 1. Photo Resizer */
+        let resizeBlobUrl = null;
+        function applyResizePreset(w, h, kb) {
+            document.getElementById('resizeW').value = w;
+            document.getElementById('resizeH').value = h;
+            document.getElementById('resizeMaxKb').value = kb;
+            if (document.getElementById('resizeFileInput').files[0]) processResizeImage();
+        }
+
+        function canvasToBlobAsync(canvas, type, quality) {
+            return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+        }
+
+        async function processResizeImage() {
+            const file = document.getElementById('resizeFileInput').files[0];
+            const box = document.getElementById('resizeResult');
+            if (!file) { showToast('Select a photo first.'); return; }
+
+            const targetW = Math.max(20, Math.min(4000, parseInt(document.getElementById('resizeW').value, 10) || 300));
+            const targetH = Math.max(20, Math.min(4000, parseInt(document.getElementById('resizeH').value, 10) || 300));
+            const maxKb = Math.max(5, parseInt(document.getElementById('resizeMaxKb').value, 10) || 100);
+            const centerCrop = document.getElementById('resizeCrop').checked;
+
+            const img = new Image();
+            const srcUrl = URL.createObjectURL(file);
+            img.onload = async () => {
+                URL.revokeObjectURL(srcUrl);
+                const canvas = document.createElement('canvas');
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, targetW, targetH);
+
+                if (centerCrop) {
+                    const scale = Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
+                    const sw = targetW / scale;
+                    const sh = targetH / scale;
+                    ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, targetW, targetH);
+                } else {
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+                }
+
+                const targetBytes = maxKb * 1024;
+                let low = 0.1, high = 0.95, bestBlob = null;
+                for (let i = 0; i < 7; i++) {
+                    const mid = (low + high) / 2;
+                    const blob = await canvasToBlobAsync(canvas, 'image/jpeg', mid);
+                    if (!blob) break;
+                    if (blob.size <= targetBytes) { bestBlob = blob; low = mid; }
+                    else { high = mid; }
+                }
+                if (!bestBlob) bestBlob = await canvasToBlobAsync(canvas, 'image/jpeg', 0.1);
+
+                if (resizeBlobUrl) URL.revokeObjectURL(resizeBlobUrl);
+                resizeBlobUrl = URL.createObjectURL(bestBlob);
+                const baseName = file.name.replace(/\.[^/.]+$/, '');
+                const finalKb = (bestBlob.size / 1024).toFixed(1);
+                const withinLimit = bestBlob.size <= targetBytes;
+
+                box.className = 'tool-result show';
+                box.style.borderColor = withinLimit ? 'var(--safe)' : 'var(--warn)';
+                box.innerHTML = `
+                    <strong style="color:${withinLimit ? 'var(--safe)' : 'var(--warn)'};">
+                        ${withinLimit ? '✓ Ready!' : '⚠ Closest possible size:'} ${targetW}×${targetH}px • ${finalKb} KB
+                    </strong>
+                    <div style="margin-top:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+                        <img src="${resizeBlobUrl}" alt="Resized preview" style="max-width:140px;max-height:110px;border-radius:6px;border:1px solid var(--border-silver);">
+                        <a href="${resizeBlobUrl}" download="${escapeHtml(baseName)}_${targetW}x${targetH}.jpg" class="btn-crimson">Download JPG ↓</a>
+                    </div>
+                `;
+            };
+            img.onerror = () => { URL.revokeObjectURL(srcUrl); showToast('Invalid image file.'); };
+            img.src = srcUrl;
+        }
+
+        /* 2. EXIF Cleaner */
+        let exifBlobUrl = null;
+        async function cleanExifImage() {
+            const file = document.getElementById('exifFileInput').files[0];
+            const box = document.getElementById('exifResult');
+            if (!file) return;
+
+            let hasExifHint = false;
+            try {
+                const buf = await file.slice(0, 65536).arrayBuffer();
+                const ascii = Array.from(new Uint8Array(buf)).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ' ').join('');
+                if (ascii.includes('Exif') || ascii.includes('http://ns.adobe.com/xap')) hasExifHint = true;
+            } catch {}
+
+            const img = new Image();
+            const srcUrl = URL.createObjectURL(file);
+            img.onload = () => {
+                URL.revokeObjectURL(srcUrl);
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                canvas.getContext('2d').drawImage(img, 0, 0);
+
+                const isPng = file.type === 'image/png';
+                const outType = isPng ? 'image/png' : 'image/jpeg';
+                const outExt = isPng ? 'png' : 'jpg';
+                const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+                canvas.toBlob((blob) => {
+                    if (!blob) { showToast('Could not process image.'); return; }
+                    if (exifBlobUrl) URL.revokeObjectURL(exifBlobUrl);
+                    exifBlobUrl = URL.createObjectURL(blob);
+
+                    box.className = 'tool-result show';
+                    box.style.borderColor = 'var(--safe)';
+                    box.innerHTML = `
+                        <strong style="color:var(--safe);">✓ Metadata Stripped! Clean image is ready.</strong>
+                        <div style="margin-top:6px;color:var(--steel);font-size:0.84rem;">
+                            Dimensions: ${img.naturalWidth}×${img.naturalHeight}px • Original: ${(file.size/1024).toFixed(1)} KB → Clean: ${(blob.size/1024).toFixed(1)} KB<br>
+                            ${hasExifHint ? 'EXIF/XMP metadata headers were detected and removed.' : 'Image re-encoded cleanly with zero EXIF/GPS metadata.'}
+                        </div>
+                        <div style="margin-top:12px;">
+                            <a href="${exifBlobUrl}" download="clean_${escapeHtml(baseName)}.${outExt}" class="btn-crimson">Download Clean Image ↓</a>
+                        </div>
+                    `;
+                }, outType, 0.92);
+            };
+            img.onerror = () => { URL.revokeObjectURL(srcUrl); showToast('Invalid image file.'); };
+            img.src = srcUrl;
+        }
+
+        /* 3. QR Generator */
+        function toggleQrMode() {
+            const mode = document.getElementById('qrMode').value;
+            document.getElementById('qrWifiFields').style.display = mode === 'wifi' ? 'grid' : 'none';
+            document.getElementById('qrTextFields').style.display = mode === 'text' ? 'block' : 'none';
+        }
+
+        function escapeWifiField(val) {
+            return String(val).replace(/([\\;,:"])/g, '\\$1');
+        }
+
+        function generateQrCode() {
+            if (typeof qrcode !== 'function') {
+                showToast('QR library loading, try again.');
+                return;
+            }
+            const mode = document.getElementById('qrMode').value;
+            let payload = '';
+
+            if (mode === 'wifi') {
+                const ssid = document.getElementById('qrSsid').value.trim();
+                const pass = document.getElementById('qrPass').value;
+                const sec = document.getElementById('qrSec').value;
+                if (!ssid) { showToast('Enter Wi-Fi Name (SSID) first.'); return; }
+                payload = sec === 'nopass'
+                    ? `WIFI:T:nopass;S:${escapeWifiField(ssid)};;`
+                    : `WIFI:T:${sec};S:${escapeWifiField(ssid)};P:${escapeWifiField(pass)};;`;
+            } else {
+                payload = document.getElementById('qrText').value.trim();
+                if (!payload) { showToast('Enter a link or text first.'); return; }
+            }
+
+            try {
+                if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+                    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+                }
+                const qr = qrcode(0, 'M');
+                qr.addData(payload);
+                qr.make();
+
+                const count = qr.getModuleCount();
+                const scale = Math.max(4, Math.floor(220 / count));
+                const margin = 4 * scale;
+                const size = count * scale + margin * 2;
+
+                const canvas = document.getElementById('qrCanvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, size, size);
+                ctx.fillStyle = '#000000';
+
+                for (let r = 0; r < count; r++) {
+                    for (let c = 0; c < count; c++) {
+                        if (qr.isDark(r, c)) ctx.fillRect(margin + c * scale, margin + r * scale, scale, scale);
+                    }
+                }
+
+                document.getElementById('qrResult').className = 'tool-result show';
+                document.getElementById('qrResult').style.borderColor = 'var(--safe)';
+            } catch {
+                showToast('Text is too long for a QR code.');
+            }
+        }
+
+        function downloadQrPng() {
+            const link = document.createElement('a');
+            link.download = 'blackbd-qr.png';
+            link.href = document.getElementById('qrCanvas').toDataURL('image/png');
+            link.click();
+        }
+
+        /* 4. Link Inspector & Cleaner */
+        function inspectUrl() {
+            const raw = document.getElementById('urlInput').value.trim();
+            const box = document.getElementById('inspectorResult');
+            if (!raw) {
+                box.className = 'tool-result show';
+                box.innerHTML = '<strong>Please paste a URL to inspect.</strong>';
+                return;
+            }
+
+            let parsed;
+            try {
+                parsed = new URL(/^[a-zA-Z]+:\/\//.test(raw) ? raw : 'https://' + raw);
+            } catch {
+                box.className = 'tool-result show';
+                box.style.borderColor = 'var(--crimson)';
+                box.innerHTML = '<strong style="color:var(--crimson);">Invalid URL format.</strong>';
+                return;
+            }
+
+            const flags = [];
+            const host = parsed.hostname.toLowerCase();
+            if (raw.toLowerCase().startsWith('http://')) flags.push('Uses unencrypted HTTP instead of HTTPS.');
+            if (parsed.username || parsed.password) flags.push('Contains "@" credentials before host.');
+            if (host.includes('xn--')) flags.push('Contains Punycode ("xn--") lookalike domain encoding.');
+            if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('Points directly to a raw IP address.');
+            if (host.split('.').length >= 4) flags.push('Deep subdomain chain: ' + escapeHtml(host));
+
+            const cleaned = new URL(parsed.toString());
+            const trackingKeys = ['fbclid', 'gclid', 'dclid', 'msclkid', 'mc_cid', 'mc_eid', 'igshid', 'si', 'ref_src'];
+            let removedCount = 0;
+            for (const key of Array.from(cleaned.searchParams.keys())) {
+                if (key.toLowerCase().startsWith('utm_') || trackingKeys.includes(key.toLowerCase())) {
+                    cleaned.searchParams.delete(key);
+                    removedCount++;
+                }
+            }
+
+            box.className = 'tool-result show';
+            box.style.borderColor = flags.length ? 'var(--warn)' : 'var(--safe)';
+            let html = flags.length === 0
+                ? `<strong style="color:var(--safe);">✓ No obvious structural red flags for: <code>${escapeHtml(host)}</code></strong>`
+                : `<strong style="color:var(--warn);">⚠ ${flags.length} Warning(s) for: <code>${escapeHtml(host)}</code></strong><ul>${flags.map(f => `<li>${f}</li>`).join('')}</ul>`;
+
+            html += `
+                <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-silver);">
+                    <div style="font-size:0.8rem;color:var(--steel);margin-bottom:6px;">Clean URL (${removedCount} tracker removed):</div>
+                    <div class="tool-row">
+                        <input type="text" id="cleanedUrlOut" class="tool-input" readonly value="${escapeHtml(cleaned.toString())}">
+                        <button type="button" class="btn-steel" onclick="copyTextValue('cleanedUrlOut', 'Clean URL copied!')">Copy Clean URL</button>
+                    </div>
+                </div>
+            `;
+            box.innerHTML = html;
+        }
+
+        function clearInspector() {
+            document.getElementById('urlInput').value = '';
+            const box = document.getElementById('inspectorResult');
+            box.className = 'tool-result';
+            box.innerHTML = '';
+        }
+
+        /* 5. Password Generator */
+        function generatePassword() {
+            const len = parseInt(document.getElementById('pwLen').value, 10) || 16;
+            const sets = [];
+            if (document.getElementById('pwUpper').checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+            if (document.getElementById('pwLower').checked) sets.push('abcdefghijklmnopqrstuvwxyz');
+            if (document.getElementById('pwNum').checked) sets.push('0123456789');
+            if (document.getElementById('pwSym').checked) sets.push('!@#$%^&*()-_=+[]{}');
+
+            const out = document.getElementById('pwOutput');
+            const fill = document.getElementById('pwStrengthFill');
+            const txt = document.getElementById('pwStrengthText');
+            if (sets.length === 0) {
+                out.value = '';
+                fill.style.width = '0%';
+                txt.textContent = 'Select at least one character set.';
+                return;
+            }
+
+            const all = sets.join('');
+            const arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+            const chars = [];
+            for (let i = 0; i < sets.length && i < len; i++) chars.push(sets[i][arr[i] % sets[i].length]);
+            for (let i = chars.length; i < len; i++) chars.push(all[arr[i] % all.length]);
+
+            const shuf = new Uint32Array(chars.length);
+            window.crypto.getRandomValues(shuf);
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = shuf[i] % (i + 1);
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+
+            out.value = chars.join('');
+            const entropy = Math.round(len * Math.log2(all.length));
+            let label = 'Moderate', color = 'var(--warn)', pct = 55;
+            if (entropy >= 85) { label = 'Very Strong'; color = 'var(--safe)'; pct = 100; }
+            else if (entropy >= 65) { label = 'Strong'; color = 'var(--safe)'; pct = 80; }
+            else if (entropy < 45) { label = 'Weak'; color = 'var(--crimson)'; pct = 30; }
+
+            fill.style.width = pct + '%';
+            fill.style.backgroundColor = color;
+            txt.textContent = `Strength: ${label} (~${entropy} bits of entropy)`;
+        }
+        generatePassword();
+
+        /* 6. SHA-256 Verifier */
+        function bufferToHex(buf) {
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function renderHashResult(label, hex) {
+            const box = document.getElementById('hashResult');
+            const expected = document.getElementById('hashCompareInput').value.trim().toLowerCase();
+            box.className = 'tool-result show';
+
+            let matchHtml = '';
+            if (expected) {
+                if (expected === hex) {
+                    box.style.borderColor = 'var(--safe)';
+                    matchHtml = '<div style="margin-top:8px;color:var(--safe);font-weight:700;">✓ MATCH: Checksum matches!</div>';
+                } else {
+                    box.style.borderColor = 'var(--crimson)';
+                    matchHtml = '<div style="margin-top:8px;color:var(--crimson);font-weight:700;">✕ MISMATCH: Does NOT match expected SHA-256.</div>';
+                }
+            } else {
+                box.style.borderColor = 'var(--safe)';
+            }
+
+            box.innerHTML = `
+                <div style="font-size:0.8rem;color:var(--steel);margin-bottom:6px;">${escapeHtml(label)}</div>
+                <div class="tool-row">
+                    <input type="text" id="shaOutVal" class="tool-input" readonly value="${hex}">
+                    <button type="button" class="btn-steel" onclick="copyTextValue('shaOutVal', 'SHA-256 copied!')">Copy Hash</button>
+                </div>
+                ${matchHtml}
+            `;
+        }
+
+        async function hashSelectedFile() {
+            const file = document.getElementById('hashFileInput').files[0];
+            if (!file) return;
+            const buf = await file.arrayBuffer();
+            const digest = await window.crypto.subtle.digest('SHA-256', buf);
+            renderHashResult(`File: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, bufferToHex(digest));
+        }
+
+        async function hashInputText() {
+            const text = document.getElementById('hashTextInput').value;
+            if (!text) { showToast('Enter text first.'); return; }
+            const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            renderHashResult('Text SHA-256 Digest:', bufferToHex(digest));
+        }
+
+        /* 7. Base64 / URL Tool */
+        function runCodec(mode) {
+            const input = document.getElementById('codecInput').value;
+            const out = document.getElementById('codecOutput');
+            try {
+                if (mode === 'b64enc') {
+                    out.value = btoa(String.fromCharCode(...new TextEncoder().encode(input)));
+                } else if (mode === 'b64dec') {
+                    const bin = atob(input.trim());
+                    out.value = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+                } else if (mode === 'urlenc') {
+                    out.value = encodeURIComponent(input);
+                } else if (mode === 'urldec') {
+                    out.value = decodeURIComponent(input);
+                }
+            } catch {
+                out.value = 'Error: Invalid input format.';
+            }
+        }
+    </script>
+</body>
+</html>
