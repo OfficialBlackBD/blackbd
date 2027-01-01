@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#040507">
-    <title>BlackBD Tools — Photo Resizer, EXIF Cleaner, QR &amp; Security Utilities</title>
-    <meta name="description" content="Free 100% browser-based tools by BlackBD: Job Photo Resizer (<100KB), Image EXIF Metadata Cleaner, Offline Wi-Fi QR Generator, Link Cleaner, Password Generator, and SHA-256 Verifier.">
+    <title>BlackBD Tools — Photo Resizer, EXIF Cleaner, QR, AES Note &amp; Privacy Check</title>
+    <meta name="description" content="Free 100% browser-based daily & privacy tools by BlackBD: Photo Resizer (<100KB), EXIF Cleaner, Offline Wi-Fi QR Generator, AES-256 Secret Note, Bangla/English Word Counter, and Browser Privacy Check.">
     <link rel="canonical" href="https://officialblackbd.github.io/blackbd/tools.html">
     <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hFhcNqH9/logo.jpg">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BlackBD">
-    <meta property="og:title" content="BlackBD Free Web &amp; Security Tools">
-    <meta property="og:description" content="Photo Resizer (300x300 / <100KB), EXIF Cleaner, Offline QR Generator, Link Inspector, Password Generator &amp; SHA-256 Verifier.">
+    <meta property="og:title" content="BlackBD Daily &amp; Privacy Tools Hub">
+    <meta property="og:description" content="Photo Resizer (300x300 / <100KB), EXIF Cleaner, Offline QR, AES-256 Secret Note, Text Cleaner & Privacy Check.">
     <meta property="og:image" content="https://i.ibb.co/hFhcNqH9/logo.jpg">
     <meta property="og:url" content="https://officialblackbd.github.io/blackbd/tools.html">
 
@@ -32,7 +32,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Free Web Tools",
+          "name": "Daily & Privacy Tools",
           "item": "https://officialblackbd.github.io/blackbd/tools.html"
         }
       ]
@@ -46,7 +46,6 @@
         :root {
             --bg-void: #040507;
             --bg-panel: #0b0d12;
-            --bg-panel-hover: #12161f;
             --bg-header: rgba(4, 5, 7, 0.9);
             --card-grad: linear-gradient(160deg, rgba(18, 22, 31, 0.94), rgba(8, 10, 14, 0.98));
             --terminal-bg: #040507;
@@ -67,7 +66,6 @@
         body.light-mode {
             --bg-void: #f4f6f9;
             --bg-panel: #ffffff;
-            --bg-panel-hover: #f8fafc;
             --bg-header: rgba(255, 255, 255, 0.92);
             --card-grad: linear-gradient(160deg, #ffffff, #f1f5f9);
             --terminal-bg: #0f172a;
@@ -114,36 +112,11 @@
             gap: 12px;
         }
 
-        .brand-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .nav-logo-img {
-            width: 38px;
-            height: 38px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid var(--border-red);
-        }
-
-        .brand-title {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: var(--text-main);
-        }
-
+        .brand-box { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo-img { width: 38px; height: 38px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-red); }
+        .brand-title { font-family: 'Rajdhani', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 1px; color: var(--text-main); }
         .brand-title span { color: var(--crimson); }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
 
         .icon-btn {
             font-family: 'JetBrains Mono', monospace;
@@ -160,7 +133,6 @@
             align-items: center;
             gap: 5px;
         }
-
         .icon-btn:hover { border-color: var(--crimson); }
 
         .btn-crimson {
@@ -194,12 +166,11 @@
             gap: 6px;
             white-space: nowrap;
         }
-
         .btn-steel:hover { border-color: var(--crimson); }
 
         main {
             flex: 1;
-            max-width: 1100px;
+            max-width: 1120px;
             width: 100%;
             margin: 0 auto;
             padding: 36px 5% 60px;
@@ -215,18 +186,8 @@
             display: inline-block;
         }
 
-        h1 {
-            font-size: 2.2rem;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
-
-        .sub-copy {
-            color: var(--steel);
-            font-size: 0.96rem;
-            margin-bottom: 28px;
-            max-width: 680px;
-        }
+        h1 { font-size: 2.2rem; color: var(--text-main); margin-bottom: 8px; }
+        .sub-copy { color: var(--steel); font-size: 0.96rem; margin-bottom: 28px; max-width: 720px; }
 
         .toolkit-shell {
             background: var(--card-grad);
@@ -256,9 +217,7 @@
             border-radius: 6px;
             cursor: pointer;
         }
-
         .tool-tab:hover { border-color: var(--crimson); color: var(--text-main); }
-
         .tool-tab.active {
             background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
             color: #ffffff;
@@ -267,25 +226,9 @@
 
         .tool-panel { display: none; }
         .tool-panel.active { display: block; }
-
-        .tool-title {
-            font-size: 1.25rem;
-            color: var(--text-main);
-            margin-bottom: 6px;
-        }
-
-        .tool-desc {
-            color: var(--steel);
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-        }
-
-        .tool-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+        .tool-title { font-size: 1.25rem; color: var(--text-main); margin-bottom: 6px; }
+        .tool-desc { color: var(--steel); font-size: 0.9rem; margin-bottom: 16px; }
+        .tool-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
         .tool-input, .tool-textarea {
             width: 100%;
@@ -297,35 +240,12 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85rem;
         }
-
         .tool-row .tool-input { flex: 1; min-width: 220px; }
+        .tool-textarea { min-height: 110px; resize: vertical; margin-bottom: 12px; }
+        body.light-mode .tool-input, body.light-mode .tool-textarea { background: #f8fafc; color: #0f172a; }
 
-        .tool-textarea {
-            min-height: 96px;
-            resize: vertical;
-            margin-bottom: 12px;
-        }
-
-        body.light-mode .tool-input,
-        body.light-mode .tool-textarea {
-            background: #f8fafc;
-            color: #0f172a;
-        }
-
-        .mini-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            margin: 12px 0;
-        }
-
-        .field-label {
-            display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--steel);
-            margin-bottom: 5px;
-        }
+        .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+        .field-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--steel); margin-bottom: 5px; }
 
         .file-drop {
             display: flex;
@@ -339,35 +259,8 @@
             background: var(--stat-bg);
         }
 
-        .pw-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            align-items: center;
-            margin: 14px 0;
-            font-size: 0.86rem;
-        }
-
-        .pw-options label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .strength-bar {
-            height: 6px;
-            border-radius: 999px;
-            background: var(--border-silver);
-            overflow: hidden;
-            margin-top: 12px;
-        }
-
-        .strength-fill {
-            height: 100%;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
+        .pw-options { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 14px 0; font-size: 0.86rem; }
+        .pw-options label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
         .tool-result {
             margin-top: 16px;
@@ -379,27 +272,73 @@
             word-break: break-word;
             display: none;
         }
-
         .tool-result.show { display: block; }
-        .tool-result ul { margin: 8px 0 0 18px; color: var(--steel); }
 
-        .qr-preview-wrap {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
+        .qr-preview-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        #qrCanvas { border-radius: 8px; border: 1px solid var(--border-silver); background: #ffffff; max-width: 220px; height: auto; }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: var(--stat-bg);
+            border: 1px solid var(--border-silver);
+            border-radius: 8px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        .stat-box strong {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+        .stat-box span { font-size: 0.72rem; color: var(--steel); }
+
+        .privacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .priv-item {
+            background: var(--stat-bg);
+            border: 1px solid var(--border-silver);
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+        .priv-item .p-key {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--ember);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .priv-item .p-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--text-main);
+            word-break: break-word;
         }
 
-        #qrCanvas {
-            border-radius: 8px;
+        .cross-link-bar {
+            margin-top: 24px;
+            padding: 16px 20px;
+            background: var(--bg-panel);
             border: 1px solid var(--border-silver);
-            background: #ffffff;
-            max-width: 220px;
-            height: auto;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         footer {
-            max-width: 1100px;
+            max-width: 1120px;
             width: 100%;
             margin: 0 auto;
             padding: 24px 5%;
@@ -411,14 +350,7 @@
             color: var(--steel);
             font-size: 0.86rem;
         }
-
-        footer a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-        }
-
+        footer a { color: var(--text-main); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
         footer a:hover { color: var(--crimson); }
 
         .toast {
@@ -438,7 +370,6 @@
             pointer-events: none;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
-
         .toast.show { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 700px) {
@@ -464,20 +395,19 @@
 
     <main>
         <span class="kicker">// 100% BROWSER-SIDE • ZERO SERVER UPLOAD</span>
-        <h1>BlackBD Everyday &amp; Security Tools</h1>
+        <h1>BlackBD Daily &amp; Privacy Tools</h1>
         <p class="sub-copy">
-            প্রতিটি টুল ১০০% আপনার ডিভাইসের ব্রাউজারেই চলে—কোনো ছবি, পাসওয়ার্ড বা ফাইল কোনো সার্ভারে পাঠানো হয় না।
+            ছবি রিসাইজ, মেটাডাটা রিমুভ, অফলাইন QR, গোপন মেসেজ লক, বাংলা/ইংরেজি লেখা ক্লিনার এবং ব্রাউজার প্রাইভেসি চেক—সবই চলবে আপনার ডিভাইসে।
         </p>
 
         <div class="toolkit-shell">
             <div class="tool-tabs" role="tablist">
-                <button type="button" class="tool-tab active" onclick="switchTool('resize', this)">Photo Resizer</button>
-                <button type="button" class="tool-tab" onclick="switchTool('exif', this)">EXIF Cleaner</button>
-                <button type="button" class="tool-tab" onclick="switchTool('qr', this)">QR Generator</button>
-                <button type="button" class="tool-tab" onclick="switchTool('link', this)">Link Cleaner</button>
-                <button type="button" class="tool-tab" onclick="switchTool('pw', this)">Password Gen</button>
-                <button type="button" class="tool-tab" onclick="switchTool('hash', this)">SHA-256</button>
-                <button type="button" class="tool-tab" onclick="switchTool('codec', this)">Base64 / URL</button>
+                <button type="button" class="tool-tab active" role="tab" aria-selected="true" onclick="switchTool('resize', this)">Photo Resizer</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('exif', this)">EXIF Cleaner</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('qr', this)">QR Generator</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('secret', this)">AES Secret Note</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('text', this)">Word &amp; Text Tool</button>
+                <button type="button" class="tool-tab" role="tab" aria-selected="false" onclick="switchTool('privacy', this)">Privacy Check</button>
             </div>
 
             <!-- 1. Photo Resizer (<100KB / Job & Form) -->
@@ -569,70 +499,57 @@
                 </div>
             </div>
 
-            <!-- 4. Link Inspector & Cleaner -->
-            <div class="tool-panel" id="panel-link">
-                <h2 class="tool-title">Suspicious Link Inspector &amp; Tracker Cleaner</h2>
-                <p class="tool-desc">সন্দেহজনক লিংকের ফিশিং লক্ষণ যাচাই করুন এবং fbclid, utm_*, gclid, si ট্র্যাকার মুছে ক্লিন লিংক পান।</p>
-                <form class="tool-row" onsubmit="event.preventDefault(); inspectUrl();">
-                    <input type="text" id="urlInput" class="tool-input" placeholder="Paste URL here...">
-                    <button type="submit" class="btn-crimson">Inspect &amp; Clean</button>
-                    <button type="button" class="btn-steel" onclick="clearInspector()">Clear</button>
-                </form>
-                <div class="tool-result" id="inspectorResult" aria-live="polite"></div>
+            <!-- 4. AES-256 Secret Message Encryptor / Decryptor -->
+            <div class="tool-panel" id="panel-secret">
+                <h2 class="tool-title">AES-256 Secret Note Lock &amp; Unlock</h2>
+                <p class="tool-desc">যেকোনো গোপন মেসেজ বা তথ্য পাসওয়ার্ড দিয়ে AES-256-GCM এনক্রিপ্ট করে পাঠান। সঠিক পাসওয়ার্ড ছাড়া কেউ পড়তে পারবে না।</p>
+                <textarea id="secretMsg" class="tool-textarea" placeholder="Write a secret message to lock, OR paste 'BBD1:...' text to unlock..."></textarea>
+                <div class="tool-row" style="margin-bottom:12px;">
+                    <input type="password" id="secretPass" class="tool-input" placeholder="Enter secret passphrase...">
+                    <button type="button" class="btn-crimson" onclick="encryptSecret()">Lock (Encrypt) 🔒</button>
+                    <button type="button" class="btn-steel" onclick="decryptSecret()">Unlock (Decrypt) 🔓</button>
+                </div>
+                <textarea id="secretOutput" class="tool-textarea" style="margin-bottom:10px;" readonly placeholder="Encrypted or decrypted result appears here..."></textarea>
+                <button type="button" class="btn-steel" onclick="copyTextValue('secretOutput', 'Copied!')">Copy Output</button>
             </div>
 
-            <!-- 5. Password Generator -->
-            <div class="tool-panel" id="panel-pw">
-                <h2 class="tool-title">Secure Password Generator</h2>
-                <p class="tool-desc">ব্রাউজারের Crypto API ব্যবহার করে শক্তিশালী পাসওয়ার্ড তৈরি করুন।</p>
+            <!-- 5. Bangla & English Word Counter + Text Cleaner -->
+            <div class="tool-panel" id="panel-text">
+                <h2 class="tool-title">Bangla &amp; English Word Counter &amp; Text Cleaner</h2>
+                <p class="tool-desc">পোস্ট, অ্যাসাইনমেন্ট বা স্ক্রিপ্ট লেখার সময় শব্দ/অক্ষর গণনা করুন এবং এক ক্লিকে অতিরিক্ত স্পেস বা ডুপ্লিকেট লাইন মুছুন।</p>
+                <div class="stats-bar">
+                    <div class="stat-box"><strong id="stWords">0</strong><span>Words</span></div>
+                    <div class="stat-box"><strong id="stChars">0</strong><span>Characters</span></div>
+                    <div class="stat-box"><strong id="stNoSpace">0</strong><span>No Spaces</span></div>
+                    <div class="stat-box"><strong id="stLines">0</strong><span>Lines</span></div>
+                </div>
+                <textarea id="textToolInput" class="tool-textarea" style="min-height:130px;" oninput="updateTextStats()" placeholder="এখানে বাংলা বা ইংরেজি লেখা লিখুন বা পেস্ট করুন..."></textarea>
                 <div class="tool-row">
-                    <input type="text" id="pwOutput" class="tool-input" readonly>
-                    <button type="button" class="btn-crimson" onclick="generatePassword()">Generate</button>
-                    <button type="button" class="btn-steel" onclick="copyTextValue('pwOutput', 'Password copied!')">Copy</button>
+                    <button type="button" class="btn-crimson" onclick="cleanTextAction('spaces')">Fix Extra Spaces</button>
+                    <button type="button" class="btn-steel" onclick="cleanTextAction('emptyLines')">Remove Empty Lines</button>
+                    <button type="button" class="btn-steel" onclick="cleanTextAction('dupLines')">Remove Duplicate Lines</button>
+                    <button type="button" class="btn-steel" onclick="cleanTextAction('upper')">UPPERCASE</button>
+                    <button type="button" class="btn-steel" onclick="cleanTextAction('lower')">lowercase</button>
+                    <button type="button" class="btn-steel" onclick="copyTextValue('textToolInput', 'Text copied!')">Copy Text</button>
+                    <button type="button" class="btn-steel" onclick="cleanTextAction('clear')">Clear</button>
                 </div>
-                <div class="pw-options">
-                    <label>Length: <strong id="pwLenVal" style="color:var(--text-main);">16</strong>
-                        <input type="range" id="pwLen" min="8" max="32" value="16" oninput="document.getElementById('pwLenVal').textContent=this.value; generatePassword();">
-                    </label>
-                    <label><input type="checkbox" id="pwUpper" checked onchange="generatePassword()"> A-Z</label>
-                    <label><input type="checkbox" id="pwLower" checked onchange="generatePassword()"> a-z</label>
-                    <label><input type="checkbox" id="pwNum" checked onchange="generatePassword()"> 0-9</label>
-                    <label><input type="checkbox" id="pwSym" checked onchange="generatePassword()"> !@#$</label>
-                </div>
-                <div class="strength-bar"><div class="strength-fill" id="pwStrengthFill"></div></div>
-                <div id="pwStrengthText" style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--steel);"></div>
             </div>
 
-            <!-- 6. SHA-256 Verifier -->
-            <div class="tool-panel" id="panel-hash">
-                <h2 class="tool-title">SHA-256 File &amp; Text Verifier</h2>
-                <p class="tool-desc">ডাউনলোড করা ফাইলের আসল চেকসাম যাচাই করতে লোকালভাবে SHA-256 হ্যাশ তৈরি ও তুলনা করুন।</p>
-                <div class="file-drop">
-                    <input type="file" id="hashFileInput" onchange="hashSelectedFile()">
-                    <span style="font-size:0.8rem;color:var(--steel);">Or enter text below:</span>
-                </div>
-                <textarea id="hashTextInput" class="tool-textarea" placeholder="Type or paste text..."></textarea>
-                <div class="tool-row">
-                    <button type="button" class="btn-crimson" onclick="hashInputText()">Hash Text</button>
-                    <input type="text" id="hashCompareInput" class="tool-input" placeholder="Optional: paste expected SHA-256 to compare...">
-                </div>
-                <div class="tool-result" id="hashResult" aria-live="polite"></div>
+            <!-- 6. Browser Privacy & Exposure Check -->
+            <div class="tool-panel" id="panel-privacy">
+                <h2 class="tool-title">Browser Privacy &amp; Exposure Check</h2>
+                <p class="tool-desc">যেকোনো ওয়েবসাইটে ভিজিট করলে আপনার ব্রাউজার ও ডিভাইস সম্পর্কে সাধারণত কী কী তথ্য সাইটটি দেখতে পায় তা এখানে দেখুন।</p>
+                <button type="button" class="btn-crimson" onclick="runPrivacyAudit()">Refresh Browser Scan</button>
+                <div class="privacy-grid" id="privacyGrid"></div>
             </div>
+        </div>
 
-            <!-- 7. Base64 / URL Tool -->
-            <div class="tool-panel" id="panel-codec">
-                <h2 class="tool-title">Base64 &amp; URL Encoder / Decoder</h2>
-                <p class="tool-desc">দ্রুত টেক্সট বা URL এনকোড এবং ডিকোড করার ইউটিলিটি।</p>
-                <textarea id="codecInput" class="tool-textarea" placeholder="Enter text, Base64, or URL..."></textarea>
-                <div class="tool-row">
-                    <button type="button" class="btn-crimson" onclick="runCodec('b64enc')">Base64 Encode</button>
-                    <button type="button" class="btn-steel" onclick="runCodec('b64dec')">Base64 Decode</button>
-                    <button type="button" class="btn-steel" onclick="runCodec('urlenc')">URL Encode</button>
-                    <button type="button" class="btn-steel" onclick="runCodec('urldec')">URL Decode</button>
-                    <button type="button" class="btn-steel" onclick="copyTextValue('codecOutput', 'Copied!')">Copy</button>
-                </div>
-                <textarea id="codecOutput" class="tool-textarea" style="margin-top:12px;margin-bottom:0;" readonly placeholder="Result..."></textarea>
+        <div class="cross-link-bar">
+            <div>
+                <strong style="color:var(--text-main);">Looking for Cybersecurity Tools?</strong>
+                <span style="color:var(--steel);font-size:0.88rem;display:block;">Link Inspector &amp; Cleaner, Password Generator, SHA-256 Verifier &amp; Base64/URL tools are on the Home Toolkit.</span>
             </div>
+            <a href="./#toolkit" class="btn-crimson">Open Security Toolkit →</a>
         </div>
     </main>
 
@@ -690,10 +607,15 @@
         if (localStorage.getItem('blackbd-theme') === 'light') applyTheme(true);
 
         function switchTool(name, btn) {
-            document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tool-tab').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
             document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
             document.getElementById('panel-' + name).classList.add('active');
+            if (name === 'privacy') runPrivacyAudit();
         }
 
         /* 1. Photo Resizer */
@@ -835,10 +757,7 @@
         }
 
         function generateQrCode() {
-            if (typeof qrcode !== 'function') {
-                showToast('QR library loading, try again.');
-                return;
-            }
+            if (typeof qrcode !== 'function') { showToast('QR library loading, try again.'); return; }
             const mode = document.getElementById('qrMode').value;
             let payload = '';
 
@@ -896,182 +815,133 @@
             link.click();
         }
 
-        /* 4. Link Inspector & Cleaner */
-        function inspectUrl() {
-            const raw = document.getElementById('urlInput').value.trim();
-            const box = document.getElementById('inspectorResult');
-            if (!raw) {
-                box.className = 'tool-result show';
-                box.innerHTML = '<strong>Please paste a URL to inspect.</strong>';
-                return;
-            }
+        /* 4. AES-256-GCM Secret Note */
+        async function deriveAesKey(passphrase, salt) {
+            const keyMaterial = await window.crypto.subtle.importKey(
+                'raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']
+            );
+            return window.crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+                keyMaterial,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+        }
 
-            let parsed;
+        function bytesToB64(bytes) {
+            let bin = '';
+            bytes.forEach(b => bin += String.fromCharCode(b));
+            return btoa(bin);
+        }
+
+        function b64ToBytes(b64) {
+            const bin = atob(b64);
+            return Uint8Array.from(bin, c => c.charCodeAt(0));
+        }
+
+        async function encryptSecret() {
+            const msg = document.getElementById('secretMsg').value;
+            const pass = document.getElementById('secretPass').value;
+            const out = document.getElementById('secretOutput');
+            if (!msg || !pass) { showToast('Enter both message and passphrase.'); return; }
+            if (!window.crypto || !window.crypto.subtle) { showToast('Requires HTTPS or localhost.'); return; }
+
+            const salt = window.crypto.getRandomValues(new Uint8Array(16));
+            const iv = window.crypto.getRandomValues(new Uint8Array(12));
+            const key = await deriveAesKey(pass, salt);
+            const cipher = new Uint8Array(await window.crypto.subtle.encrypt(
+                { name: 'AES-GCM', iv }, key, new TextEncoder().encode(msg)
+            ));
+
+            const packed = new Uint8Array(salt.length + iv.length + cipher.length);
+            packed.set(salt, 0);
+            packed.set(iv, 16);
+            packed.set(cipher, 28);
+            out.value = 'BBD1:' + bytesToB64(packed);
+            showToast('Locked with AES-256!');
+        }
+
+        async function decryptSecret() {
+            const raw = document.getElementById('secretMsg').value.trim();
+            const pass = document.getElementById('secretPass').value;
+            const out = document.getElementById('secretOutput');
+            if (!raw || !pass) { showToast('Paste locked text and passphrase.'); return; }
+            if (!raw.startsWith('BBD1:')) { out.value = 'Error: Text must start with BBD1:'; return; }
+
             try {
-                parsed = new URL(/^[a-zA-Z]+:\/\//.test(raw) ? raw : 'https://' + raw);
+                const packed = b64ToBytes(raw.slice(5));
+                const salt = packed.slice(0, 16);
+                const iv = packed.slice(16, 28);
+                const cipher = packed.slice(28);
+                const key = await deriveAesKey(pass, salt);
+                const plain = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+                out.value = new TextDecoder().decode(plain);
+                showToast('Unlocked!');
             } catch {
-                box.className = 'tool-result show';
-                box.style.borderColor = 'var(--crimson)';
-                box.innerHTML = '<strong style="color:var(--crimson);">Invalid URL format.</strong>';
-                return;
+                out.value = 'Error: Wrong passphrase or corrupted text.';
             }
+        }
 
-            const flags = [];
-            const host = parsed.hostname.toLowerCase();
-            if (raw.toLowerCase().startsWith('http://')) flags.push('Uses unencrypted HTTP instead of HTTPS.');
-            if (parsed.username || parsed.password) flags.push('Contains "@" credentials before host.');
-            if (host.includes('xn--')) flags.push('Contains Punycode ("xn--") lookalike domain encoding.');
-            if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) flags.push('Points directly to a raw IP address.');
-            if (host.split('.').length >= 4) flags.push('Deep subdomain chain: ' + escapeHtml(host));
+        /* 5. Bangla & English Word Counter + Text Cleaner */
+        function updateTextStats() {
+            const val = document.getElementById('textToolInput').value;
+            document.getElementById('stChars').textContent = val.length;
+            document.getElementById('stNoSpace').textContent = val.replace(/\s/g, '').length;
+            document.getElementById('stWords').textContent = val.trim() ? val.trim().split(/\s+/).length : 0;
+            document.getElementById('stLines').textContent = val ? val.split(/\r\n|\r|\n/).length : 0;
+        }
 
-            const cleaned = new URL(parsed.toString());
-            const trackingKeys = ['fbclid', 'gclid', 'dclid', 'msclkid', 'mc_cid', 'mc_eid', 'igshid', 'si', 'ref_src'];
-            let removedCount = 0;
-            for (const key of Array.from(cleaned.searchParams.keys())) {
-                if (key.toLowerCase().startsWith('utm_') || trackingKeys.includes(key.toLowerCase())) {
-                    cleaned.searchParams.delete(key);
-                    removedCount++;
-                }
+        function cleanTextAction(action) {
+            const el = document.getElementById('textToolInput');
+            let v = el.value;
+            if (action === 'spaces') {
+                v = v.split(/\r?\n/).map(l => l.replace(/[ \t]+/g, ' ').trim()).join('\n');
+            } else if (action === 'emptyLines') {
+                v = v.split(/\r?\n/).filter(l => l.trim() !== '').join('\n');
+            } else if (action === 'dupLines') {
+                v = Array.from(new Set(v.split(/\r?\n/))).join('\n');
+            } else if (action === 'upper') {
+                v = v.toUpperCase();
+            } else if (action === 'lower') {
+                v = v.toLowerCase();
+            } else if (action === 'clear') {
+                v = '';
             }
+            el.value = v;
+            updateTextStats();
+        }
 
-            box.className = 'tool-result show';
-            box.style.borderColor = flags.length ? 'var(--warn)' : 'var(--safe)';
-            let html = flags.length === 0
-                ? `<strong style="color:var(--safe);">✓ No obvious structural red flags for: <code>${escapeHtml(host)}</code></strong>`
-                : `<strong style="color:var(--warn);">⚠ ${flags.length} Warning(s) for: <code>${escapeHtml(host)}</code></strong><ul>${flags.map(f => `<li>${f}</li>`).join('')}</ul>`;
+        /* 6. Browser Privacy & Exposure Check */
+        function runPrivacyAudit() {
+            const grid = document.getElementById('privacyGrid');
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
+            const langs = (navigator.languages && navigator.languages.join(', ')) || navigator.language || 'Unknown';
+            const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Unknown';
+            const cores = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' Threads' : 'Hidden';
+            const mem = navigator.deviceMemory ? '~' + navigator.deviceMemory + ' GB' : 'Hidden / Private';
+            const conn = (navigator.connection && navigator.connection.effectiveType) ? navigator.connection.effectiveType.toUpperCase() : 'Hidden / N/A';
 
-            html += `
-                <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-silver);">
-                    <div style="font-size:0.8rem;color:var(--steel);margin-bottom:6px;">Clean URL (${removedCount} tracker removed):</div>
-                    <div class="tool-row">
-                        <input type="text" id="cleanedUrlOut" class="tool-input" readonly value="${escapeHtml(cleaned.toString())}">
-                        <button type="button" class="btn-steel" onclick="copyTextValue('cleanedUrlOut', 'Clean URL copied!')">Copy Clean URL</button>
-                    </div>
+            const items = [
+                ['OS / Platform', platform],
+                ['Screen Resolution', `${screen.width}×${screen.height} (DPR ${window.devicePixelRatio || 1})`],
+                ['Browser Window', `${window.innerWidth}×${window.innerHeight}px`],
+                ['Timezone', tz],
+                ['Languages', langs],
+                ['CPU / RAM Hint', `${cores} / ${mem}`],
+                ['Cookies & DNT', `Cookies: ${navigator.cookieEnabled ? 'Enabled' : 'Blocked'} | DNT: ${navigator.doNotTrack || 'Unset'}`],
+                ['Network Hint', conn],
+                ['User-Agent', navigator.userAgent]
+            ];
+
+            grid.innerHTML = items.map(([k, v]) => `
+                <div class="priv-item">
+                    <div class="p-key">${escapeHtml(k)}</div>
+                    <div class="p-val">${escapeHtml(v)}</div>
                 </div>
-            `;
-            box.innerHTML = html;
+            `).join('');
         }
-
-        function clearInspector() {
-            document.getElementById('urlInput').value = '';
-            const box = document.getElementById('inspectorResult');
-            box.className = 'tool-result';
-            box.innerHTML = '';
-        }
-
-        /* 5. Password Generator */
-        function generatePassword() {
-            const len = parseInt(document.getElementById('pwLen').value, 10) || 16;
-            const sets = [];
-            if (document.getElementById('pwUpper').checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
-            if (document.getElementById('pwLower').checked) sets.push('abcdefghijklmnopqrstuvwxyz');
-            if (document.getElementById('pwNum').checked) sets.push('0123456789');
-            if (document.getElementById('pwSym').checked) sets.push('!@#$%^&*()-_=+[]{}');
-
-            const out = document.getElementById('pwOutput');
-            const fill = document.getElementById('pwStrengthFill');
-            const txt = document.getElementById('pwStrengthText');
-            if (sets.length === 0) {
-                out.value = '';
-                fill.style.width = '0%';
-                txt.textContent = 'Select at least one character set.';
-                return;
-            }
-
-            const all = sets.join('');
-            const arr = new Uint32Array(len);
-            window.crypto.getRandomValues(arr);
-            const chars = [];
-            for (let i = 0; i < sets.length && i < len; i++) chars.push(sets[i][arr[i] % sets[i].length]);
-            for (let i = chars.length; i < len; i++) chars.push(all[arr[i] % all.length]);
-
-            const shuf = new Uint32Array(chars.length);
-            window.crypto.getRandomValues(shuf);
-            for (let i = chars.length - 1; i > 0; i--) {
-                const j = shuf[i] % (i + 1);
-                [chars[i], chars[j]] = [chars[j], chars[i]];
-            }
-
-            out.value = chars.join('');
-            const entropy = Math.round(len * Math.log2(all.length));
-            let label = 'Moderate', color = 'var(--warn)', pct = 55;
-            if (entropy >= 85) { label = 'Very Strong'; color = 'var(--safe)'; pct = 100; }
-            else if (entropy >= 65) { label = 'Strong'; color = 'var(--safe)'; pct = 80; }
-            else if (entropy < 45) { label = 'Weak'; color = 'var(--crimson)'; pct = 30; }
-
-            fill.style.width = pct + '%';
-            fill.style.backgroundColor = color;
-            txt.textContent = `Strength: ${label} (~${entropy} bits of entropy)`;
-        }
-        generatePassword();
-
-        /* 6. SHA-256 Verifier */
-        function bufferToHex(buf) {
-            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function renderHashResult(label, hex) {
-            const box = document.getElementById('hashResult');
-            const expected = document.getElementById('hashCompareInput').value.trim().toLowerCase();
-            box.className = 'tool-result show';
-
-            let matchHtml = '';
-            if (expected) {
-                if (expected === hex) {
-                    box.style.borderColor = 'var(--safe)';
-                    matchHtml = '<div style="margin-top:8px;color:var(--safe);font-weight:700;">✓ MATCH: Checksum matches!</div>';
-                } else {
-                    box.style.borderColor = 'var(--crimson)';
-                    matchHtml = '<div style="margin-top:8px;color:var(--crimson);font-weight:700;">✕ MISMATCH: Does NOT match expected SHA-256.</div>';
-                }
-            } else {
-                box.style.borderColor = 'var(--safe)';
-            }
-
-            box.innerHTML = `
-                <div style="font-size:0.8rem;color:var(--steel);margin-bottom:6px;">${escapeHtml(label)}</div>
-                <div class="tool-row">
-                    <input type="text" id="shaOutVal" class="tool-input" readonly value="${hex}">
-                    <button type="button" class="btn-steel" onclick="copyTextValue('shaOutVal', 'SHA-256 copied!')">Copy Hash</button>
-                </div>
-                ${matchHtml}
-            `;
-        }
-
-        async function hashSelectedFile() {
-            const file = document.getElementById('hashFileInput').files[0];
-            if (!file) return;
-            const buf = await file.arrayBuffer();
-            const digest = await window.crypto.subtle.digest('SHA-256', buf);
-            renderHashResult(`File: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`, bufferToHex(digest));
-        }
-
-        async function hashInputText() {
-            const text = document.getElementById('hashTextInput').value;
-            if (!text) { showToast('Enter text first.'); return; }
-            const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-            renderHashResult('Text SHA-256 Digest:', bufferToHex(digest));
-        }
-
-        /* 7. Base64 / URL Tool */
-        function runCodec(mode) {
-            const input = document.getElementById('codecInput').value;
-            const out = document.getElementById('codecOutput');
-            try {
-                if (mode === 'b64enc') {
-                    out.value = btoa(String.fromCharCode(...new TextEncoder().encode(input)));
-                } else if (mode === 'b64dec') {
-                    const bin = atob(input.trim());
-                    out.value = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
-                } else if (mode === 'urlenc') {
-                    out.value = encodeURIComponent(input);
-                } else if (mode === 'urldec') {
-                    out.value = decodeURIComponent(input);
-                }
-            } catch {
-                out.value = 'Error: Invalid input format.';
-            }
-        }
+        runPrivacyAudit();
     </script>
 </body>
 </html>
