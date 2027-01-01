@@ -415,7 +415,8 @@
                 <h2 class="tool-title">Job &amp; Form Photo Resizer (&lt;100KB)</h2>
                 <p class="tool-desc">চাকরি, ভর্তি বা অনলাইন ফরমের জন্য ছবি নির্দিষ্ট সাইজ (যেমন 300×300px, সিগনেচার 300×80px) এবং নির্দিষ্ট KB-এর নিচে আনুন।</p>
                 <div class="file-drop">
-                    <input type="file" id="resizeFileInput" accept="image/*" aria-label="Select photo to resize">
+                    <input type="file" id="resizeFileInput" accept="image/*" aria-label="Select photo to resize" onchange="previewResizeSource()">
+                    <div id="resizeSourcePreview" style="display:none;align-items:center;gap:12px;width:100%;margin-top:6px;"></div>
                 </div>
                 <div class="tool-row" style="margin-bottom:10px;">
                     <button type="button" class="btn-steel" onclick="applyResizePreset(300, 300, 100)">300×300 (Job Photo)</button>
@@ -618,8 +619,38 @@
             if (name === 'privacy') runPrivacyAudit();
         }
 
-        /* 1. Photo Resizer */
+        /* 1. Photo Resizer + Instant Source Preview */
         let resizeBlobUrl = null;
+        let resizePreviewUrl = null;
+
+        function previewResizeSource() {
+            const file = document.getElementById('resizeFileInput').files[0];
+            const prev = document.getElementById('resizeSourcePreview');
+            if (!file) {
+                prev.style.display = 'none';
+                prev.innerHTML = '';
+                return;
+            }
+            if (resizePreviewUrl) URL.revokeObjectURL(resizePreviewUrl);
+            resizePreviewUrl = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                prev.style.display = 'flex';
+                prev.innerHTML = `
+                    <img src="${resizePreviewUrl}" alt="Selected photo preview" style="width:68px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--crimson);flex-shrink:0;">
+                    <div style="font-size:0.82rem;color:var(--steel);">
+                        <strong style="color:var(--text-main);display:block;">${escapeHtml(file.name)}</strong>
+                        Original: ${img.naturalWidth}×${img.naturalHeight}px • ${(file.size / 1024).toFixed(1)} KB
+                    </div>
+                `;
+            };
+            img.onerror = () => {
+                prev.style.display = 'none';
+                showToast('Invalid image file.');
+            };
+            img.src = resizePreviewUrl;
+        }
+
         function applyResizePreset(w, h, kb) {
             document.getElementById('resizeW').value = w;
             document.getElementById('resizeH').value = h;
@@ -685,7 +716,7 @@
                         ${withinLimit ? '✓ Ready!' : '⚠ Closest possible size:'} ${targetW}×${targetH}px • ${finalKb} KB
                     </strong>
                     <div style="margin-top:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
-                        <img src="${resizeBlobUrl}" alt="Resized preview" style="max-width:140px;max-height:110px;border-radius:6px;border:1px solid var(--border-silver);">
+                        <img src="${resizeBlobUrl}" alt="Resized preview" style="max-width:160px;max-height:120px;border-radius:6px;border:1px solid var(--border-silver);background:#fff;">
                         <a href="${resizeBlobUrl}" download="${escapeHtml(baseName)}_${targetW}x${targetH}.jpg" class="btn-crimson">Download JPG ↓</a>
                     </div>
                 `;
@@ -694,7 +725,7 @@
             img.src = srcUrl;
         }
 
-        /* 2. EXIF Cleaner */
+        /* 2. EXIF Cleaner + Thumbnail Preview */
         let exifBlobUrl = null;
         async function cleanExifImage() {
             const file = document.getElementById('exifFileInput').files[0];
@@ -735,7 +766,8 @@
                             Dimensions: ${img.naturalWidth}×${img.naturalHeight}px • Original: ${(file.size/1024).toFixed(1)} KB → Clean: ${(blob.size/1024).toFixed(1)} KB<br>
                             ${hasExifHint ? 'EXIF/XMP metadata headers were detected and removed.' : 'Image re-encoded cleanly with zero EXIF/GPS metadata.'}
                         </div>
-                        <div style="margin-top:12px;">
+                        <div style="margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+                            <img src="${exifBlobUrl}" alt="Clean image preview" style="width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--safe);">
                             <a href="${exifBlobUrl}" download="clean_${escapeHtml(baseName)}.${outExt}" class="btn-crimson">Download Clean Image ↓</a>
                         </div>
                     `;
