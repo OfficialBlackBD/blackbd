@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#040507">
+    <title>Terms &amp; Conditions — BlackBD</title>
+    <meta name="description" content="Terms and Conditions for using BlackBD cybersecurity awareness notes, prototypes, and free client-side web utilities.">
+    <link rel="canonical" href="https://officialblackbd.github.io/blackbd/terms.html">
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hFhcNqH9/logo.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BlackBD",
+          "item": "https://officialblackbd.github.io/blackbd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terms & Conditions",
+          "item": "https://officialblackbd.github.io/blackbd/terms.html"
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #040507;
+            --bg-panel: #0b0d12;
+            --bg-header: rgba(4, 5, 7, 0.9);
+            --crimson: #ff1e38;
+            --ember: #ff6a00;
+            --text-main: #ffffff;
+            --silver: #e2e8f0;
+            --steel: #94a3b8;
+            --border-red: rgba(255, 30, 56, 0.28);
+            --border-silver: rgba(226, 232, 240, 0.14);
+            --card-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+        body.light-mode {
+            --bg-void: #f4f6f9;
+            --bg-panel: #ffffff;
+            --bg-header: rgba(255, 255, 255, 0.92);
+            --crimson: #e11d48;
+            --ember: #ea580c;
+            --text-main: #0f172a;
+            --silver: #1e293b;
+            --steel: #475569;
+            --border-red: rgba(225, 29, 72, 0.28);
+            --border-silver: rgba(15, 23, 42, 0.12);
+            --card-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-void);
+            color: var(--silver);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2 { font-family: 'Outfit', sans-serif; color: var(--text-main); }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-header);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-silver);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-box { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo-img { width: 38px; height: 38px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-red); }
+        .brand-title { font-family: 'Rajdhani', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 1px; color: var(--text-main); }
+        .brand-title span { color: var(--crimson); }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .btn-steel, .icon-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-silver);
+            padding: 8px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-steel:hover, .icon-btn:hover { border-color: var(--crimson); }
+        main {
+            flex: 1;
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 5% 60px;
+        }
+        .kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            letter-spacing: 1.5px;
+            color: var(--ember);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        .meta-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--steel);
+            margin-bottom: 24px;
+        }
+        .doc-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-silver);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+        }
+        .doc-card h2 {
+            font-size: 1.2rem;
+            margin: 22px 0 8px;
+        }
+        .doc-card h2:first-child { margin-top: 0; }
+        .doc-card p { color: var(--steel); margin-bottom: 12px; font-size: 0.95rem; }
+        code { font-family: 'JetBrains Mono', monospace; color: var(--text-main); font-size: 0.85em; }
+        footer {
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 5%;
+            border-top: 1px solid var(--border-silver);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--steel);
+            font-size: 0.86rem;
+        }
+        footer a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+        }
+        footer a:hover { color: var(--crimson); }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="./" class="brand-box">
+            <img src="https://i.ibb.co/hFhcNqH9/logo.jpg" alt="BlackBD Logo" width="38" height="38" class="nav-logo-img">
+            <div class="brand-title">BLACK<span>BD</span></div>
+        </a>
+        <div class="header-actions">
+            <button type="button" class="icon-btn" onclick="toggleTheme()"><span id="themeIcon">☀</span> <span id="themeLabel">WHITE</span></button>
+            <a href="./" class="btn-steel">← Home</a>
+        </div>
+    </header>
+
+    <main>
+        <span class="kicker">// TERMS OF USE</span>
+        <h1>Terms &amp; Conditions</h1>
+        <div class="meta-line">Effective Date: 2026 • Operator: BlackBD (Abdur Rahman) • Contact: blackbd2.0@proton.me</div>
+
+        <div class="doc-card">
+            <h2>1. Educational &amp; Defensive Purpose</h2>
+            <p>All cybersecurity awareness notes, threat advisories, hardware experiments, and software demonstrations published by BlackBD are provided strictly for educational, defensive, and personal safety purposes.</p>
+            <p>By using this website, you agree not to apply any concepts, prototypes, or references shared here for unauthorized access, disruption, harassment, or any unlawful activity.</p>
+
+            <h2>2. Use of Browser Utilities</h2>
+            <p>The client-side tools (Photo Resizer, EXIF Cleaner, QR Generator, Link Inspector, Password Generator, SHA-256 Verifier, Base64/URL Utility) are provided free of charge for lawful personal and educational use. While the Link Inspector checks common structural phishing indicators, it does not guarantee that a website is completely safe—always verify domains carefully.</p>
+
+            <h2>3. No Warranty &amp; Limitation of Liability</h2>
+            <p>All materials, tools, and prototypes on BlackBD are provided on an "as is" and "as available" basis without warranties of any kind. Always keep backups of original photos or important files before resizing or modifying them, and test hardware/software safely in authorized environments.</p>
+
+            <h2>4. Official Channels &amp; Impersonation Warning</h2>
+            <p>Official BlackBD links are listed directly on our homepage. BlackBD is not responsible for fake pages, clone accounts, or third-party websites impersonating our brand.</p>
+
+            <h2>5. External Links &amp; Changes to Terms</h2>
+            <p>Links to external platforms (such as GitHub, YouTube, or Facebook) lead to third-party sites outside our direct control. We may revise these Terms &amp; Conditions periodically on this page. Questions may be sent to <code>blackbd2.0@proton.me</code>.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div><strong>BLACK<span style="color:var(--crimson);">BD</span></strong> • Terms &amp; Conditions</div>
+        <div style="display:flex;gap:16px;">
+            <a href="./">HOME</a>
+            <a href="tools.html">TOOLS</a>
+            <a href="privacy.html">PRIVACY</a>
+        </div>
+    </footer>
+
+    <script>
+        function applyTheme(isLight) {
+            document.body.classList.toggle('light-mode', isLight);
+            document.getElementById('themeIcon').textContent = isLight ? '☾' : '☀';
+            document.getElementById('themeLabel').textContent = isLight ? 'DARK' : 'WHITE';
+        }
+        function toggleTheme() {
+            const isLight = !document.body.classList.contains('light-mode');
+            applyTheme(isLight);
+            localStorage.setItem('blackbd-theme', isLight ? 'light' : 'dark');
+        }
+        if (localStorage.getItem('blackbd-theme') === 'light') applyTheme(true);
+    </script>
+</body>
+</html>
